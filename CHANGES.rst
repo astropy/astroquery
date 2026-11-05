@@ -15,6 +15,9 @@ Service fixes and enhancements
 mast
 ^^^^
 
+- Added support to the ``MastMissions.get_product`` method for streaming parquet files directly to memory as an 
+  `~astropy.table.Table` object. [#3702]
+  
 - Update ``MastMissions.get_product`` to accept an ``~astropy.Table.Row`` describing a product as input. [#3719]
 
 - Bugfix where Roman Coronograph Instrument (``roman_cgi``) FITS products with a presigned S3 URL raise an authentication
