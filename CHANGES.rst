@@ -12,6 +12,13 @@ esa.emds.cheops
 Service fixes and enhancements
 ------------------------------
 
+alma
+^^^^
+
+- Add ``get_data_urls`` and ``get_data`` so filtered TAP results can be
+  mapped to download URLs and optional spatial and frequency cutouts
+  [#3660].
+
 mast
 ^^^^
 
