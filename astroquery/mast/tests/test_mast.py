@@ -341,6 +341,31 @@ def test_missions_query_criteria_async_with_missing_results():
         services._json_to_table(json.loads(responses), 'results')
 
 
+@pytest.mark.parametrize('select_cols, sort_by', [
+    ('pass_id', 'pass_id'),
+    ('pass', 'pass'),
+    ('pass, pass_id', ['pass', 'pass_id']),
+    (['pass', 'pass_id'], ['pass', 'pass_id']),
+])
+@pytest.mark.parametrize('has_pass_id', [False, True])
+def test_missions_query_pass_column_alias(mocker, select_cols, sort_by, has_pass_id):
+    missions = MastMissions(mission='roman')
+    columns = ['pass', 'pass_id'] if has_pass_id else ['pass']
+    missions.columns['roman'] = Table({'name': columns})
+    request = mocker.patch.object(missions._service_api_connection, 'missions_request_async')
+
+    missions.query_criteria_async(select_cols=select_cols, sort_by=sort_by)
+
+    params = request.call_args.args[1]
+    selected = [col.strip() for col in select_cols.split(',')] if isinstance(select_cols, str) else select_cols
+    sorted_cols = [sort_by] if isinstance(sort_by, str) else sort_by
+    if not has_pass_id:
+        selected = ['pass' if col == 'pass_id' else col for col in selected]
+        sorted_cols = ['pass' if col == 'pass_id' else col for col in sorted_cols]
+    assert params['select_cols'][:len(selected)] == selected
+    assert params['sort_by'] == sorted_cols
+
+
 def test_missions_query_criteria():
     result = MastMissions.query_criteria(
         coordinates=regionCoords,
@@ -1214,7 +1239,7 @@ def test_missions_get_product_asdf_partial_packages_missing(mocker, mock_asdf_op
 
 @pytest.mark.parametrize(
     ('dependency', 'message'),
-    [('fsspec', 'The "fsspec" package is required'), ('asdf', 'The "asdf" package is required')],
+    [('fsspec', r'The "fsspec\[http\]" package is required'), ('asdf', 'The "asdf" package is required')],
 )
 def test_missions_get_product_asdf_missing_dependency(mocker, dependency, message):
     if dependency == 'asdf' and missions_module.HAS_FSSPEC is False:

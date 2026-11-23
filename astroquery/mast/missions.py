@@ -14,7 +14,7 @@ import warnings
 from collections.abc import Iterable
 from json import JSONDecodeError
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urlsplit, urlunsplit
 
 import astropy.units as u
 import numpy as np
@@ -471,6 +471,8 @@ class MastMissionsClass(MastQueryWithLogin):
                     "`select_cols` must contain only strings (column names)."
                 )
             col = col.strip()
+            if col == 'pass_id' and 'pass_id' not in all_columns and 'pass' in all_columns:
+                col = 'pass'
             if col not in all_columns:
                 closest_match = difflib.get_close_matches(col, all_columns, n=1)
                 suggestion = f' Did you mean "{closest_match[0]}"?' if closest_match else ''
@@ -605,6 +607,8 @@ class MastMissionsClass(MastQueryWithLogin):
             If None, a default set of columns will be returned.
             Can either be an iterable of column names, a comma-separated string of column names,
             or 'all'/'*' to return all available columns.
+            For Roman, ``pass_id`` may be used as an alias for ``pass`` in both
+            ``select_cols`` and ``sort_by``.
         resolver : str, optional
             Default is None. The resolver to use when resolving a named target into coordinates. Valid options are
             "SIMBAD" and "NED". If not specified, the default resolver order will be used. Please see the
@@ -667,6 +671,10 @@ class MastMissionsClass(MastQueryWithLogin):
 
         self._build_params_from_criteria(params, **criteria)
 
+        columns = self.columns[self.mission]['name']
+        if isinstance(params.get('sort_by'), (list, tuple)) and 'pass' in columns and 'pass_id' not in columns:
+            params['sort_by'] = ['pass' if col == 'pass_id' else col for col in params['sort_by']]
+
         return self._service_api_connection.missions_request_async(self.service, params)
 
     @class_or_instance
@@ -696,6 +704,8 @@ class MastMissionsClass(MastQueryWithLogin):
             If None, a default set of columns will be returned.
             Can either be an iterable of column names, a comma-separated string of column names,
             or 'all'/'*' to return all available columns.
+            For Roman, ``pass_id`` may be used as an alias for ``pass`` in both
+            ``select_cols`` and ``sort_by``.
         count_only : bool, optional
             Default is False. If True, only the count of matching datasets will be returned.
         **criteria
@@ -752,6 +762,8 @@ class MastMissionsClass(MastQueryWithLogin):
             If None, a default set of columns will be returned.
             Can either be an iterable of column names, a comma-separated string of column names,
             or 'all'/'*' to return all available columns.
+            For Roman, ``pass_id`` may be used as an alias for ``pass`` in both
+            ``select_cols`` and ``sort_by``.
         resolver : str, optional
             Default is None. The resolver to use when resolving a named target into coordinates. Valid options are
             "SIMBAD" and "NED". If not specified, the default resolver order will be used. Please see the
@@ -955,7 +967,19 @@ class MastMissionsClass(MastQueryWithLogin):
         response.raise_for_status()
         download_info = response.json()
 
-        return download_info.get('url', full_url)
+        download_url = download_info.get('url')
+
+        if current_mission in ['classy', 'ullyses', 'iue']:
+            # Split the URL so we only encode the query value
+            parts = urlsplit(download_url)
+            key, val = parts.query.split("=", 1)
+
+            # Encode the URI
+            encoded_query = f"{key}={quote(val, safe='')}"
+            encoded_url = urlunsplit((parts.scheme, parts.netloc, parts.path, encoded_query, parts.fragment))
+            return encoded_url
+
+        return download_url
 
     def _warn_no_auth(self, download_url):
         """
@@ -1222,8 +1246,8 @@ class MastMissionsClass(MastQueryWithLogin):
                 return fits.open(download_url, **kwargs)
             elif uri.endswith(".asdf"):
                 if not HAS_FSSPEC:
-                    raise ImportError('The "fsspec" package is required to read products directly from a URI. '
-                                      'Please install it with `pip install fsspec` or install astroquery with '
+                    raise ImportError('The "fsspec[http]" package is required to read products directly from a URI. '
+                                      'Please install it with `pip install fsspec[http]` or install astroquery with '
                                       'optional dependencies using `pip install astroquery[all]`.')
                 if not HAS_ASDF:
                     raise ImportError('The "asdf" package is required to read ASDF files. Please install it with '
