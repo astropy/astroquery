@@ -203,6 +203,11 @@ esa.isla
 
 - Internal refactor of the module to use to PyVO. [#3511]
 
+esa.jwst
+^^^^^^^^
+
+- Internal refactor of the module to use to PyVO. [#3592]
+
 esa.xmm_newton
 ^^^^^^^^^^^^^^
 
