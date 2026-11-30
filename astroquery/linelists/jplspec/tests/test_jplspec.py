@@ -69,7 +69,7 @@ def test_input_multi():
                                          parse_name_locally=True,
                                          get_query_payload=True)
     response = dict(response)
-    assert set(response['Mol']) == set((18003, 19002, 19003, 20003, 21001))
+    assert set(response['Mol']) == {18003, 19002, 19003, 20003, 21001}
     np.testing.assert_almost_equal(response['MinNu'], 500.)
     np.testing.assert_almost_equal(response['MaxNu'], 1000.)
 
@@ -80,8 +80,8 @@ def test_query():
     tbl = JPLSpec._parse_result(response)
     assert isinstance(tbl, Table)
     assert len(tbl) == 8
-    assert set(tbl.keys()) == set(['FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
-                                   'TAG', 'QNFMT', 'QN\'', 'QN"'])
+    assert set(tbl.keys()) == {'FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
+                                   'TAG', 'QNFMT', 'QN\'', 'QN"'}
 
     assert tbl['FREQ'][0] == 115271.2018
     assert tbl['ERR'][0] == .0005
@@ -98,8 +98,8 @@ def test_query_truncated():
     tbl = JPLSpec._parse_result(response)
     assert isinstance(tbl, Table)
     assert len(tbl) == 6
-    assert set(tbl.keys()) == set(['FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
-                                   'TAG', 'QNFMT', 'QN\'', 'QN"'])
+    assert set(tbl.keys()) == {'FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
+                                   'TAG', 'QNFMT', 'QN\'', 'QN"'}
 
     assert tbl['FREQ'][0] == 115271.2018
     assert tbl['ERR'][0] == .0005
@@ -113,8 +113,8 @@ def test_query_multi():
     tbl = JPLSpec._parse_result(response)
     assert isinstance(tbl, Table)
     assert len(tbl) == 208
-    assert set(tbl.keys()) == set(['FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
-                                   'TAG', 'QNFMT', 'QN\'', 'QN"'])
+    assert set(tbl.keys()) == {'FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
+                                   'TAG', 'QNFMT', 'QN\'', 'QN"'}
 
     assert tbl['FREQ'][0] == 503568.5200
     assert tbl['ERR'][0] == 0.0200
@@ -133,11 +133,11 @@ def test_parse_cat():
     # Check table structure
     assert isinstance(tbl, Table)
     assert len(tbl) > 0
-    assert set(tbl.keys()) == set(['FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
+    assert set(tbl.keys()) == {'FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
                                    'TAG', 'QNFMT', 'Lab',
                                    'QN"1', 'QN"2', 'QN"3', 'QN"4',
                                    "QN'1", "QN'2", "QN'3", "QN'4"
-                                   ])
+                                   }
 
     # Check units
     assert tbl['FREQ'].unit == u.MHz

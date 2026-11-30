@@ -88,7 +88,7 @@ class EuclidClass(TapPlus):
 
         url_server = conf.ENVIRONMENTS[environment]['url_server']
 
-        super(EuclidClass, self).__init__(url=url_server,
+        super().__init__(url=url_server,
                                           server_context='tap-server',
                                           tap_context="tap",
                                           upload_context="Upload",
@@ -524,7 +524,7 @@ class EuclidClass(TapPlus):
                 ORDER BY
                   dist ASC
                 """.format(**{'ra_column': ra_column_name,
-                              'row_limit': "TOP {0}".format(self.ROW_LIMIT) if self.ROW_LIMIT > 0 else "",
+                              'row_limit': f"TOP {self.ROW_LIMIT}" if self.ROW_LIMIT > 0 else "",
                               'dec_column': dec_column_name, 'columns': columns, 'ra': ra, 'dec': dec,
                               'radius': radius_deg, 'table_name': table_name})
 
@@ -627,7 +627,7 @@ class EuclidClass(TapPlus):
                 ORDER BY
                   dist ASC
                 """.format(**{'ra_column': ra_column_name,
-                              'row_limit': "TOP {0}".format(self.ROW_LIMIT) if self.ROW_LIMIT > 0 else "",
+                              'row_limit': f"TOP {self.ROW_LIMIT}" if self.ROW_LIMIT > 0 else "",
                               'dec_column': dec_column_name, 'columns': columns, 'ra': ra, 'dec': dec,
                               'radius': radius_deg, 'table_name': table_name})
 
@@ -1962,14 +1962,12 @@ class EuclidClass(TapPlus):
             filtered = filtered[filtered[column] == value]
             if filtered is None or not filtered:
                 raise ValueError(
-                    (
                         "Invalid parameter combination:\n"
                         f"category={category}\n"
                         f"group={group}\n"
                         f"product_type={product_type}\n\n"
                         "Valid values:\n"
                         f"{pprint.pformat(le3_table)}"
-                    )
                 )
 
         conditions = [f"release_name='{dataset_release}'"]

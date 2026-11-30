@@ -116,8 +116,8 @@ class MastAuth:
             for key, value in info.items():
                 if isinstance(value, dict):
                     for subkey, subval in value.items():
-                        print("{}.{}: {}".format(key, subkey, subval))
+                        print(f"{key}.{subkey}: {subval}")
                 else:
-                    print("{}: {}".format(key, value))
+                    print(f"{key}: {value}")
 
         return info

@@ -125,7 +125,7 @@ class LamdaClass(BaseQuery):
         if cache and hasattr(self, '_molecule_dict'):
             return self._molecule_dict
         elif cache and os.path.isfile(self.moldict_path):
-            with open(self.moldict_path, 'r') as f:
+            with open(self.moldict_path) as f:
                 md = json.load(f)
             return md
 
@@ -345,7 +345,7 @@ def parse_lamda_lines(data):
                                                    _cln(line).split()]
             continue
         if len(collrates[collider]) < meta_coll[collname]['ntrans']:
-            trans, up, low = [int(x) for x in _cln(line).split()[:3]]
+            trans, up, low = (int(x) for x in _cln(line).split()[:3])
             temperatures = [float(x) for x in _cln(line).split()[3:]]
             collrates[collider].append([trans, up, low] + temperatures)
         if len(collrates[collider]) == meta_coll[collname]['ntrans']:
@@ -380,7 +380,7 @@ def parse_lamda_lines(data):
     for collider in collrates:
         collname = collider_ids[collider]
         coll_table_names = (['Transition', 'Upper', 'Lower']
-                            + ['C_ij(T={0:d})'.format(tem) for tem in
+                            + [f'C_ij(T={tem:d})' for tem in
                                meta_coll[collname]["temperatures"]])
         coll_table_columns = [table.Column(name=name, data=data)
                               for name, data in zip(coll_table_names,

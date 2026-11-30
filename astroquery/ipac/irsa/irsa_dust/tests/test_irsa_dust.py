@@ -44,7 +44,7 @@ galcoords = {"m31": SkyCoord(ra=10.6847083 * u.deg, dec=41.26875 * u.deg, frame=
 
 def format(coord):
     C = coord.transform_to('fk5')
-    return "{0} {1}".format(C.ra.deg, C.dec.deg)
+    return f"{C.ra.deg} {C.dec.deg}"
 
 
 @pytest.fixture
@@ -75,7 +75,7 @@ class DustTestCase:
         return os.path.join(data_dir, filename)
 
     def read_data(self, filename):
-        with open(self.data(filename), "r") as f:
+        with open(self.data(filename)) as f:
             return f.read()
 
 

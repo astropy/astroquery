@@ -67,7 +67,7 @@ def mock_get(self, method, url, *args, **kwargs):  # pragma: nocover
     assert params is not None
 
     try:
-        with open(RESPONSE_FILE, "r") as f:
+        with open(RESPONSE_FILE) as f:
             responses = json.load(f)
     except FileNotFoundError:
         responses = {}
@@ -90,12 +90,12 @@ def mock_get(self, method, url, *args, **kwargs):  # pragma: nocover
         responses[table] = responses.get(table, [])
         responses[table].append(key)
         index = len(responses[table]) - 1
-        with open(os.path.join(TEST_DATA, "{0}_expect_{1}.txt".format(table, index)), "w") as f:
+        with open(os.path.join(TEST_DATA, f"{table}_expect_{index}.txt"), "w") as f:
             f.write(resp.text)
         with open(RESPONSE_FILE, "w") as f:
             json.dump(responses, f, sort_keys=True, indent=2)
 
-    with open(os.path.join(TEST_DATA, "{0}_expect_{1}.txt".format(table, index)), "r") as f:
+    with open(os.path.join(TEST_DATA, f"{table}_expect_{index}.txt")) as f:
         data = f.read()
 
     return MockResponse(data.encode("utf-8"))

@@ -193,7 +193,7 @@ class TableList(list):
         if ntables == 0:
             return "Empty TableList"
 
-        header_str = "TableList with {keylen} tables:".format(keylen=ntables)
+        header_str = f"TableList with {ntables} tables:"
         body_str = "\n".join(["\t'{t_number}:{t_name}' with {ncol} column(s) "
                               "and {nrow} row(s) "
                               .format(t_number=t_number, t_name=t_name,

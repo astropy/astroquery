@@ -72,7 +72,7 @@ class CosmoSimClass(QueryWithLogin):
 
         # login after login (interactive)
         if hasattr(self, 'username'):
-            log.warning("Attempting to login while another user ({0}) "
+            log.warning("Attempting to login while another user ({}) "
                         "is already logged in.".format(self.username))
             self.check_login_status()
             return
@@ -84,7 +84,7 @@ class CosmoSimClass(QueryWithLogin):
             "astroquery:www.cosmosim.org", username, reenter=reenter_password)
 
         # Authenticate
-        warnings.warn("Authenticating {0} on www.cosmosim.org..."
+        warnings.warn("Authenticating {} on www.cosmosim.org..."
                       .format(self.username))
         authenticated = self._request('POST', CosmoSim.QUERY_URL,
                                       auth=(self.username, self.password),
@@ -134,10 +134,10 @@ class CosmoSimClass(QueryWithLogin):
                 try:
                     keyring.delete_password("astroquery:www.cosmosim.org",
                                             self.username)
-                    warnings.warn("Removed password for {0} in the keychain."
+                    warnings.warn("Removed password for {} in the keychain."
                                   .format(self.username))
                 except keyring.errors.PasswordDeleteError:
-                    warnings.warn("Password for {0} was never stored in the "
+                    warnings.warn("Password for {} was never stored in the "
                                   "keychain.".format(self.username))
 
             del self.session
@@ -157,14 +157,14 @@ class CosmoSimClass(QueryWithLogin):
                                           auth=(self.username, self.password),
                                           cache=False)
             if authenticated.status_code == 200:
-                warnings.warn("Status: You are logged in as {0}."
+                warnings.warn("Status: You are logged in as {}."
                               .format(self.username))
                 soup = BeautifulSoup(authenticated.content, "lxml")
                 self.delete_job(jobid=str(soup.find("uws:jobref")["id"]),
                                 squash=True)
             else:
                 warnings.warn("Status: The username/password combination "
-                              "for {0} appears to be incorrect."
+                              "for {} appears to be incorrect."
                               .format(self.username))
                 warnings.warn("Please re-attempt to login with your cosmosim "
                               "credentials.")
@@ -216,13 +216,13 @@ class CosmoSimClass(QueryWithLogin):
             phase = soup.find("uws:phase").string
             if phase in ['ERROR']:
                 warnings.warn("No table was generated for job with phase "
-                              "`{0}`".format(phase))
-                gen_tablename = "{0}".format(phase)
+                              "`{}`".format(phase))
+                gen_tablename = f"{phase}"
             else:
                 gen_tablename = str(soup.find(id="table").string)
-            log.warning("Table name {0} is already taken."
+            log.warning("Table name {} is already taken."
                         .format(tablename))
-            warnings.warn("Generated table name: {0}".format(gen_tablename))
+            warnings.warn(f"Generated table name: {gen_tablename}")
         elif tablename is None:
             result = self._request('POST', CosmoSim.QUERY_URL,
                                    auth=(self.username, self.password),
@@ -240,7 +240,7 @@ class CosmoSimClass(QueryWithLogin):
 
         soup = BeautifulSoup(result.content, "lxml")
         self.current_job = str(soup.find("uws:jobref")["id"])
-        warnings.warn("Job created: {}".format(self.current_job))
+        warnings.warn(f"Job created: {self.current_job}")
 
         if mail or text:
             self._initialize_alerting(self.current_job, mail=mail, text=text)
@@ -289,7 +289,7 @@ class CosmoSimClass(QueryWithLogin):
                 jobid = self.current_job
 
         response = self._request(
-            'GET', CosmoSim.QUERY_URL + '/{}'.format(jobid) + '/phase',
+            'GET', CosmoSim.QUERY_URL + f'/{jobid}' + '/phase',
             auth=(self.username, self.password), data={'print': 'b'},
             cache=False)
 
@@ -332,7 +332,7 @@ class CosmoSimClass(QueryWithLogin):
         for tag in soup.find_all({"uws:jobref"}):
             tag_phase = str(tag.find('uws:phase').string)
             if tag_phase in ['COMPLETED', 'EXECUTING', 'ABORTED', 'ERROR']:
-                self.job_dict['{0}'.format(tag.get('xlink:href')
+                self.job_dict['{}'.format(tag.get('xlink:href')
                                            .split('/')[-1])] = tag_phase
             else:
                 self.job_dict[str(tag.get('id'))] = tag_phase
@@ -341,7 +341,7 @@ class CosmoSimClass(QueryWithLogin):
             phase = [phase[i].upper() for i in range(len(phase))]
 
         if regex:
-            pattern = re.compile("{}".format(regex))
+            pattern = re.compile(f"{regex}")
             try:
                 groups = [pattern.match(self.table_dict.values()[i]).group()
                           for i in range(len(self.table_dict.values()))
@@ -352,7 +352,7 @@ class CosmoSimClass(QueryWithLogin):
                                    if groups[i] in self.table_dict.values()]
             except AttributeError:
                 warnings.warn('No tables matching the regular expression '
-                              '`{0}` were found.'.format(regex))
+                              '`{}` were found.'.format(regex))
                 matching_tables = self.table_dict.values()
 
             if phase:
@@ -551,7 +551,7 @@ class CosmoSimClass(QueryWithLogin):
             response_list = [
                 self._request(
                     'GET',
-                    CosmoSim.QUERY_URL + "/{}".format(completed_jobids[i]),
+                    CosmoSim.QUERY_URL + f"/{completed_jobids[i]}",
                     auth=(self.username, self.password), cache=False)
                 for i in range(len(completed_jobids))]
             self.response_dict_current = {}
@@ -562,7 +562,7 @@ class CosmoSimClass(QueryWithLogin):
             if self.job_dict[jobid] == 'COMPLETED':
                 response_list = [
                     self._request(
-                        'GET', CosmoSim.QUERY_URL + "/{}".format(jobid),
+                        'GET', CosmoSim.QUERY_URL + f"/{jobid}",
                         auth=(self.username, self.password), cache=False)]
                 self.response_dict_current = {}
                 self.response_dict_current[jobid] = (
@@ -629,7 +629,7 @@ class CosmoSimClass(QueryWithLogin):
                          for key in self.job_dict.keys()
                          if self.job_dict[key] == 'COMPLETED']
         response_list = [self._request('GET',
-                                       CosmoSim.QUERY_URL + "/{}".format(i),
+                                       CosmoSim.QUERY_URL + f"/{i}",
                                        auth=(self.username, self.password),
                                        cache=False)
                          for i in completed_ids]
@@ -658,12 +658,12 @@ class CosmoSimClass(QueryWithLogin):
 
         if jobid is None:
             print("Job Summary:\n"
-                  "There are {0} jobs with phase: COMPLETED.\n"
-                  "There are {1} jobs with phase: ERROR.\n"
-                  "There are {2} jobs with phase: ABORTED.\n"
-                  "There are {3} jobs with phase: PENDING.\n"
-                  "There are {4} jobs with phase: EXECUTING.\n"
-                  "There are {5} jobs with phase: QUEUED.\n"
+                  "There are {} jobs with phase: COMPLETED.\n"
+                  "There are {} jobs with phase: ERROR.\n"
+                  "There are {} jobs with phase: ABORTED.\n"
+                  "There are {} jobs with phase: PENDING.\n"
+                  "There are {} jobs with phase: EXECUTING.\n"
+                  "There are {} jobs with phase: QUEUED.\n"
                   "Try providing a jobid for the job you'd like to "
                   "know more about.\n To see a list of all jobs, use "
                   "`check_all_jobs()`."
@@ -676,7 +676,7 @@ class CosmoSimClass(QueryWithLogin):
             return
         else:
             response_list = [self._request(
-                'GET', CosmoSim.QUERY_URL + "/{}".format(jobid),
+                'GET', CosmoSim.QUERY_URL + f"/{jobid}",
                 auth=(self.username, self.password), cache=False)]
 
             if response_list[0].ok is False:
@@ -731,7 +731,7 @@ class CosmoSimClass(QueryWithLogin):
         if self.job_dict[jobid] in ['COMPLETED', 'ERROR',
                                     'ABORTED', 'PENDING']:
             result = self.session.delete(
-                CosmoSim.QUERY_URL + "/{}".format(jobid),
+                CosmoSim.QUERY_URL + f"/{jobid}",
                 auth=(self.username, self.password), data={'follow': ''})
 
         else:
@@ -742,7 +742,7 @@ class CosmoSimClass(QueryWithLogin):
         if not result.ok:
             result.raise_for_status()
         if squash is None:
-            warnings.warn('Deleted job: {}'.format(jobid))
+            warnings.warn(f'Deleted job: {jobid}')
 
         return result
 
@@ -771,7 +771,7 @@ class CosmoSimClass(QueryWithLogin):
         self.check_all_jobs()
 
         if regex:
-            pattern = re.compile("{}".format(regex))
+            pattern = re.compile(f"{regex}")
             groups = [pattern.match(self.table_dict.values()[i]).group()
                       for i in range(len(self.table_dict.values()))]
             matching_tables = [groups[i] for i in range(len(groups))
@@ -785,24 +785,24 @@ class CosmoSimClass(QueryWithLogin):
                         if key in self.table_dict.keys():
                             if self.table_dict[key] in matching_tables:
                                 result = self.session.delete(
-                                    CosmoSim.QUERY_URL + "/{}".format(key),
+                                    CosmoSim.QUERY_URL + f"/{key}",
                                     auth=(self.username, self.password),
                                     data={'follow': ''})
                                 if not result.ok:
                                     result.raise_for_status()
-                                warnings.warn("Deleted job: {0} (Table: {1})"
+                                warnings.warn("Deleted job: {} (Table: {})"
                                               .format(key,
                                                       self.table_dict[key]))
             if not regex:
                 for key in self.job_dict.keys():
                     if self.job_dict[key] in phase:
                         result = self.session.delete(
-                            CosmoSim.QUERY_URL + "/{}".format(key),
+                            CosmoSim.QUERY_URL + f"/{key}",
                             auth=(self.username, self.password),
                             data={'follow': ''})
                         if not result.ok:
                             result.raise_for_status()
-                        warnings.warn("Deleted job: {}".format(key))
+                        warnings.warn(f"Deleted job: {key}")
 
         if not phase:
             if regex:
@@ -810,22 +810,22 @@ class CosmoSimClass(QueryWithLogin):
                     if key in self.table_dict.keys():
                         if self.table_dict[key] in matching_tables:
                             result = self.session.delete(
-                                CosmoSim.QUERY_URL + "/{}".format(key),
+                                CosmoSim.QUERY_URL + f"/{key}",
                                 auth=(self.username, self.password),
                                 data={'follow': ''})
                             if not result.ok:
                                 result.raise_for_status()
-                            warnings.warn("Deleted job: {0} (Table: {1})"
+                            warnings.warn("Deleted job: {} (Table: {})"
                                           .format(key, self.table_dict[key]))
             if not regex:
                 for key in self.job_dict.keys():
                     result = self.session.delete(
-                        CosmoSim.QUERY_URL + "/{}".format(key),
+                        CosmoSim.QUERY_URL + f"/{key}",
                         auth=(self.username, self.password),
                         data={'follow': ''})
                     if not result.ok:
                         result.raise_for_status()
-                    warnings.warn("Deleted job: {}".format(key))
+                    warnings.warn(f"Deleted job: {key}")
 
         self._existing_tables()
         return
@@ -903,15 +903,15 @@ class CosmoSimClass(QueryWithLogin):
             info_list = []
             tmp2_largest = 0
             for proj in projects:
-                size = len((self.db_dict['{0}'.format(proj)].keys()))
-                proj_list += (['@ {}'.format(proj)]
+                size = len(self.db_dict[f'{proj}'].keys())
+                proj_list += ([f'@ {proj}']
                               + ['' for i in range(size - 1)]
                               + ['-' * (largest + 2)])
                 tmp_largest = max([len(str(key))
                                    for key in self.db_dict[proj].keys()])
-                attr_list += (['@ {}'.format(key)
+                attr_list += ([f'@ {key}'
                               if isinstance(self.db_dict[proj][key], dict)
-                              else '{}:'.format(key)
+                              else f'{key}:'
                               for key in self.db_dict[proj].keys()]
                               + ['-' * (tmp_largest + 2)])
                 tmpinfosize = max([len(self.db_dict[proj][key])
@@ -954,21 +954,21 @@ class CosmoSimClass(QueryWithLogin):
                                                    [col].keys())))
                         except (KeyError, NameError):
                             log.error("Must first specify a valid column "
-                                      "of the `{0}` table within the `{1}`"
+                                      "of the `{}` table within the `{}`"
                                       " db".format(table, db))
                             return
                 except (KeyError, NameError):
                     log.error("Must first specify a valid table within "
-                              "the `{0}` db.".format(db))
+                              "the `{}` db.".format(db))
                     return
 
-            t['Projects'] = (['--> @ {}:'.format(db)] + ['' for i in range(size2 - 1)])
+            t['Projects'] = ([f'--> @ {db}:'] + ['' for i in range(size2 - 1)])
             t['Project Items'] = (
-                ['--> @ {}:'.format(key)
+                [f'--> @ {key}:'
                  if (isinstance(self.db_dict[db][key], dict)
                      and (len(list(self.db_dict[db][key].keys()))
                           == len(list(self.db_dict[db]['tables'].keys()))))
-                 else '@ {}'.format(key)
+                 else f'@ {key}'
                  if (isinstance(self.db_dict[db][key], dict)
                      and (len(list(self.db_dict[db][key].keys()))
                           != len(self.db_dict[db]['tables'].keys())))
@@ -978,7 +978,7 @@ class CosmoSimClass(QueryWithLogin):
             if not table:
                 if not col:
                     reordered = sorted(max(slist, key=np.size), key=len)
-                    t['Tables'] = ['@ {}'.format(i)
+                    t['Tables'] = [f'@ {i}'
                                    if isinstance(self.db_dict[db]['tables'][i],
                                                  dict)
                                    else str(i)
@@ -990,9 +990,9 @@ class CosmoSimClass(QueryWithLogin):
                     + sorted([key for key in self.db_dict[db]['tables'].keys()
                               if key != table], key=len))
                 t['Tables'] = (
-                    ['--> @ {}:'.format(i)
+                    [f'--> @ {i}:'
                      if (i == table and isinstance(self.db_dict[db]['tables'][i], dict))
-                     else '@ {}'.format(i)
+                     else f'@ {i}'
                      if (i != table and isinstance(self.db_dict[db]['tables'][i], dict))
                      else str(i)
                      for i in reordered] + ['' for j in range(size2 - len(reordered))])
@@ -1014,11 +1014,11 @@ class CosmoSimClass(QueryWithLogin):
                     for i in reordered:
                         c = columns[i]
                         if isinstance(c, dict) and i == col:
-                            temp_columns.append('--> @ {}:'.format(i))
+                            temp_columns.append(f'--> @ {i}:')
                         elif not isinstance(c, dict) and i == col:
-                            temp_columns.append('--> {}:'.format(i))
+                            temp_columns.append(f'--> {i}:')
                         elif isinstance(c, dict) and i != col:
-                            temp_columns.append('@ {}'.format(i))
+                            temp_columns.append(f'@ {i}')
                         else:
                             temp_columns.append(str(i))
 
@@ -1028,7 +1028,7 @@ class CosmoSimClass(QueryWithLogin):
 
                         colinfo_dict = col_dict = columns[col]
                         t['Col. Info'] = (
-                            ['{} : {}'.format(i, colinfo_dict[i])
+                            [f'{i} : {colinfo_dict[i]}'
                              for i in colinfo_dict.keys()] + ['' for j in range(size2 - len(colinfo_dict))])
                     else:
                         t['Columns'] = temp_columns
@@ -1043,15 +1043,15 @@ class CosmoSimClass(QueryWithLogin):
                         size_diff = size2 - len(tblcols_dict)
                         tmp_table = self.db_dict[db]['tables'][table]
                         t['Table Items'] = (
-                            ['@ {}'.format(i) if isinstance(tmp_table[i], dict)
-                             else '{}:'.format(i) for i in tblcols_dict] + ['' for i in range(size_diff)])
+                            [f'@ {i}' if isinstance(tmp_table[i], dict)
+                             else f'{i}:' for i in tblcols_dict] + ['' for i in range(size_diff)])
                         t['Table Info'] = (
                             [str(tmp_table[i])
                              if not isinstance(tmp_table[i], dict)
                              else '' for i in tblcols_dict] + ['' for i in range(size_diff)])
                         if len(col_dict) < size2:
                             t['Columns'] = (
-                                ['@ {}'.format(i)
+                                [f'@ {i}'
                                  if isinstance(tmp_table['columns'][i], dict)
                                  else str(i)
                                  for i in reordered] + ['' for i in range(size2 - len(col_dict))])
@@ -1105,7 +1105,7 @@ class CosmoSimClass(QueryWithLogin):
                 t.pprint()
             if format:
                 results = self._request(
-                    'GET', self.QUERY_URL + "/{}/results".format(jobid),
+                    'GET', self.QUERY_URL + f"/{jobid}/results",
                     auth=(self.username, self.password))
                 soup = BeautifulSoup(results.content, "lxml")
                 urls = [i.get('xlink:href')
@@ -1221,7 +1221,7 @@ class CosmoSimClass(QueryWithLogin):
             part = MIMEBase('application', 'octet-stream')
             part.set_payload(open(attach[i], 'rb').read())
             message.email.Encoders.encode_base64(part)
-            part.add_header('Content-Disposition', 'attachment; filename="{0}"'
+            part.add_header('Content-Disposition', 'attachment; filename="{}"'
                             .format(os.path.basename(attach[i])))
             msg.attach(part)
         mailServer = smtplib.SMTP('smtp.gmail.com', 587)
@@ -1250,7 +1250,7 @@ class CosmoSimClass(QueryWithLogin):
         server = smtplib.SMTP("smtp.gmail.com", 587)
         server.starttls()
         server.login(self._smsaddress, self._smspw)
-        server.sendmail(str(fromwhom), '{}@vtext.com'.format(number),
+        server.sendmail(str(fromwhom), f'{number}@vtext.com',
                         str(text))
         server.quit()
 
@@ -1291,7 +1291,7 @@ class CosmoSimClass(QueryWithLogin):
         # already completed) before running on a loop
         phase = self._check_phase(jobid)
         if phase in ['COMPLETED', 'ABORTED', 'ERROR']:
-            warnings.warn("JobID {0} has finished with status {1}."
+            warnings.warn("JobID {} has finished with status {}."
                           .format(jobid, phase))
             self.alert_completed = True
         elif phase in ['EXECUTING', 'PENDING', 'QUEUED']:
@@ -1348,14 +1348,14 @@ class AlertThread:
 
             phase = self._check_phase(jobid)
             if phase in ['COMPLETED', 'ABORTED', 'ERROR']:
-                warnings.warn("JobID {0} has finished with status {1}."
+                warnings.warn("JobID {} has finished with status {}."
                               .format(jobid, phase))
                 self.alert_completed = True
                 time.sleep(1)
                 self.general_job_info(jobid)
                 if self.alert_email:
                     self._mail(
-                        self.alert_email, ("Job {0} Completed with phase {1}."
+                        self.alert_email, ("Job {} Completed with phase {}."
                                            .format(jobid, phase)),
                         "{}".format(
                             self.response_dict_current[jobid]['content']))
@@ -1363,7 +1363,7 @@ class AlertThread:
                 if self.alert_text:
                     self._text(self._smsaddress,
                                self.alert_text,
-                               ("Job {0} Completed with phase {1}."
+                               ("Job {} Completed with phase {}."
                                 .format(jobid, phase)))
 
             time.sleep(deltat)

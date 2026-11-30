@@ -1,4 +1,3 @@
-
 from astropy import config as _config
 
 

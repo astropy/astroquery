@@ -59,7 +59,7 @@ class TestEsaHubbleRemoteData:
 
     def test_download_product(self):
         result = esa_hubble.query_tap(query=self.hst_query)
-        observation_id = np.random.choice((result['observation_id']))
+        observation_id = np.random.choice(result['observation_id'])
         temp_file = os.path.join(self.temp_folder.name, observation_id)
         esa_hubble.download_product(observation_id=observation_id,
                                     filename=temp_file)

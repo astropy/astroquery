@@ -218,7 +218,7 @@ def conesearch(center, radius, *, verb=1, catalog_db=None,
             url = catalog['url']
 
         if verbose:  # pragma: no cover
-            color_print('Trying {0}'.format(url), 'green')
+            color_print(f'Trying {url}', 'green')
 
         try:
             r = ConeSearch.query_region(
@@ -240,7 +240,7 @@ def conesearch(center, radius, *, verb=1, catalog_db=None,
 
     if result is None and n_timed_out > 0:
         err_msg = ('None of the available catalogs returned valid results.'
-                   ' ({0} URL(s) timed out.)'.format(n_timed_out))
+                   ' ({} URL(s) timed out.)'.format(n_timed_out))
         warnings.warn(err_msg, NoResultsWarning)
 
     return result
@@ -458,12 +458,12 @@ def predict_search(url, *args, **kwargs):
 
     if t_est < 0 or t_coeffs[1] < 0:  # pragma: no cover
         warnings.warn(
-            'Estimated runtime ({0} s) is non-physical with slope of '
-            '{1}'.format(t_est, t_coeffs[1]), AstropyUserWarning)
+            'Estimated runtime ({} s) is non-physical with slope of '
+            '{}'.format(t_est, t_coeffs[1]), AstropyUserWarning)
     elif t_est > conf.timeout:  # pragma: no cover
         warnings.warn(
             'Estimated runtime is longer than timeout of '
-            '{0} s'.format(conf.timeout), AstropyUserWarning)
+            '{} s'.format(conf.timeout), AstropyUserWarning)
 
     # Predict number of objects
     sr_arr = sorted(cs_pred.results)  # Orig with floating point error
@@ -473,8 +473,8 @@ def predict_search(url, *args, **kwargs):
     n_est = int(round(n_fitfunc(sr)))
 
     if n_est < 0 or n_coeffs[0] < 0:  # pragma: no cover
-        warnings.warn('Estimated #objects ({0}) is non-physical with slope of '
-                      '{1}'.format(n_est, n_coeffs[0]), AstropyUserWarning)
+        warnings.warn('Estimated #objects ({}) is non-physical with slope of '
+                      '{}'.format(n_est, n_coeffs[0]), AstropyUserWarning)
 
     if plot:  # pragma: no cover
         import matplotlib.pyplot as plt

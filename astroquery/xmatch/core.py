@@ -131,7 +131,7 @@ class XMatchClass(BaseQuery):
         '''Check if table is a string, a `astropy.table.Table`, etc. and set
         query parameters accordingly.
         '''
-        catstr = 'cat{0}'.format(cat_index)
+        catstr = f'cat{cat_index}'
         if isinstance(cat, str):
             if (self.is_table_available(cat) and not cat.startswith("vizier:")):
                 # if we detect that the given name is a vizier table, we can make
@@ -165,8 +165,8 @@ class XMatchClass(BaseQuery):
                     f"'colDec{cat_index}' must be provided.")
             # if `cat1` is not a VizieR table,
             # it is assumed it's either a URL or an uploaded table
-            payload['colRA{0}'.format(cat_index)] = colRA
-            payload['colDec{0}'.format(cat_index)] = colDec
+            payload[f'colRA{cat_index}'] = colRA
+            payload[f'colDec{cat_index}'] = colDec
 
     def _prepare_area(self, payload, area):
         '''Set the area parameter in the payload'''
@@ -179,7 +179,7 @@ class XMatchClass(BaseQuery):
             payload['coneDec'] = cone_center.icrs.dec.deg
             payload['coneRadiusDeg'] = area.radius.to_value(u.deg)
         else:
-            raise ValueError('Unsupported area {}'.format(str(area)))
+            raise ValueError(f'Unsupported area {str(area)}')
 
     def is_table_available(self, table_id):
         """Return True if the passed CDS table identifier is one of the

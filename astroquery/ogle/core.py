@@ -118,8 +118,8 @@ class OgleClass(BaseQuery):
         # Determine the coord object type and generate list of coordinates
         lon, lat = self._parse_coords(coord, coord_sys)
         # Generate payload
-        query_header = '# {0} {1} {2}\n'.format(coord_sys, algorithm, quality)
-        sources = '\n'.join(['{0} {1}'.format(lo, la) for lo, la in
+        query_header = f'# {coord_sys} {algorithm} {quality}\n'
+        sources = '\n'.join([f'{lo} {la}' for lo, la in
                              zip(lon, lat)])
         file_data = query_header + sources
         files = {'file1': file_data}

@@ -195,7 +195,7 @@ class EinsteinProbeClass(EmdsClass):
         """
 
         safe_name = self._escape_adql_string(filename)
-        return "SELECT filepath, filename FROM {0} WHERE filename = '{1}'".format(table, safe_name)
+        return f"SELECT filepath, filename FROM {table} WHERE filename = '{safe_name}'"
 
     def _build_data_params(self, *, retrieval_type: str, query: str, size: str = None) -> dict:
         """

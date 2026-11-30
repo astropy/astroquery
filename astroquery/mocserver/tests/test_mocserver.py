@@ -115,7 +115,7 @@ def _mock_list_fields(monkeypatch):
     # ...     json.dump(dict(response.json()[0]))
     class MockedListFields:
         def json(self):
-            with open(Path(__file__).parent / "data" / "list_fields.json", "r") as f:
+            with open(Path(__file__).parent / "data" / "list_fields.json") as f:
                 return [json.load(f)]
 
     monkeypatch.setattr(requests.Session, 'send',
