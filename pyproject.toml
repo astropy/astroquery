@@ -60,7 +60,7 @@ all = [
    "astropy-healpix",
    "boto3",
    "botocore",
-   "regions>=0.5",
+   "regions>=0.8",
    "roman_datamodels",
    "Pillow",
 ]
