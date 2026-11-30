@@ -1,4 +1,4 @@
-0.4.12 (unreleased)
+0.4.12 (2026-11-30)
 ===================
 
 New Tools and Services
