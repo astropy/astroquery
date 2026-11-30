@@ -57,7 +57,7 @@ class UkidssClass(BaseWFAUClass):
 
     def __init__(self, *, username=None, password=None, community=None,
                  database='UKIDSSDR11PLUS', programme_id='all'):
-        super(UkidssClass, self).__init__(database=database,
+        super().__init__(database=database,
                                           programme_id=programme_id,
                                           username=username,
                                           community=community,

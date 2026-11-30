@@ -68,10 +68,10 @@ class ConeSearchResults:
         for typ in self.dbtypes:
             n_cur = len(self.catkeys[typ])
             n_tot += n_cur
-            str_list.append('{0}: {1} catalog(s)'.format(typ, n_cur))
+            str_list.append(f'{typ}: {n_cur} catalog(s)')
 
         if len(str_list) > 0:
-            str_list.append('total: {0} catalog(s)\n'.format(n_tot))
+            str_list.append(f'total: {n_tot} catalog(s)\n')
             fout.write('\n'.join(str_list))
 
     def list_cats(self, typ, *, fout=None, ignore_noncrit=False):
@@ -154,7 +154,7 @@ class ConeSearchResults:
         for typ in self.dbtypes:
             if key in self.catkeys[typ]:
                 str_list += [self.dbs[typ].get_catalog(key).dumps(),
-                             '\nFound in {0}'.format(typ)]
+                             f'\nFound in {typ}']
 
                 # Only has one match, so quits when it is found
                 break

@@ -19,7 +19,7 @@ def species_lookuptable(cache=True):
                             'species_lookuptable.json')
     if os.path.exists(lut_path) and cache:
         log.info("Loading cached molecular line ID database")
-        with open(lut_path, 'r') as fh:
+        with open(lut_path) as fh:
             lutdict = json.load(fh)
         lookuptable = SpeciesLookuptable(lutdict)
     else:
@@ -38,7 +38,7 @@ def species_lookuptable(cache=True):
         result = request.getspecies()
         molecules = result.data['Molecules']
 
-        lutdict = {"{0} {1}".format(molecules[key].ChemicalName,
+        lutdict = {"{} {}".format(molecules[key].ChemicalName,
                                     molecules[key].OrdinaryStructuralFormula):
                    molecules[key].VAMDCSpeciesID
                    for key in molecules}

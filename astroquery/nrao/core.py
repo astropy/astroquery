@@ -208,10 +208,10 @@ class NraoClass(BaseVOQuery):
         if not isinstance(radius, u.Quantity):
             rad = radius*u.deg
         obj_coord = commons.parse_coordinates(coordinates).icrs
-        ra_dec = '{}, {}'.format(obj_coord.to_string(), rad.to(u.deg).value)
+        ra_dec = f'{obj_coord.to_string()}, {rad.to(u.deg).value}'
         payload = dict(payload) if payload is not None else {}
         if 'ra_dec' in payload:
-            payload['ra_dec'] += ' | {}'.format(ra_dec)
+            payload['ra_dec'] += f' | {ra_dec}'
         else:
             payload['ra_dec'] = ra_dec
 
@@ -248,7 +248,7 @@ class NraoClass(BaseVOQuery):
         for arg in kwargs:
             value = kwargs[arg]
             if arg in payload:
-                payload[arg] = '{} {}'.format(payload[arg], value)
+                payload[arg] = f'{payload[arg]} {value}'
             else:
                 payload[arg] = value
 
@@ -288,7 +288,7 @@ class NraoClass(BaseVOQuery):
               "the ALMA astroquery module for the sake of convenience\n"
               "More elaborate queries on the ObsCore model "
               "are possible with `query_tap` methods")
-        print("  {0:33s} {1:35s} {2:35s}".format("Description",
+        print("  {:33s} {:35s} {:35s}".format("Description",
                                                  "Astroquery keyword",
                                                  "ObsCore keyword"))
         print("-"*103)
@@ -296,7 +296,7 @@ class NraoClass(BaseVOQuery):
             print()
             print(title)
             for row in section.items():
-                print("  {0:33s} {1:35s} {2:35s}".format(row[0], row[1][0], row[1][1]))
+                print(f"  {row[0]:33s} {row[1][0]:35s} {row[1][1]:35s}")
         print('\nExamples of queries:')
         print("Nrao.query({'project_code': '21A-409'})")
         print("Nrao.query({'source_name': 'L1157', 'band_list': ['Q', 'K']})")

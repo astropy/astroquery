@@ -52,7 +52,7 @@ class SkyViewClass(BaseQuery):
                         res.append((elem.get('name'), value))
         return {k: v
                 for (k, v) in res
-                if v not in [None, u'None', u'null'] and v
+                if v not in [None, 'None', 'null'] and v
                 }
 
     def _generate_payload(self, input=None):
@@ -251,7 +251,7 @@ class SkyViewClass(BaseQuery):
         if radius is not None:
             size_deg = str(radius.to(u.deg).value * 2)
         elif width is not None and height is not None:
-            size_deg = "{0},{1}".format(u.Quantity(width).to(u.deg).value,
+            size_deg = "{},{}".format(u.Quantity(width).to(u.deg).value,
                                         u.Quantity(height).to(u.deg).value)
         elif width is not None or height is not None:
             raise ValueError("Must specify width and height if you "

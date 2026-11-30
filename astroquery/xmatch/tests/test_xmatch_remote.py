@@ -30,7 +30,7 @@ def test_is_xmatch_up():
     try:
         requests.get("http://cdsxmatch.u-strasbg.fr/xmatch/api/v1/sync")
     except Exception as ex:
-        pytest.xfail("XMATCH appears to be down.  Exception was: {0}".format(ex))
+        pytest.xfail(f"XMATCH appears to be down.  Exception was: {ex}")
 
 
 @pytest.fixture(scope="module")
@@ -72,7 +72,7 @@ class TestXMatch:
         assert not xmatch.is_table_available('blablabla')
 
     def test_xmatch_query(self, xmatch, remote_table):
-        with open(DATA_DIR / "posList.csv", "r") as pos_list:
+        with open(DATA_DIR / "posList.csv") as pos_list:
             try:
                 table = xmatch.query(
                     cat1=pos_list, cat2='vizier:II/246/out', max_distance=5 * arcsec,

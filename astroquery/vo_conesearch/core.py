@@ -177,7 +177,7 @@ class ConeSearchClass(BaseQuery):
 
         query = []
         for key, value in pars.items():
-            query.append('{0}={1}'.format(urllib.parse.quote(key),
+            query.append('{}={}'.format(urllib.parse.quote(key),
                                           urllib.parse.quote_plus(str(value))))
         parsed_url = url + '&'.join(query)
 

@@ -103,11 +103,11 @@ class VOSCatalog(VOSBase):
 
         for key in self._compulsory_keys:
             if key not in self._tree:
-                raise VOSError('Catalog must have "{0}" key.'.format(key))
+                raise VOSError(f'Catalog must have "{key}" key.')
 
     def __str__(self):  # pragma: no cover
         """Show the most important and unique things about a catalog."""
-        out_str = '\n'.join(['{0}: {1}'.format(key, self._tree[key])
+        out_str = '\n'.join([f'{key}: {self._tree[key]}'
                              for key in self._compulsory_keys
                              if key in self._tree])
         return out_str
@@ -131,7 +131,7 @@ class VOSCatalog(VOSBase):
 
         """
         if key in self._compulsory_keys:
-            raise VOSError('{0} must exist in catalog, therefore cannot be '
+            raise VOSError('{} must exist in catalog, therefore cannot be '
                            'deleted.'.format(key))
         del self._tree[key]
 
@@ -244,7 +244,7 @@ class VOSDatabase(VOSBase):
 
         """
         if name not in self._catalogs:
-            raise MissingCatalog("No catalog '{0}' found.".format(name))
+            raise MissingCatalog(f"No catalog '{name}' found.")
 
         return VOSCatalog(self._catalogs[name])
 
@@ -257,7 +257,7 @@ class VOSDatabase(VOSBase):
 
         if len(keys) < 1:
             raise MissingCatalog(
-                "No catalog with URL '{0}' found.".format(url))
+                f"No catalog with URL '{url}' found.")
 
         return VOSCatalog(self._catalogs[keys[0]])
 
@@ -335,16 +335,16 @@ class VOSDatabase(VOSBase):
 
         """
         if not isinstance(cat, VOSCatalog):
-            raise VOSError('{0} is not a VO Service Catalog.'.format(cat))
+            raise VOSError(f'{cat} is not a VO Service Catalog.')
 
         if name in self._catalogs:
-            raise DuplicateCatalogName('{0} already exists.'.format(name))
+            raise DuplicateCatalogName(f'{name} already exists.')
 
         url = cat['url']
         names = self._url_keys[url]
         if len(names) > 0 and not allow_duplicate_url:
             raise DuplicateCatalogURL(
-                '{0} already exists: {1}'.format(url, names))
+                f'{url} already exists: {names}')
 
         self._catalogs[name] = deepcopy(cat._tree)
         self._url_keys[url].append(name)
@@ -384,7 +384,7 @@ class VOSDatabase(VOSBase):
 
         """
         if name not in self._catalogs:
-            raise MissingCatalog('{0} not found.'.format(name))
+            raise MissingCatalog(f'{name} not found.')
 
         self._url_keys[self._catalogs[name]['url']].remove(name)
         del self._catalogs[name]
@@ -398,7 +398,7 @@ class VOSDatabase(VOSBase):
         keys = sorted(self._url_keys[url])  # Makes a copy of list
 
         if len(keys) < 1:
-            raise MissingCatalog('{0} not found.'.format(url))
+            raise MissingCatalog(f'{url} not found.')
 
         for key in keys:
             self.delete_catalog(key)
@@ -427,11 +427,11 @@ class VOSDatabase(VOSBase):
 
         """
         if not isinstance(other, VOSDatabase):
-            raise VOSError('{0} is not a VO database.'.format(other))
+            raise VOSError(f'{other} is not a VO database.')
 
         if other.version != self.version:
-            raise VOSError('Incompatible database version: {0}, '
-                           '{1}'.format(self.version, other.version))
+            raise VOSError('Incompatible database version: {}, '
+                           '{}'.format(self.version, other.version))
 
         db = VOSDatabase.create_empty()
         for old_db in (self, other):
@@ -458,7 +458,7 @@ class VOSDatabase(VOSBase):
             If the file exists and ``overwrite`` is `False`.
         """
         if os.path.exists(filename) and not overwrite:
-            raise OSError('{0} exists.'.format(filename))
+            raise OSError(f'{filename} exists.')
 
         with open(filename, 'w') as fd:
             fd.write(self.dumps())
@@ -573,7 +573,7 @@ class VOSDatabase(VOSBase):
         cat_fields = tab_all.array.dtype.names
         for field in compulsory_fields:
             if field not in cat_fields:  # pragma: no cover
-                raise VOSError('"{0}" is missing from registry.'.format(field))
+                raise VOSError(f'"{field}" is missing from registry.')
 
         title_counter = defaultdict(int)
         title_fmt = '{0} {1}'
@@ -622,8 +622,8 @@ class VOSDatabase(VOSBase):
             else:
                 db._catalogs[dup_keys[0]]['duplicatesIgnored'] += 1
                 warnings.warn(
-                    '{0} is thrown out because it has same access URL as '
-                    '{1}.'.format(cur_key, dup_keys[0]), AstropyUserWarning)
+                    '{} is thrown out because it has same access URL as '
+                    '{}.'.format(cur_key, dup_keys[0]), AstropyUserWarning)
 
         return db
 
@@ -715,7 +715,7 @@ def _vo_service_request(url, pedantic, kwargs, *, cache=True, verbose=False):
 
     query = []
     for key, value in kwargs.items():
-        query.append('{0}={1}'.format(
+        query.append('{}={}'.format(
             urllib.parse.quote(key), urllib.parse.quote_plus(str(value))))
 
     parsed_url = url + '&'.join(query)
@@ -762,12 +762,12 @@ def vo_tab_parse(tab, url, kwargs):
                 e = param.value
             else:  # pragma: no cover
                 e = ''
-            raise VOSError("Catalog server '{0}' returned error '{1}'".format(
+            raise VOSError("Catalog server '{}' returned error '{}'".format(
                 url, e))
 
     for info in tab.infos:
         if info.name is not None and info.name.lower() == 'error':
-            raise VOSError("Catalog server '{0}' returned error '{1}'".format(
+            raise VOSError("Catalog server '{}' returned error '{}'".format(
                 url, info.value))
 
     if tab.resources == []:  # pragma: no cover
@@ -777,11 +777,11 @@ def vo_tab_parse(tab, url, kwargs):
         if ((info.name == 'QUERY_STATUS' and info.value != 'OK')
                 or (info.name is not None and info.name.lower() == 'error')):
             if info.content is not None:  # pragma: no cover
-                long_descr = ':\n{0}'.format(info.content)
+                long_descr = f':\n{info.content}'
             else:
                 long_descr = ''
-            raise VOSError("Catalog server '{0}' returned status "
-                           "'{1}'{2}".format(url, info.value, long_descr))
+            raise VOSError("Catalog server '{}' returned status "
+                           "'{}'{}".format(url, info.value, long_descr))
 
     out_tab = tab.get_first_table()
 
@@ -792,7 +792,7 @@ def vo_tab_parse(tab, url, kwargs):
         sr = kwargs.get(kw_sr[0])
 
     if sr != 0 and out_tab.array.size <= 0:
-        raise VOSError("Catalog server '{0}' returned {1} result".format(
+        raise VOSError("Catalog server '{}' returned {} result".format(
             url, out_tab.array.size))
 
     out_tab.url = url  # Track the URL
@@ -886,7 +886,7 @@ def call_vo_service(service_type, catalog_db=None, pedantic=None,
             url = catalog['url']
 
         if verbose:  # pragma: no cover
-            color_print('Trying {0}'.format(url), 'green')
+            color_print(f'Trying {url}', 'green')
 
         try:
             return _vo_service_request(url, pedantic, kwargs, cache=cache,
@@ -898,7 +898,7 @@ def call_vo_service(service_type, catalog_db=None, pedantic=None,
 
     err_msg = 'None of the available catalogs returned valid results.'
     if n_timed_out > 0:
-        err_msg += ' ({0} URL(s) timed out.)'.format(n_timed_out)
+        err_msg += f' ({n_timed_out} URL(s) timed out.)'
     raise VOSError(err_msg)
 
 

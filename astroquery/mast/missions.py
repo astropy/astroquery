@@ -1172,7 +1172,7 @@ class MastMissionsClass(MastQueryWithLogin):
         if (isinstance(products, str) and products.endswith('.json')) or isinstance(products, Path):
             # Products coming from local JSON filepath from subscription service
             try:
-                with open(products, 'r') as f:
+                with open(products) as f:
                     json_data = json.load(f)
             except JSONDecodeError as ex:
                 raise InvalidQueryError(f'Failed to decode JSON file at {products}: {ex}')

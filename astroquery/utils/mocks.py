@@ -36,8 +36,7 @@ class MockResponse:
 
     def iter_lines(self):
         content = self.content.split(b"\n")
-        for line in content:
-            yield line
+        yield from content
 
     def iter_content(self, chunk_size):
         stream = BytesIO(self.content)

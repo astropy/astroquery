@@ -227,7 +227,7 @@ def test_get_photometry_line_async(patch_get):
 
 
 def test_extract_image_urls():
-    with open(data_path(DATA_FILES['extract_urls']), 'r') as infile:
+    with open(data_path(DATA_FILES['extract_urls'])) as infile:
         html_in = infile.read()
     url_list = ned.Ned._extract_image_urls(html_in)
     assert len(url_list) == 5

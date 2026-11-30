@@ -509,24 +509,24 @@ class VizierClass(BaseQuery):
                         glon_deg = pos.l.to_string(unit="deg", decimal=True, precision=8)
                         glat_deg = pos.b.to_string(unit="deg", decimal=True, precision=8,
                                                    alwayssign=True)
-                        center["-c"] += ["G{}{}".format(glon_deg, glat_deg)]
+                        center["-c"] += [f"G{glon_deg}{glat_deg}"]
                     else:
                         ra_deg = pos.ra.to_string(unit="deg", decimal=True, precision=8)
                         dec_deg = pos.dec.to_string(unit="deg", decimal=True,
                                                     precision=8, alwayssign=True)
-                        center["-c"] += ["{}{}".format(ra_deg, dec_deg)]
+                        center["-c"] += [f"{ra_deg}{dec_deg}"]
                 columns += ["_q"]  # Always request reference to input table
             else:
                 if frame == 'galactic':
                     glon = target.l.to_string(unit='deg', decimal=True, precision=8)
                     glat = target.b.to_string(unit="deg", decimal=True, precision=8,
                                               alwayssign=True)
-                    center["-c"] = "G{glon}{glat}".format(glon=glon, glat=glat)
+                    center["-c"] = f"G{glon}{glat}"
                 else:
                     ra = target.ra.to_string(unit='deg', decimal=True, precision=8)
                     dec = target.dec.to_string(unit="deg", decimal=True, precision=8,
                                                alwayssign=True)
-                    center["-c"] = "{ra}{dec}".format(ra=ra, dec=dec)
+                    center["-c"] = f"{ra}{dec}"
         elif isinstance(coordinates, tbl.Table):
             if (("_RAJ2000" in coordinates.keys()) and ("_DEJ2000" in
                                                         coordinates.keys())):
@@ -540,7 +540,7 @@ class VizierClass(BaseQuery):
                                           precision=8)
                     dec_deg = dec.to_string(unit="deg", decimal=True,
                                             precision=8, alwayssign=True)
-                    center["-c"] += ["{}{}".format(ra_deg, dec_deg)]
+                    center["-c"] += [f"{ra_deg}{dec_deg}"]
                 columns += ["_q"]  # Always request reference to input table
             else:
                 raise ValueError("Table must contain '_RAJ2000' and "
@@ -743,13 +743,13 @@ class VizierClass(BaseQuery):
         for key, val in body.items():
             if type(val) is not list:
                 if val:
-                    script += ["{key}={val}".format(key=key, val=val)]
+                    script += [f"{key}={val}"]
                 else:
                     script += [key]
         # add list at the end
         for key, val in body.items():
             if type(val) is list:
-                script += ["{key}=<<====AstroqueryList".format(key=key)]
+                script += [f"{key}=<<====AstroqueryList"]
                 script += val
                 script += ["====AstroqueryList"]
         # merge result
@@ -813,7 +813,7 @@ class VizierClass(BaseQuery):
         if not hasattr(self, '_valid_keyword_dict'):
             file_name = aud.get_pkg_data_filename(
                 os.path.join("data", "inverse_dict.json"))
-            with open(file_name, 'r') as f:
+            with open(file_name) as f:
                 kwd = json.load(f)
                 self._valid_keyword_types = sorted(kwd.values())
                 self._valid_keyword_dict = OrderedDict([(k, kwd[k])
@@ -855,7 +855,7 @@ class VizierClass(BaseQuery):
             try:
                 vo_tree = votable.parse(tf, verify='warn', invalid='exception')
             except Exception as ex:
-                warnings.warn("VOTABLE parsing raised exception: {0}".format(ex))
+                warnings.warn(f"VOTABLE parsing raised exception: {ex}")
                 vo_tree = votable.parse(tf, verify='warn', invalid='mask')
         elif invalid == 'exception':
             vo_tree = votable.parse(tf, verify='warn', invalid='exception')
@@ -936,7 +936,7 @@ class VizierKeyword(list):
     def __init__(self, keywords):
         file_name = aud.get_pkg_data_filename(
             os.path.join("data", "inverse_dict.json"))
-        with open(file_name, 'r') as f:
+        with open(file_name) as f:
             kwd = json.load(f)
             self.keyword_types = sorted(kwd.values())
             self.keyword_dict = OrderedDict([(k, kwd[k]) for k in sorted(kwd)])
@@ -959,7 +959,7 @@ class VizierKeyword(list):
         values = [val.lower() for val in values]
         # warn about unknown keywords
         for val in set(values) - set(keys):
-            warnings.warn("{val} : No such keyword".format(val=val))
+            warnings.warn(f"{val} : No such keyword")
         valid_keys = [
             key for key in self.keyword_dict.keys()
             if key.lower() in list(map(str.lower, values))]

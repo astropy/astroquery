@@ -226,9 +226,9 @@ class IbeClass(BaseQuery):
 
         if coordinate is not None:
             c = commons.parse_coordinates(coordinate).transform_to(coord.ICRS)
-            args['POS'] = '{0},{1}'.format(c.ra.deg, c.dec.deg)
+            args['POS'] = f'{c.ra.deg},{c.dec.deg}'
             if width and height:
-                args['SIZE'] = '{0},{1}'.format(
+                args['SIZE'] = '{},{}'.format(
                     coord.Angle(width).value,
                     coord.Angle(height).value)
             elif width or height:
@@ -300,11 +300,11 @@ class IbeClass(BaseQuery):
         if mission is None:
             mission = self.MISSION
         if mission not in self.list_missions():
-            raise ValueError("Invalid mission specified: {0}."
-                             "Must be one of: {1}"
+            raise ValueError("Invalid mission specified: {}."
+                             "Must be one of: {}"
                              .format(mission, self.list_missions()))
 
-        url = "{URL}search/{mission}/".format(URL=self.URL, mission=mission)
+        url = f"{self.URL}search/{mission}/"
         response = self._request('GET', url, timeout=self.TIMEOUT,
                                  cache=cache)
 
@@ -347,13 +347,13 @@ class IbeClass(BaseQuery):
             dataset = self.DATASET
 
         if mission not in self.list_missions():
-            raise ValueError("Invalid mission specified: {0}."
-                             "Must be one of: {1}"
+            raise ValueError("Invalid mission specified: {}."
+                             "Must be one of: {}"
                              .format(mission, self.list_missions()))
 
         if dataset not in self.list_datasets(mission=mission, cache=cache):
-            raise ValueError("Invalid dataset {0} specified for mission {1}."
-                             "Must be one of: {2}"
+            raise ValueError("Invalid dataset {} specified for mission {}."
+                             "Must be one of: {}"
                              .format(dataset, mission,
                                      self.list_datasets(mission=mission, cache=True)))
 

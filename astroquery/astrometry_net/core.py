@@ -274,7 +274,7 @@ class AstrometryNetClass(BaseQuery):
                                submission_id)
         else:
             # Try to future-proof a little bit
-            raise RuntimeError('Unrecognized status {}'.format(status))
+            raise RuntimeError(f'Unrecognized status {status}')
         if return_submission_id is False:
             return wcs
         else:
@@ -445,7 +445,7 @@ class AstrometryNetClass(BaseQuery):
                 print("Finding sources", flush=True)
             sources = daofind(data - median)
             if verbose:
-                print('Found {} sources'.format(len(sources)), flush=True)
+                print(f'Found {len(sources)} sources', flush=True)
             # astrometry.net wants a sorted list of sources
             # Sort first (which puts things in ascending order)
             sources.sort('flux')

@@ -58,7 +58,7 @@ class GaiaClass(TapPlus):
                  tap_server_context="tap-server",
                  data_server_context="data-server",
                  verbose=False, show_server_messages=True):
-        super(GaiaClass, self).__init__(url=gaia_tap_server,
+        super().__init__(url=gaia_tap_server,
                                         server_context=tap_server_context,
                                         tap_context="tap",
                                         upload_context="Upload",
@@ -270,7 +270,7 @@ class GaiaClass(TapPlus):
 
         output_file_specified = False
 
-        now = datetime.datetime.now(datetime.timezone.utc)
+        now = datetime.datetime.now(datetime.UTC)
         output_file: str
         if not dump_to_file:
             now_formatted = now.strftime("%Y%m%d_%H%M%S.%f")
@@ -583,7 +583,7 @@ class GaiaClass(TapPlus):
                       )
                     ORDER BY
                       dist ASC
-                    """.format(**{'row_limit': "TOP {0}".format(self.ROW_LIMIT) if self.ROW_LIMIT > 0 else "",
+                    """.format(**{'row_limit': f"TOP {self.ROW_LIMIT}" if self.ROW_LIMIT > 0 else "",
                                   'ra_column': self.MAIN_GAIA_TABLE_RA, 'dec_column': self.MAIN_GAIA_TABLE_DEC,
                                   'columns': columns, 'table_name': self.MAIN_GAIA_TABLE or conf.MAIN_GAIA_TABLE,
                                   'ra': ra, 'dec': dec,
@@ -735,7 +735,7 @@ class GaiaClass(TapPlus):
                 ORDER BY
                   dist ASC
                 """.format(**{'ra_column': ra_column_name,
-                              'row_limit': "TOP {0}".format(self.ROW_LIMIT) if self.ROW_LIMIT > 0 else "",
+                              'row_limit': f"TOP {self.ROW_LIMIT}" if self.ROW_LIMIT > 0 else "",
                               'dec_column': dec_column_name, 'columns': columns, 'ra': ra, 'dec': dec,
                               'radius': radiusDeg,
                               'table_name': table_name or self.MAIN_GAIA_TABLE or conf.MAIN_GAIA_TABLE})
