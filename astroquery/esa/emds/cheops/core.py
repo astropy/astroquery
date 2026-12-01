@@ -121,7 +121,11 @@ class CheopsClass(EmdsClass):
         title: str, optional
             Title of the program, it may be incomplete
         pi_name: str, optional
-            Responsible for the program
+        program_key : str, optional
+            Key of the program provided
+        title : str, optional
+            Title of the program, it may be incomplete
+        pi_name : str, optional
 
         Returns
         -------
