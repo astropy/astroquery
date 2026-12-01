@@ -328,7 +328,7 @@ Products may be filtered by:
 Filters are combined using **AND** logic between different fields and **OR** logic within a single field,
 except when negated values are present.
 
-A filter value can be negated by prefiing it with ``!``, meaning that rows matching that value will be excluded from the results.
+A filter value can be negated by prefixing it with ``!``, meaning that rows matching that value will be excluded from the results.
 When any negated value is present in a filter set, any positive values in that set are combined with **OR** logic, and the negated
 values are combined with **AND** logic against the positives.
 
