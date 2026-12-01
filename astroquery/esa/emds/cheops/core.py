@@ -48,11 +48,11 @@ class CheopsClass(EmdsClass):
 
         Parameters
         ----------
-        target_name: str, optional
+        target_name : str, optional
             Name of the target to be resolved against SIMBAD/NED/VIZIER
-        coordinates: str or SkyCoord, optional
+        coordinates : str or SkyCoord, optional
             coordinates of the center in the cone search
-        radius: float or quantity, optional, default value 0.01 degree
+        radius : float or quantity, optional, default value 0.01 degree
             radius in degrees (int, float) or quantity of the cone_search
         columns : str or list of str, optional, default None
             Columns from the table to be retrieved. They can be checked using
