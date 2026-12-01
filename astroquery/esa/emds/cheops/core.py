@@ -274,11 +274,11 @@ class CheopsClass(EmdsClass):
 
         Parameters
         ----------
-        program_key: str, optional
+        program_key : str, optional
             Key of the program provided
-        title: str, optional
+        title : str, optional
             Title of the program
-        pi_name: str, optional
+        pi_name : str, optional
             Responsible for the program
 
         Returns
