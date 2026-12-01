@@ -155,34 +155,34 @@ class TestCheopsRemote:
         assert visits[0]['visit_id'] is not None
 
     def test_get_products_from_coordinates(self):
-        products = cheops.get_products_from_targets_or_coordinates(coordinates='116.3289575 28.0261988888889')
+        products = cheops.get_products(coordinates='116.3289575 28.0261988888889')
 
         assert len(products) > 0
         assert ('CH_PR300050_TG000101_TU2020-03-10T05-00-00_EXT_PRE_StarCatalogue-OBSID0001015985_V0300.fits'
                 in products['filename'].value)
 
     def test_get_products_from_observation(self):
-        products = cheops.get_products_from_observation(observation=1)
+        products = cheops.get_products(observation=1)
 
         assert len(products) > 0
         assert ('CH_PR300050_TG000101_TU2020-03-10T05-05-59_SCI_COR_Lightcurve-R40_V0300.fits'
                 in products['filename'].value)
 
     def test_get_products_from_visit(self):
-        products = cheops.get_products_from_visit(visit=300050000101)
+        products = cheops.get_products(visit=300050000101)
 
         assert len(products) > 0
         assert ('CH_PR300050_TG000101_TU2020-03-10T05-00-00_EXT_PRE_StarCatalogue-OBSID0001015985_V0300.fits'
                 in products['filename'].value)
 
-        products = cheops.get_products_from_visit(visit=300050000101, level='L2')
+        products = cheops.get_products(visit=300050000101, level='L2')
 
         assert len(products) > 0
         assert ('CH_PR300050_TG000101_TU2020-03-10T05-05-59_SCI_COR_Lightcurve-DEFAULT_V0300.fits'
                 in products['filename'].value)
 
     def test_get_products_from_program(self):
-        products = cheops.get_products_from_program(program_key='PR300050')
+        products = cheops.get_products(program_key='PR300050')
 
         assert len(products) > 0
         assert ('CH_PR300050_TG000101_TU2020-03-10T05-05-59_SCI_COR_Lightcurve-R34_V0300.fits'

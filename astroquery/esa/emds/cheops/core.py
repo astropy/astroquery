@@ -169,8 +169,8 @@ class CheopsClass(EmdsClass):
         pi_oids = result_pi['pi_oid']
         if len(pi_oids) > 0:
             programs_by_pi = self.query_table(conf.CHEOPS_PROGRAMME_TABLE, pi_oid=pi_oids[0], verbose=False)
-            program_keys_from_id = list(map(lambda x:
-                                            self._get_program_key_from_type_and_id(x['type'], x['id']), programs_by_pi))
+            program_keys_from_id = list(map(
+                lambda x: self._get_program_key_from_type_and_id(x['type'], x['id']), programs_by_pi))
             programs = self.query_table(conf.CHEOPS_PROGRAMME_INFO_TABLE,
                                         columns=['programme_key', 'title', 'abstract'],
                                         programme_key=program_keys_from_id,
@@ -316,7 +316,61 @@ class CheopsClass(EmdsClass):
                                 observation_request_oid=observation_request_oid,
                                 verbose=False)
 
-    def get_products_from_targets_or_coordinates(self, *, target_name=None, coordinates=None, radius=1.0, level=None):
+    def get_products(self, *, target_name=None, coordinates=None, radius=1.0, observation=None,
+                     visit=None, program_key=None, title=None, pi_name=None, level=None):
+        """
+        Get the list of files available for one of the following cases:
+        * Target name or coordinates + radius
+        * Observation, given the observation_request_oid or a Row with an observation
+        * Visit, given the visit_oid or the Row with a visit
+        * Program, given its key, title or PI Name
+
+        Parameters
+        ----------
+        target_name: str, optional
+            Name of the target to be resolved against SIMBAD/NED/VIZIER
+        coordinates: str or SkyCoord, optional
+            coordinates of the center in the cone search
+        radius: float or quantity, optional, default value 1 degree
+            radius in degrees (int, float) or quantity of the cone_search
+        observation: astropy.table.row.Row or str, optional
+            Row of the observation obtained using get_observations method or value
+            for the column observation_request_oid
+        visit: astropy.table.row.Row or int, optional
+            Row of the observation obtained using get_observations method or value
+            for the column observation_request_oid
+        program_key: str, optional
+            Key of the program provided
+        title: str, optional
+            Title of the program
+        pi_name: str, optional
+            Responsible for the program
+        level: str, optional
+            calibration level of the products.
+            Available values: EXT, L0.5, L1 and L2
+
+        """
+
+        if target_name is not None or coordinates is not None:
+            log.info("Searching products for a cone search...")
+            return self._get_products_from_targets_or_coordinates(target_name=target_name, coordinates=coordinates,
+                                                                  radius=radius, level=level)
+
+        elif observation is not None:
+            log.info("Searching products associated to an observation")
+            return self._get_products_from_observation(observation=observation, level=level)
+
+        elif visit is not None:
+            log.info("Searching products associated to a visit")
+            return self._get_products_from_visit(visit=visit, level=level)
+
+        elif program_key is not None or title is not None or pi_name is not None:
+            log.info("Searching products associated to a program")
+            return self._get_products_from_program(program_key=program_key, title=title, pi_name=pi_name, level=level)
+
+        log.error("The input parameters are not valid")
+
+    def _get_products_from_targets_or_coordinates(self, *, target_name=None, coordinates=None, radius=1.0, level=None):
         """
         Get the list of files available for a cone search centered in a target or coordinates
         and a default radius. The level of the products can also be specified
@@ -354,7 +408,7 @@ class CheopsClass(EmdsClass):
                     product_lists.append(products)
         return vstack(product_lists)
 
-    def get_products_from_observation(self, observation, *, level=None):
+    def _get_products_from_observation(self, observation, *, level=None):
         """
         Retrieve the products associated to an observation
 
@@ -387,7 +441,7 @@ class CheopsClass(EmdsClass):
                 product_list.append(products)
         return vstack(product_list)
 
-    def get_products_from_visit(self, visit, *, level=None):
+    def _get_products_from_visit(self, visit, *, level=None):
         """
         Retrieve the products associated to a visit
 
@@ -409,7 +463,7 @@ class CheopsClass(EmdsClass):
         return self.query_table(conf.CHEOPS_DATA_PRODUCT_TABLE, visit_id=visit_id,
                                 verbose=False, **self._get_kwargs_for_level(level))
 
-    def get_products_from_program(self, *, program_key=None, title=None, pi_name=None, level=None):
+    def _get_products_from_program(self, *, program_key=None, title=None, pi_name=None, level=None):
         """
         Retrieve the files associated to a specific program given its program key, title or PI name
 
@@ -434,7 +488,7 @@ class CheopsClass(EmdsClass):
         observations = self.get_observations_from_program(program_key=program_key, title=title, pi_name=pi_name)
         product_lists = []
         for observation in observations:
-            products = self.get_products_from_observation(observation, **self._get_kwargs_for_level(level))
+            products = self.get_products(observation=observation, **self._get_kwargs_for_level(level))
             if len(products) > 0:
                 product_lists.append(products)
 
@@ -538,10 +592,10 @@ class CheopsClass(EmdsClass):
 
         if path is not None and path != '' and not os.path.exists(path):
             os.makedirs(path)
-        products = self.get_products_from_targets_or_coordinates(target_name=target_name,
-                                                                 coordinates=coordinates,
-                                                                 radius=radius,
-                                                                 level=level)
+        products = self.get_products(target_name=target_name,
+                                     coordinates=coordinates,
+                                     radius=radius,
+                                     level=level)
         for product in products:
             log.info(f"Downloading {product['filename']}")
             self.download_product(filename=product['filename'], path=path)
@@ -566,7 +620,7 @@ class CheopsClass(EmdsClass):
 
         if path is not None and path != '' and not os.path.exists(path):
             os.makedirs(path)
-        products = self.get_products_from_observation(observation=observation, level=level)
+        products = self.get_products(observation=observation, level=level)
         for product in products:
             log.info(f"Downloading {product['filename']}")
             self.download_product(filename=product['filename'], path=path)
@@ -591,7 +645,7 @@ class CheopsClass(EmdsClass):
 
         if path is not None and path != '' and not os.path.exists(path):
             os.makedirs(path)
-        products = self.get_products_from_visit(visit=visit, level=level)
+        products = self.get_products(visit=visit, level=level)
         for product in products:
             log.info(f"Downloading {product['filename']}")
             self.download_product(filename=product['filename'], path=path)
@@ -617,8 +671,8 @@ class CheopsClass(EmdsClass):
         """
         if path is not None and path != '' and not os.path.exists(path):
             os.makedirs(path)
-        products = self.get_products_from_program(program_key=program_key, title=title,
-                                                  pi_name=pi_name, level=level)
+        products = self.get_products(program_key=program_key, title=title,
+                                     pi_name=pi_name, level=level)
         for product in products:
             log.info(f"Downloading {product['filename']}")
             self.download_product(filename=product['filename'], path=path)

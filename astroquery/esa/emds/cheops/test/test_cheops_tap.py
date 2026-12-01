@@ -332,7 +332,7 @@ class TestCheopsTap:
 
         cheops = CheopsClass()
 
-        result = cheops.get_products_from_targets_or_coordinates(target_name='M31', radius=2.0, level='L2')
+        result = cheops.get_products(target_name='M31', radius=2.0, level='L2')
 
         assert len(result) == 3
         assert list(result['filename']) == ['product-1.fits', 'product-2.fits', 'product-3.fits', ]
@@ -386,7 +386,7 @@ class TestCheopsTap:
 
         cheops = CheopsClass()
 
-        result = cheops.get_products_from_observation(1111, level='L1')
+        result = cheops.get_products(observation=1111, level='L1')
 
         assert len(result) == 2
         assert list(result['filename']) == ['product-1.fits', 'product-2.fits']
@@ -415,7 +415,7 @@ class TestCheopsTap:
     def test_get_products_from_visit_using_string(self, query_table_mock):
         cheops = CheopsClass()
 
-        result = cheops.get_products_from_visit(1234, level='L2')
+        result = cheops.get_products(visit=1234, level='L2')
 
         assert result is query_table_mock.return_value
 
@@ -435,7 +435,7 @@ class TestCheopsTap:
 
         cheops = CheopsClass()
 
-        result = cheops.get_products_from_visit(visit)
+        result = cheops.get_products(visit=visit)
 
         assert result is query_table_mock.return_value
 
@@ -451,7 +451,7 @@ class TestCheopsTap:
         assert 'level' not in kwargs
 
     @patch('astroquery.esa.utils.utils.pyvo.dal.TAPService.capabilities', [])
-    @patch.object(CheopsClass, 'get_products_from_observation')
+    @patch.object(CheopsClass, '_get_products_from_observation')
     @patch.object(CheopsClass, 'get_observations_from_program')
     def test_get_products_from_program(self, get_observations_mock, get_products_mock):
         get_observations_mock.return_value = Table({'observation_request_oid': [1111, 2222]})
@@ -461,7 +461,7 @@ class TestCheopsTap:
 
         cheops = CheopsClass()
 
-        result = cheops.get_products_from_program(program_key='PR010023', level='L2')
+        result = cheops.get_products(program_key='PR010023', level='L2')
 
         assert len(result) == 2
         assert list(result['filename']) == ['product-1.fits', 'product-2.fits']
@@ -471,15 +471,15 @@ class TestCheopsTap:
         assert get_products_mock.call_count == 2
 
         # Products for first observation
-        args, kwargs = get_products_mock.call_args_list[0]
+        _, kwargs = get_products_mock.call_args_list[0]
 
-        assert args[0]['observation_request_oid'] == 1111
+        assert kwargs['observation']['observation_request_oid'] == 1111
         assert kwargs['level'] == 'L2'
 
         # Products for second observation
-        args, kwargs = get_products_mock.call_args_list[1]
+        _, kwargs = get_products_mock.call_args_list[1]
 
-        assert args[0]['observation_request_oid'] == 2222
+        assert kwargs['observation']['observation_request_oid'] == 2222
         assert kwargs['level'] == 'L2'
 
     @pytest.mark.parametrize(
@@ -502,7 +502,7 @@ class TestCheopsTap:
 
     @patch('astroquery.esa.utils.utils.pyvo.dal.TAPService.capabilities', [])
     @patch.object(CheopsClass, 'download_product')
-    @patch.object(CheopsClass, 'get_products_from_targets_or_coordinates')
+    @patch.object(CheopsClass, '_get_products_from_targets_or_coordinates')
     def test_download_products_from_targets_or_coordinates(self, get_products_mock, download_product_mock, tmp_path):
         get_products_mock.return_value = Table({'filename': ['one.fits', 'two.fits']})
 
@@ -527,7 +527,7 @@ class TestCheopsTap:
 
     @patch('astroquery.esa.utils.utils.pyvo.dal.TAPService.capabilities', [])
     @patch.object(CheopsClass, 'download_product')
-    @patch.object(CheopsClass, 'get_products_from_observation')
+    @patch.object(CheopsClass, '_get_products_from_observation')
     def test_download_products_from_observation(self, get_products_mock, download_product_mock, tmp_path):
         get_products_mock.return_value = Table({'filename': ['one.fits', 'two.fits']})
 
@@ -551,7 +551,7 @@ class TestCheopsTap:
 
     @patch('astroquery.esa.utils.utils.pyvo.dal.TAPService.capabilities', [])
     @patch.object(CheopsClass, 'download_product')
-    @patch.object(CheopsClass, 'get_products_from_visit')
+    @patch.object(CheopsClass, '_get_products_from_visit')
     def test_download_products_from_visit(self, get_products_mock, download_product_mock, tmp_path):
         get_products_mock.return_value = Table({'filename': ['one.fits', 'two.fits']})
 
@@ -571,7 +571,7 @@ class TestCheopsTap:
 
     @patch('astroquery.esa.utils.utils.pyvo.dal.TAPService.capabilities', [])
     @patch.object(CheopsClass, 'download_product')
-    @patch.object(CheopsClass, 'get_products_from_program')
+    @patch.object(CheopsClass, '_get_products_from_program')
     def test_download_products_from_program(self, get_products_mock, download_product_mock, tmp_path):
         get_products_mock.return_value = Table({'filename': ['one.fits', 'two.fits']})
 
@@ -591,7 +591,7 @@ class TestCheopsTap:
 
     @patch('astroquery.esa.utils.utils.pyvo.dal.TAPService.capabilities', [])
     @patch.object(CheopsClass, 'download_product')
-    @patch.object(CheopsClass, 'get_products_from_visit')
+    @patch.object(CheopsClass, '_get_products_from_visit')
     def test_bulk_download_uses_current_directory_when_path_is_empty(self, get_products_mock, download_product_mock):
         get_products_mock.return_value = Table({'filename': ['one.fits']})
 

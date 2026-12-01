@@ -61,7 +61,7 @@ accessing their full metadata.
 .. doctest-remote-data::
 
   >>> cheops.get_tables(only_names=True)
-  ['cheops.data_product', 'cheops.data_type', 'cheops.gaia_id', 'cheops.observation_request', 'cheops.pi_tbl', 'cheops.programme', 'cheops.programme_info', 'cheops.v_data_product', 'cheops.v_doi_generation', 'cheops.visit']
+  ['cheops.data_product', 'cheops.data_type', 'cheops.gaia_id', 'cheops.obscore', 'cheops.observation_request', 'cheops.pi_tbl', 'cheops.programme', 'cheops.programme_info', 'cheops.v_data_product', 'cheops.v_doi_generation', 'cheops.visit']
 
 Once a specific table is selected using ``get_table()``, the returned object provides access to the table metadata,
 including its columns.
@@ -339,19 +339,19 @@ To obtain the products associated with observations around a target:
 
 .. doctest-remote-data::
 
-    >>> products = cheops.get_products_from_targets_or_coordinates(target_name="Pollux",radius=1.0)  # doctest: +IGNORE_OUTPUT
+    >>> products = cheops.get_products(target_name="Pollux",radius=1.0)  # doctest: +IGNORE_OUTPUT
 
 The same operation can be performed with explicit coordinates:
 
 .. doctest-remote-data::
 
-    >>> products = cheops.get_products_from_targets_or_coordinates(coordinates="116.3289575 28.0261988888889", radius=0.1)  # doctest: +IGNORE_OUTPUT
+    >>> products = cheops.get_products(coordinates="116.3289575 28.0261988888889", radius=0.1)  # doctest: +IGNORE_OUTPUT
 
 Products can also be restricted by calibration level:
 
 .. doctest-remote-data::
 
-    >>> products = cheops.get_products_from_targets_or_coordinates(coordinates="116.3289575 28.0261988888889", radius=0.1, level="L2")  # doctest: +IGNORE_OUTPUT
+    >>> products = cheops.get_products(coordinates="116.3289575 28.0261988888889", radius=0.1, level="L2")  # doctest: +IGNORE_OUTPUT
 
 The method first retrieves the matching observations, identifies their visits,
 and then returns the products associated with those visits. Duplicate visits
@@ -366,13 +366,13 @@ Products associated with a particular observation can be obtained directly:
 .. doctest-remote-data::
 
     >>> observations = cheops.get_observations(observation_request_oid=1) # doctest: +IGNORE_OUTPUT
-    >>> products = cheops.get_products_from_observation(observations[0])  # doctest: +IGNORE_OUTPUT
+    >>> products = cheops.get_products(observation=observations[0])  # doctest: +IGNORE_OUTPUT
 
 A processing level can also be specified:
 
 .. doctest-remote-data::
 
-    >>> products = cheops.get_products_from_observation(observations[0], level="L0.5")  # doctest: +IGNORE_OUTPUT
+    >>> products = cheops.get_products(observation=observations[0], level="L0.5")  # doctest: +IGNORE_OUTPUT
 
 The value of ``observation_request_oid`` may also be supplied directly as an integer.
 
@@ -381,7 +381,7 @@ The value of ``observation_request_oid`` may also be supplied directly as an int
 -----------------------------
 
 If a CHEOPS visit is already known or provided through the previous methods, its products can be retrieved using
-``get_products_from_visit()``.
+``get_products()`` with the value associated to that visit.
 
 An Astropy row returned from a visit query can be supplied:
 
@@ -389,32 +389,32 @@ An Astropy row returned from a visit query can be supplied:
 
     >>> observations = cheops.get_observations(observation_request_oid=1) # doctest: +IGNORE_OUTPUT
     >>> visit = cheops.get_visit_from_observation(observations[0]) # doctest: +IGNORE_OUTPUT
-    >>> products = cheops.get_products_from_visit(visit[0])  # doctest: +IGNORE_OUTPUT
+    >>> products = cheops.get_products(visit=visit[0])  # doctest: +IGNORE_OUTPUT
 
 Alternatively, a visit identifier can be used directly:
 
 .. doctest-remote-data::
 
-    >>> products = cheops.get_products_from_visit(visit=250033000901, level="L2")  # doctest: +SKIP
+    >>> products = cheops.get_products(visit=250033000901, level="L2")  # doctest: +SKIP
 
 -------------------------------
 13. Get products from a program
 -------------------------------
 
 All products corresponding to observations from a CHEOPS program can be
-retrieved using ``get_products_from_program()``.
+retrieved using ``get_products()`` with the program key, title or PI name associated to that visit.
 
 For example:
 
 .. doctest-remote-data::
 
-    >>> products = cheops.get_products_from_program(program_key="PR300050")  # doctest: +IGNORE_OUTPUT
+    >>> products = cheops.get_products(program_key="PR300050")  # doctest: +IGNORE_OUTPUT
 
 The product selection can also be restricted by processing level:
 
 .. doctest-remote-data::
 
-    >>> products = cheops.get_products_from_program(program_key="PR300050", level="L2")  # doctest: +IGNORE_OUTPUT
+    >>> products = cheops.get_products(program_key="PR300050", level="L2")  # doctest: +IGNORE_OUTPUT
 
 The program can also be selected using ``title`` or ``pi_name``.
 
@@ -429,7 +429,7 @@ For example:
 
 .. doctest-remote-data::
 
-    >>> products = cheops.get_products_from_program(program_key="PR300050", level="L2") # doctest: +IGNORE_OUTPUT
+    >>> products = cheops.get_products(program_key="PR300050", level="L2") # doctest: +IGNORE_OUTPUT
     >>> filename = products["filename"][0] # doctest: +IGNORE_OUTPUT
     >>> cheops.download_product(filename=filename)  # doctest: +SKIP
 
