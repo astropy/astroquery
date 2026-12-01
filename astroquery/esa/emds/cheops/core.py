@@ -37,7 +37,7 @@ class CheopsClass(EmdsClass):
 
     ESA_ARCHIVE_NAME = "CHEOPS Astroquery Module"
 
-    def __init__(self, auth_session=None, tap_url=None):
+    def __init__(self, *, auth_session=None, tap_url=None):
         super().__init__(auth_session=auth_session, tap_url=tap_url)
         self.conf = conf
 
