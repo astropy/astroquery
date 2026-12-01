@@ -299,7 +299,7 @@ class CheopsClass(EmdsClass):
 
         Parameters
         ----------
-        observation: astropy.table.row.Row or int, mandatory
+        observation : astropy.table.row.Row or int, mandatory
             Row of the observation obtained using get_observations method or value for
             the column observation_request_oid
 
