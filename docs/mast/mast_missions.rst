@@ -11,9 +11,9 @@ The following missions/products are currently available for search:
 
 - `James Webb Space Telescope <https://www.stsci.edu/jwst>`_ (``'jwst'``)
 
-- `Roman Space Telescope <https://www.stsci.edu/roman>`_ (``'roman'``, ``'roman_spectra'``, ``'roman_cgi'``)
+- `Roman Space Telescope <https://www.stsci.edu/roman>`_ (``'roman_wfi'``, ``'roman_spectra'``, ``'roman_cgi'``)
 
-- `Transiting Exoplanet Survey Satellite <Follow link (cmd + click)>`_ (``'tess'``)
+- `Transiting Exoplanet Survey Satellite <https://archive.stsci.edu/missions-and-data/tess>`_ (``'tess'``)
 
 - `International Ultraviolet Explorer <https://archive.stsci.edu/iue/>`_ (``'iue'``)
 
@@ -113,7 +113,7 @@ Positional constraints are optional.
 Supported positional parameters include:
 
   - ``coordinates`` : Sky coordinates around which to perform a cone search.
-  - ``object_name`` : Name(s) of the object(s) around which to perform a cone search.
+  - ``object_names`` : Name(s) of the object(s) around which to perform a cone search.
   - ``resolver`` : Resolver service to use for object name resolution.
   - ``radius`` : Radius of the cone searches around the specified coordinates or object names. Can be defined as an `~astropy.units.Quantity`,
     a string with units (e.g., ``"10 arcsec"``), or a numeric value interpreted as degrees. The maximum supported query radius is 30 arcminutes.
@@ -168,7 +168,7 @@ Criteria syntax supports several operations:
   match that value. When negated values appear in a list, positive values are
   combined using **OR**, while negated values are applied using **AND** logic.
 
-- For numeric or data columns, filter using comparison values (``<``, ``>``, ``<=``, ``>=``).
+- For numeric or date columns, filter using comparison values (``<``, ``>``, ``<=``, ``>=``).
 
   - ``<``: Return values less than or before the given number/date
   - ``>``: Return values greater than or after the given number/date
@@ -306,7 +306,7 @@ and any other of the product fields.
 
 The **AND** operation is applied between filters, and the **OR** operation is applied within each filter set, except in the case of negated values.
 
-A filter value can be negated by prefiing it with ``!``, meaning that rows matching that value will be excluded from the results.
+A filter value can be negated by prefixing it with ``!``, meaning that rows matching that value will be excluded from the results.
 When any negated value is present in a filter set, any positive values in that set are combined with **OR** logic, and the negated
 values are combined with **AND** logic against the positives.
 
@@ -443,7 +443,7 @@ and will download the products to your local machine. Products may also be provi
 or as JSON product metadata sent by the MAST subscription service (either as a local JSON file or as in-memory data).
 
 By default, products will be downloaded into the current working directory, in a subdirectory called ``mastDownload``.
-The full local filepaths will have the form ``mastDownload/<mission>/<Dataset ID>/file.`` You can change the download
+The full local filepaths will have the form ``mastDownload/<mission>/<Dataset ID>/file``. You can change the download
 directory using the ``download_dir`` parameter. If ``flat=True`` is specified, all files will be downloaded directly into the
 ``download_dir`` without any subdirectories.
 
