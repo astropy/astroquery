@@ -8,6 +8,11 @@ New Tools and Services
 Service fixes and enhancements
 ------------------------------
 
+mast
+^^^^
+
+- Update ``MastMissions.get_product`` to accept an ``~astropy.Table.Row`` describing a product as input. [#3719]
+
 
 
 
