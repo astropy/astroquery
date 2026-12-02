@@ -47,7 +47,7 @@ def get_mockreturn(url, *args, **kwargs):
     global saved_request
     saved_request = {'url': url, 'args': args, 'kwargs': kwargs}
     filename = data_path(DATA_FILES['m101'])
-    f = open(filename, 'r')
+    f = open(filename)
     text = f.read()
     retval = MockResponse(text)
     f.close()

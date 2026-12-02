@@ -40,7 +40,7 @@ def patch_get(request):
 def get_mockreturn(method='GET', url=None, headers=None, timeout=10,
                    **kwargs):
     filename = data_path('test_text.txt')
-    with open(filename, 'r') as infile:
+    with open(filename) as infile:
         content = infile.read()
 
     return MockResponseADS(content=content)

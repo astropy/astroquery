@@ -16,12 +16,12 @@ class _UserParams:
     """
     table_name: str
     column_name: str = None
-    allowed_values: Union[List[str], str] = None
+    allowed_values: list[str] | str = None
     cone_ra: float = None
     cone_dec: float = None
     cone_radius: float = None
-    columns: Union[List, str] = None
-    column_filters: Dict[str, str] = None
+    columns: list | str = None
+    column_filters: dict[str, str] = None
     top: int = None
     order_by: str = ''
     order_by_desc: bool = True
@@ -40,7 +40,7 @@ def _split_str_as_list_of_str(column_str: str):
     return column_list
 
 
-def _raise_if_has_deprecated_keys(filters: Optional[Dict[str, str]]) -> bool:
+def _raise_if_has_deprecated_keys(filters: dict[str, str] | None) -> bool:
     if not filters:
         return
 
@@ -62,8 +62,8 @@ def _raise_if_has_deprecated_keys(filters: Optional[Dict[str, str]]) -> bool:
 
 def _build_where_constraints(
         column_name: str,
-        allowed_values: Union[List[str], str],
-        column_filters: Dict[str, str]) -> str:
+        allowed_values: list[str] | str,
+        column_filters: dict[str, str]) -> str:
     def _format_helper(av):
         if isinstance(av, str):
             av = _split_str_as_list_of_str(av)
@@ -82,7 +82,7 @@ def _build_where_constraints(
 
 
 def _reorder_columns(table: Table,
-                     leading_cols: Optional[List[str]] = None):
+                     leading_cols: list[str] | None = None):
     """
     Reorders the columns of the pased table so that the
     colums given by the list leading_cols are first.
@@ -133,9 +133,9 @@ def _adql_sanitize_op_val(op_val):
     return f"= {value}"
 
 
-def raise_if_coords_not_valid(cone_ra: Optional[float] = None,
-                              cone_dec: Optional[float] = None,
-                              cone_radius: Optional[float] = None) -> bool:
+def raise_if_coords_not_valid(cone_ra: float | None = None,
+                              cone_dec: float | None = None,
+                              cone_radius: float | None = None) -> bool:
     """
     ra, dec, radius must be either present all three
     or absent all three. Moreover, they must be float

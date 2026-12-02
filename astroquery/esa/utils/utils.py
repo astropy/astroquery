@@ -1084,4 +1084,4 @@ def resolve_target(url, session, target_name, target_resolver):
                 dec = target_result['objects'][0]['decDegrees']
             return SkyCoord(ra=ra, dec=dec, unit="deg")
     except (ValueError, KeyError) as err:
-        raise ValueError('This target cannot be resolved. {}'.format(err))
+        raise ValueError(f'This target cannot be resolved. {err}')

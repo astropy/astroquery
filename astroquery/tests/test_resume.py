@@ -13,7 +13,7 @@ def test_resume(length=2048, partial_length=1024, qu=None):
     # Test that a resumed query will finish
 
     # 'range' will return abcd...xyz repeating
-    target_url = 'http://127.0.0.1:5000/range/{0}'.format(length)
+    target_url = f'http://127.0.0.1:5000/range/{length}'
 
     # simple check: make sure the server does what's expected
     assert len(requests.get(target_url).content) == length
@@ -37,7 +37,7 @@ def test_resume(length=2048, partial_length=1024, qu=None):
                                      return_response_on_save=True)
 
     assert 'content-range' in response.headers
-    assert response.headers['content-range'] == 'bytes {0}-{1}/{2}'.format(
+    assert response.headers['content-range'] == 'bytes {}-{}/{}'.format(
         partial_length, length-1, length
     )
 

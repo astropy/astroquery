@@ -463,7 +463,7 @@ class TestIntegralTap:
         isla.get_short_term_timeseries(target_name='target',
                                        band='b1', epoch='time')
         log_mock.error.assert_called_with(
-            'No short term timeseries have been found with these inputs. {0}'.format(error_message))
+            f'No short term timeseries have been found with these inputs. {error_message}')
 
     @patch('astroquery.esa.utils.utils.pyvo.dal.TAPService.capabilities', [])
     @patch('astroquery.esa.integral.core.log')

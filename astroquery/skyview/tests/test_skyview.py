@@ -45,10 +45,10 @@ class MockResponseSkyviewForm(MockResponse):
 
     def get_content(self, method, url):
         if 'basicform.pl' in url and method == 'GET':
-            with open(data_path('query_page.html'), 'r') as f:
+            with open(data_path('query_page.html')) as f:
                 return f.read()
         elif 'runquery.pl' in url and method == 'GET':
-            with open(data_path('results.html'), 'r') as f:
+            with open(data_path('results.html')) as f:
                 return f.read()
         else:
             raise ValueError("Invalid method/url passed to "

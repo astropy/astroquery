@@ -74,7 +74,7 @@ class ISOClass(BaseQuery):
         link = link + "&DATA_RETRIEVAL_ORIGIN=astroquery"
         link = link + "&tdt=" + tdt
 
-        link = link + "".join("&{0}={1}".format(key, val)
+        link = link + "".join(f"&{key}={val}"
                               for key, val in kwargs.items())
 
         if verbose:

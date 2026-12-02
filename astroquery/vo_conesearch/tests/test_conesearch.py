@@ -267,7 +267,7 @@ class TestErrorResponse:
 
     @pytest.mark.parametrize(('id'), [1, 2, 3, 4])
     def test_conesearch_response(self, id):
-        xml = 'conesearch_error{0}.xml'.format(id)
+        xml = f'conesearch_error{id}.xml'
         msg = self.conesearch_errmsg[xml]
         self.conesearch_compare(xml, msg)
 

@@ -233,7 +233,7 @@ class ServiceAPI(BaseQuery):
                                         files=files, cache=cache, stream=stream, auth=auth)
 
         if (time.time() - start_time) >= self.TIMEOUT:
-            raise TimeoutError("Timeout limit of {} exceeded.".format(self.TIMEOUT))
+            raise TimeoutError(f"Timeout limit of {self.TIMEOUT} exceeded.")
 
         if response.status_code in [400, 500]:
             raise InvalidQueryError('The server was unable to process the request due to invalid input. '

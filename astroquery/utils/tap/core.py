@@ -623,14 +623,14 @@ class Tap:
             fh = tempfile.NamedTemporaryFile(delete=False)
             uploadResource.write(fh, format='votable')
             fh.close()
-            f = open(fh.name, "r")
+            f = open(fh.name)
             chunk = f.read()
             f.close()
             os.unlink(fh.name)
             name = 'pytable'
             args['format'] = 'votable'
         else:
-            with open(uploadResource, "r") as fh:
+            with open(uploadResource) as fh:
                 chunk = fh.read()
             name = os.path.basename(uploadResource)
         files = [[uploadTableName, name, chunk]]
@@ -810,7 +810,7 @@ class TapPlus(Tap):
             flag to display information about the process
         """
 
-        super(TapPlus, self).__init__(url=url, host=host,
+        super().__init__(url=url, host=host,
                                       server_context=server_context,
                                       tap_context=tap_context,
                                       upload_context=upload_context,
@@ -1424,7 +1424,7 @@ class TapPlus(Tap):
             resource.write(fh, format='votable')
             fh.close()
 
-            with open(fh.name, "r") as f:
+            with open(fh.name) as f:
                 chunk = f.read()
 
             os.unlink(fh.name)
@@ -1439,7 +1439,7 @@ class TapPlus(Tap):
                     "FORMAT": 'votable'}
                 log.info(f"Sending file: {resource}")
                 if resource_format.lower() == 'votable':
-                    with open(resource, "r") as f:
+                    with open(resource) as f:
                         chunk = f.read()
                     files = [['FILE', os.path.basename(resource), chunk]]
                 else:
@@ -1448,7 +1448,7 @@ class TapPlus(Tap):
                     table.write(fh, format='votable')
                     fh.close()
 
-                    with open(fh.name, "r") as f:
+                    with open(fh.name) as f:
                         chunk = f.read()
 
                     os.unlink(fh.name)
@@ -1897,7 +1897,7 @@ class TapPlus(Tap):
         """
         if credentials_file is not None:
             # read file: get user & password
-            with open(credentials_file, "r") as ins:
+            with open(credentials_file) as ins:
                 user = ins.readline().strip()
                 password = ins.readline().strip()
         if user is None:

@@ -77,7 +77,7 @@ class VamdcClass(BaseQuery):
             on top of that
         """
 
-        myhash = "{0}_re{1}".format(molecule_name, chem_re_flags)
+        myhash = f"{molecule_name}_re{chem_re_flags}"
         myhashpath = os.path.join(self.CACHE_LOCATION,
                                   myhash)
         if os.path.exists(myhashpath) and cache:
@@ -91,7 +91,7 @@ class VamdcClass(BaseQuery):
             if len(species_id_dict) == 1:
                 species_id = list(species_id_dict.values())[0]
             else:
-                raise ValueError("Too many species matched: {0}"
+                raise ValueError("Too many species matched: {}"
                                  .format(species_id_dict))
 
             request = self._vrequest.Request(node=self._cdms)

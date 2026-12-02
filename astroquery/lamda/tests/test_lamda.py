@@ -16,7 +16,7 @@ def test_parser():
     collrates, radtransitions, enlevels = core.parse_lamda_datafile(
         data_path('co.txt'))
 
-    assert set(collrates.keys()) == set(['PH2', 'OH2'])
+    assert set(collrates.keys()) == {'PH2', 'OH2'}
     assert len(enlevels) == 41
     assert len(radtransitions) == 40
 
