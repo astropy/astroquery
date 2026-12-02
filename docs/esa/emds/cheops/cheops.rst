@@ -459,7 +459,7 @@ For example, using a target name:
 
 .. doctest-remote-data::
 
-    >>> cheops.download_products_from_targets_or_coordinates(target_name="M31", radius=1.0, level="L2", path="cheops_data")  # doctest: +SKIP
+    >>> cheops.download_products_from_targets_or_coordinates(target_name="Pollux", radius=1.0, level="L2", path="cheops_data")  # doctest: +SKIP
 
 or explicit coordinates:
 
@@ -513,7 +513,7 @@ For example:
 
 .. doctest-remote-data::
 
-    >>> cheops.download_products_from_program(program_key="PR010023", level="L2", path="cheops_data")  # doctest: +SKIP
+    >>> cheops.download_products_from_program(program_key="PR300050", level="L2", path="cheops_data")  # doctest: +SKIP
 
 The program can alternatively be located using its title:
 
