@@ -109,7 +109,7 @@ any data.
     For efficient cross matches, give the smallest catalog first.
 
 For example, to cross-match objects from SIMBAD against a VizieR catalog (here we use
-`Botinelli1982 <https://ui.adsabs.harvard.edu/abs/1982A%26A...113...61B/abstract>`_`):
+`Botinelli1982 <https://ui.adsabs.harvard.edu/abs/1982A%26A...113...61B/abstract>`_):
 
 .. doctest-remote-data::
 
