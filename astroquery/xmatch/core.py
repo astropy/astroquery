@@ -59,7 +59,7 @@ class XMatchClass(BaseQuery):
             Name of the column holding the declination. Only required if
             ``cat2`` is an uploaded table or a pointer to a URL.
         area : ``regions.CircleSkyRegion`` or 'allsky' str
-            Restrict the area taken into account when performing the xmatch
+            Restrict the area taken into account when performing the xMatch
             Default value is 'allsky' (no restriction). If a
             ``regions.CircleSkyRegion`` object is given, only sources in
             this region will be considered.
@@ -71,6 +71,33 @@ class XMatchClass(BaseQuery):
         -------
         table : `~astropy.table.Table`
             Query results table
+
+        Examples
+        --------
+        >>> from astroquery.xmatch import XMatch
+        >>> from astropy.table import Table
+        >>> import astropy.units as u
+        >>> xmatch = XMatch()
+        >>> table = Table({"ra": [0, 10.0, 20], "dec": [30, 40.0, 50]})
+        >>> gaia_counterparts = xmatch.query(table, "I/355/gaiadr3", colRA1="ra",  # doctest: +REMOTE_DATA
+        ...                                  colDec1="dec", max_distance=15*u.arcsec) # doctest: +REMOTE_DATA
+        >>> gaia_counterparts[["angDist", "ra", "dec", "DR3Name"]]  # doctest: +REMOTE_DATA
+        <Table length=4>
+         angDist     ra     dec             DR3Name
+          arcsec
+         float64  float32 float32            str28
+        --------- ------- ------- ---------------------------
+        10.163152    20.0    50.0 Gaia DR3 403645222662359552
+         11.47181    20.0    50.0 Gaia DR3 403645252728436096
+        13.599951    20.0    50.0 Gaia DR3 403645222662974848
+        14.591611    20.0    50.0 Gaia DR3 403645218368690688
+
+        Note
+        ----
+        The smaller the table you upload, the more efficient the service will be. A good
+        practice is to only send coordinates and a column with a unique identifier
+        (name, index, ...).
+
         """
         response = self.query_async(cat1, cat2, max_distance, colRA1=colRA1, colDec1=colDec1,
                                     colRA2=colRA2, colDec2=colDec2, area=area, cache=cache,
@@ -112,7 +139,7 @@ class XMatchClass(BaseQuery):
                                  timeout=self.TIMEOUT, cache=cache, **kwargs)
 
         if response.status_code == 403:
-            raise HTTPError("Your IP address has been banned from the XMatch server. "
+            raise HTTPError("Your IP address has been banned from the xMatch server. "
                             "This means that you sent too many cross-matching jobs in "
                             "parallel to the service, blocking other astronomers. Please"
                             " contact the CDS team at cds-question[at]unistra.fr to "
@@ -158,9 +185,9 @@ class XMatchClass(BaseQuery):
         if not self.is_table_available(cat):
             if ((colRA is None) or (colDec is None)):
                 raise ValueError(
-                    f"'{cat}' is not available on the XMatch server. If you are "
+                    f"'{cat}' is not available on the xMatch server. If you are "
                     "using a VizieR table name, note that only tables with "
-                    "coordinates are available on the XMatch server. If you are "
+                    "coordinates are available on the xMatch server. If you are "
                     f"using a local table, the arguments 'colRA{cat_index}' and "
                     f"'colDec{cat_index}' must be provided.")
             # if `cat1` is not a VizieR table,
@@ -206,6 +233,11 @@ class XMatchClass(BaseQuery):
         cache : bool
             Defaults to True. If set overrides global caching behavior.
             See :ref:`caching documentation <astroquery_cache>`.
+
+        Returns
+        -------
+        list
+            A list of strings containing the names of all available VizieR tables.
         """
         response = self._request(
             'GET',
