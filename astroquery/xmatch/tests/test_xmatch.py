@@ -140,7 +140,7 @@ def test_prepare_sending_tables(monkeypatch):
     assert payload == {'cat1': 'vizier:II/316/gps6'}
 
     # otherwise colRa1 and colDec1 have to be given
-    with pytest.raises(ValueError, match="'test' is not available on the XMatch server."):
+    with pytest.raises(ValueError, match="'test' is not available on the xMatch server."):
         xm._prepare_sending_table(1, payload, {}, "test", None, None)
     payload = {}
     # this mimics the url case
