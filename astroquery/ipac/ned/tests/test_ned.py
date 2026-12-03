@@ -280,6 +280,20 @@ def test_query_refcode(patch_get):
     assert isinstance(result, Table)
 
 
+def test_column_names_case_insensitive(patch_get):
+    # NED changes the case of column names (e.g. "DEC" became "Dec"),
+    # so lookups fall back to a case-insensitive match (gh-3693).
+    result = ned.Ned.query_refcode('1997A&A...323...31K')
+    assert 'Dec' in result.colnames
+    assert result['DEC'] is result['Dec']
+    assert result['ra'] is result['RA']
+    assert result[0]['DEC'] == result[0]['Dec']
+    assert result[1:3]['DEC'][0] == result['Dec'][1]
+    assert result[['DEC', 'ra']].colnames == ['Dec', 'RA']
+    with pytest.raises(KeyError):
+        result['not a column']
+
+
 def test_query_region_iau_async(patch_get):
     response = ned.Ned.query_region_iau_async(
         '1234-423', z_constraint='Unconstrained', get_query_payload=True)

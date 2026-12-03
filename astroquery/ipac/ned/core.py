@@ -9,6 +9,7 @@ import astropy.units as u
 import astropy.coordinates as coord
 import astropy.io.votable as votable
 from astropy.coordinates import FK5
+from astropy.table import Table, TableColumns
 from astropy.utils.decorators import deprecated_renamed_argument
 
 from astroquery.query import BaseQuery
@@ -24,6 +25,22 @@ __all__ = ["Ned", "NedClass"]
 NED_COORD_FRAMES = {'equ': 'Equatorial', 'ecl': 'Ecliptic',
                     'gal': 'Galactic', 'sgal': 'SuperGalactic'}
 NED_COORD_EQUINOX = {'j': 'J2000', 'b': 'B1950'}
+
+
+class _CaseInsensitiveColumns(TableColumns):
+    # NED has changed the case of column names before (e.g. "DEC" to "Dec"),
+    # so fall back to a case-insensitive lookup when the exact name is
+    # missing and exactly one column matches (gh-3693).
+    def __missing__(self, key):
+        matches = [name for name in self if name.lower() == key.lower()]
+        if len(matches) != 1:
+            raise KeyError(key)
+        return self[matches[0]]
+
+
+class NedTable(Table):
+    """`~astropy.table.Table` whose column names are looked up case-insensitively."""
+    TableColumns = _CaseInsensitiveColumns
 
 
 class NedClass(BaseQuery):
@@ -1068,7 +1085,7 @@ class NedClass(BaseQuery):
             p_table = votable.parse(tf, verify='warn')
             first_table = p_table.get_first_table()
             table = first_table.to_table(use_names_over_ids=True)
-            return table
+            return NedTable(table, copy=False)
         except Exception as ex:
             _raise_service_or_parse_error(ex)
 

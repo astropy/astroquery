@@ -8,6 +8,12 @@ New Tools and Services
 Service fixes and enhancements
 ------------------------------
 
+ipac.ned
+^^^^^^^^
+
+- Column names of NED result tables can now be looked up case-insensitively
+  (e.g. ``result['DEC']`` finds the ``Dec`` column), so code keeps working
+  when NED changes the case of its column names. [#3693]
 
 
 
