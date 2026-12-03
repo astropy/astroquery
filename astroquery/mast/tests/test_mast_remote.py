@@ -69,10 +69,8 @@ class TestMast:
 
         # Try the same object with different resolvers
         # The position of objects can change with different resolvers
-        # TODO: Commenting out NED resolver test for now since we've been having issues with NED service availability.
-        # Re-enable this test once the service is stable.
-        # ned_loc = utils.resolve_object("jw100", resolver="NED")
-        # assert round(ned_loc.separation(SkyCoord("354.10436 21.15083", unit='deg')).value, 4) == 0
+        ned_loc = utils.resolve_object("jw100", resolver="NED")
+        assert round(ned_loc.separation(SkyCoord("354.10436 21.15083", unit='deg')).value, 4) == 0
 
         simbad_loc = utils.resolve_object("jw100", resolver="simbad")
         assert round(simbad_loc.separation(SkyCoord("83.70341477 -5.55918309", unit="deg")).value, 4) == 0
@@ -84,7 +82,7 @@ class TestMast:
         # Use resolve_all to get all resolvers
         loc_dict = utils.resolve_object("jw100", resolve_all=True)
         assert isinstance(loc_dict, dict)
-        # assert loc_dict['NED'] == ned_loc
+        assert loc_dict['NED'] == ned_loc
         assert loc_dict['SIMBAD'] == simbad_loc
 
         # Error if coordinates cannot be resolved

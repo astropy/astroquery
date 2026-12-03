@@ -1263,9 +1263,8 @@ class MastMissionsClass(MastQueryWithLogin):
                 for package in ["gwcs", "lz4", "roman_datamodels"]:
                     if importlib.util.find_spec(package) is None:
                         warnings.warn(f'The "{package}" package is encouraged when reading ASDF files from the '
-                                      'Roman Space Telescope mission. Please install it with `pip install {package}` '
-                                      'or install astroquery with optional dependencies using '
-                                      '`pip install astroquery[all]`.', ImportWarning)
+                                      'Roman Space Telescope mission. Please install it with `pip install {package}` ',
+                                      ImportWarning)
 
                 headers = {}
                 if self._authenticated:
