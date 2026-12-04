@@ -773,9 +773,12 @@ class MPCClass(BaseQuery):
                                get_query_payload=False,
                                cache=True):
         """
-        Obtain all reported observations for an asteroid or a comet
+        Obtain reported observations for an asteroid or a comet
         from the `Minor Planet Center observations database
         <https://minorplanetcenter.net/db_search>`_.
+
+        For numbered asteroids, a provisional designation can return fewer
+        observations than the permanent number from this database.
 
         .. deprecated:: 0.4.8
            The ``get_raw_response`` keyword argument is deprecated.  The

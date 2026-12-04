@@ -451,10 +451,14 @@ def test_get_observations(patch_get):
 
     result = mpc.core.MPC.get_observations_async('12893')
     assert result.json()[0]['designation'] == "1998 QS55"
+    spacecraft_record = next(row['original_record'] for row in result.json()
+                             if row['original_record'][14] == 'S')
+    assert len(spacecraft_record) == 160
 
     result = mpc.core.MPC.get_observations('12893',
                                            get_mpcformat=True)
     assert "12893J93S07X*4 1993 09 17.25833" in str(result)
+    assert spacecraft_record in result['obs']
 
 
 def test_get_observations_target_parsing(patch_get):

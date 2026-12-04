@@ -440,7 +440,7 @@ geocentric latitude.
 Observations
 ============
 
-The following code snippet queries all reported observations for
+The following code snippet queries observations for
 asteroid 12893:
 
 .. doctest-remote-data::
@@ -468,7 +468,14 @@ asteroid 12893:
 The query results of `~astroquery.mpc.MPCClass.get_observations` are parsed
 into a `~astropy.table.QTable` by default; it is also possible to
 output the original MPC 80-column format strings using the optional
-argument ``get_mpcformat``.
+argument ``get_mpcformat``. For a two-line spacecraft observation, the
+``obs`` cell contains both 80-character records concatenated.
+
+For numbered asteroids, the legacy observations database can return fewer
+observations when queried by provisional designation than by number. If
+completeness matters, use the
+`MPC Observations API <https://docs.minorplanetcenter.net/mpc-ops-docs/apis/get-obs/>`_,
+which accepts either identifier.
 
 The query can only be run for single targets. The target body is
 identified either through an asteroid number (as int or str), a
