@@ -1245,8 +1245,10 @@ class MastMissionsClass(MastQueryWithLogin):
         try:
             if uri.endswith((".fits", ".fits.gz")):
                 mission = mission.lower() if mission else self.mission
-                if self._authenticated and mission in ["roman", "roman_wfi", "roman_cgi", "roman_spectra"]:
-                    headers = {"Authorization": f"token {self._auth_obj.session.cookies['mast_token']}"}
+                if mission in ["roman", "roman_wfi", "roman_cgi", "roman_spectra"]:
+                    headers = {}
+                    if self._authenticated:
+                        headers["Authorization"] = f"token {self._auth_obj.session.cookies['mast_token']}"
                     return fits.open(_open_refreshing_generic(download_url, headers), **kwargs)
                 return fits.open(download_url, **kwargs)
             elif uri.endswith(".asdf"):
