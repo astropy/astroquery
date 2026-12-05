@@ -13,6 +13,8 @@ mast
 
 - Update ``MastMissions.get_product`` to accept an ``~astropy.Table.Row`` describing a product as input. [#3719]
 
+- Bugfix where Roman Coronograph Instrument (``roman_cgi``) FITS products with a presigned S3 URL raise an authentication
+  error in ``MastMissions.get_product``. Products now open correctly with a refreshing file handle. [#3727]
 
 
 

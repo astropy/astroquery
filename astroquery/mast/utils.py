@@ -19,6 +19,7 @@ from astropy.utils import deprecated
 from astropy.utils.console import ProgressBarOrSpinner
 from astropy.utils.decorators import deprecated_renamed_argument
 
+from . import conf
 from .. import log
 from ..exceptions import (InputWarning, InvalidQueryError, NoResultsWarning, ResolverError)
 from ..utils import commons
@@ -406,7 +407,7 @@ def get_cloud_paths(mast_uri, *, verbose=True):
 
     cloud_paths = []
     for chunk in uri_list_chunks:
-        response = _simple_request("https://mast.stsci.edu/api/v0.1/path_lookup/",
+        response = _simple_request(f"{conf.server}/api/v0.1/path_lookup/",
                                    {"uri": [mast_uri for mast_uri in chunk], "use_cloud_path": True})
         json_response = response.json()
 

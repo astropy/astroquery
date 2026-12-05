@@ -1010,6 +1010,22 @@ def test_missions_get_product_fits(mocker, mock_fits_open):
     assert isinstance(obj, fits.HDUList)
 
 
+def test_missions_get_product_fits_roman_cgi(mocker, mock_fits_open):
+    """Test reading a FITS file product for the Roman mission."""
+    mocker.patch.object(MastMissions, "_get_download_url", return_value="https://test.url/file.fits")
+    mock_fs = MagicMock()
+    mocker.patch("astroquery.mast.missions._open_refreshing_generic", return_value=mock_fs)
+    uri = "file.fits"
+    obj = MastMissions.get_product(uri, mission='roman_cgi')
+    assert isinstance(obj, fits.HDUList)
+    assert len(obj) == 1  # Should have at least the primary HDU
+
+    # Call with additional kwargs to ensure they are passed to fits.open
+    obj = MastMissions.get_product(uri, mission='roman_cgi', memmap=False)
+    mock_fits_open.assert_called_with(mock_fs, memmap=False)
+    assert isinstance(obj, fits.HDUList)
+
+
 @pytest.mark.skipif(not HAS_ASDF or not HAS_FSSPEC, reason="Requires asdf and fsspec")
 def test_missions_get_product_asdf(mocker, mock_asdf_open):
     """Test reading an ASDF file product."""
