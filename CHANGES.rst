@@ -4,6 +4,10 @@
 New Tools and Services
 ----------------------
 
+esa.emds.cheops
+^^^^^^^^^^^^^^^
+
+- New module to access the ESA CHEOPS Mirror at ESA. [#3710]
 
 Service fixes and enhancements
 ------------------------------
