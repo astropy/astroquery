@@ -27,7 +27,8 @@ Mirrors
 VizieR is served from several mirrors, listed in
 ``astroquery.vizier.conf.servers_list``. Choose one with
 ``Vizier(vizier_server=...)``, or let astroquery pick the fastest one by
-sending a short (1 s timeout) HEAD request to each mirror:
+sending a short (1 s timeout) request to each mirror; mirrors that answer
+with an error status (e.g. 404) are skipped:
 
 .. doctest-remote-data::
 
