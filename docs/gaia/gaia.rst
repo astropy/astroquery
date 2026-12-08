@@ -82,6 +82,16 @@ This query searches for all the objects contained in an arbitrary rectangular pr
 WARNING: This method implements the ADQL BOX function that is deprecated in the latest version of the standard
 (ADQL 2.1,  see: https://ivoa.net/documents/ADQL/20231107/PR-ADQL-2.1-20231107.html#tth_sEc4.2.9).
 
+.. note::
+
+  The ``width`` of the box is applied along the RA coordinate itself, without the
+  :math:`\cos(\delta)` correction, so the region is "square" in RA/Dec rather than on the sky.
+  Away from the equator the box therefore covers a narrower patch of sky than requested
+  (at Dec = -72 deg a 3 arcmin wide box spans only ~0.9 arcmin on the sky in the RA direction),
+  and sources inside the expected on-sky square can be missed. If you need a region of a given
+  angular size, use ``cone_search`` or scale ``width`` by :math:`1/\cos(\delta)`.
+  See `#3428 <https://github.com/astropy/astroquery/issues/3428>`__ for details.
+
 It is possible to choose which data release to query, by default the Gaia DR3 catalogue is used. For example
 
 .. doctest-remote-data::
