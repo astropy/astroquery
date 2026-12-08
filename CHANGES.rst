@@ -20,19 +20,17 @@ mast
 - Bugfix where Roman Coronograph Instrument (``roman_cgi``) FITS products with a presigned S3 URL raise an authentication
   error in ``MastMissions.get_product``. Products now open correctly with a refreshing file handle. [#3727]
 
-simbad
-^^^^^^
 
-- ``find_mirror`` no longer selects a mirror that answers with a 4xx status
-  (e.g. 404); only mirrors returning a successful response are considered.
-  [#XXXX]
+Infrastructure, Utility and Other Changes and Additions
+-------------------------------------------------------
 
-vizier
-^^^^^^
 
-- ``find_mirror`` no longer selects a mirror that answers with a 4xx status
-  (e.g. 404); only mirrors returning a successful response are considered.
-  [#XXXX]
+utils
+^^^^^
+
+- ``find_mirror``, currently used in SIMBAD and Vizier, fixed to ignore mirrors
+  that respond but do not serve data [#3729]
+
 
 
 

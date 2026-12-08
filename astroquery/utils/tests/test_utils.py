@@ -474,6 +474,7 @@ def test_is_coordinate(coordinates, expected):
 class _FakeResponse:
     def __init__(self, status_code):
         self.status_code = status_code
+        self.ok = status_code < 400
         self.closed = False
 
     def __enter__(self):
@@ -539,8 +540,8 @@ def test_find_fastest_mirror_2xx_is_up(fake_get, status):
     assert commons.find_fastest_mirror(["a.org"])[0] == "a.org"
 
 
-@pytest.mark.parametrize("status", [301, 400, 403, 404, 405, 500, 502, 503])
-def test_find_fastest_mirror_non_2xx_is_down(fake_get, status):
+@pytest.mark.parametrize("status", [400, 403, 404, 405, 500, 502, 503])
+def test_find_fastest_mirror_error_status_is_down(fake_get, status):
     fake_get({"a.org": status, "b.org": 200})
     best, timings = commons.find_fastest_mirror(["a.org", "b.org"])
     assert best == "b.org"
