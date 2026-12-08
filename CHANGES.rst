@@ -21,6 +21,18 @@ mast
   error in ``MastMissions.get_product``. Products now open correctly with a refreshing file handle. [#3727]
 
 
+Infrastructure, Utility and Other Changes and Additions
+-------------------------------------------------------
+
+
+utils
+^^^^^
+
+- ``find_mirror``, currently used in SIMBAD and Vizier, fixed to ignore mirrors
+  that respond but do not serve data [#3729]
+
+
+
 
 0.4.12 (2026-11-30)
 ===================

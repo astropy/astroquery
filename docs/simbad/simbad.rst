@@ -25,7 +25,7 @@ SIMBAD is served from the mirrors listed in ``astroquery.simbad.conf.servers_lis
 To pick a mirror at startup use ``Simbad(simbad_server='simbad.harvard.edu')``.
 To switch later, set the ``server`` attribute of your instance (``sim.server = 'simbad.harvard.edu'``);
 ``server`` is the only variable to change, everything else (``SIMBAD_URL``, the TAP service) follows it. Or let astroquery pick the fastest one with
-short (1 s timeout) HEAD requests:
+short (1 s timeout) requests; mirrors that answer with an error status (e.g. 404) are skipped:
 
 
 .. doctest-remote-data::

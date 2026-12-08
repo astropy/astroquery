@@ -74,8 +74,8 @@ class VizierClass(BaseQuery):
             (set to -1 for unlimited).
             (This parameter's default is set from a configuration object.)
         find_mirror : bool
-            If True, send a short HEAD request (1 s timeout) to each mirror in
-            ``conf.servers_list``, switch to the fastest and
+            If True, send a short GET request (1 s timeout) to each mirror in
+            ``conf.servers_list``, switch to the fastest one that answers successfully and
             report it.  See also `VizierClass.find_mirror`.
         """
 

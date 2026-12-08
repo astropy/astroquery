@@ -376,7 +376,11 @@ def parse_votable(content):
 
 def find_fastest_mirror(servers, *, path="/", timeout=1.0):
     """
-    Send a short HEAD request to each mirror and return the fastest responder.
+    Send a short GET request to each mirror and return the fastest responder.
+
+    Only the response headers are read (the body is streamed and discarded).
+    Redirects are followed, and any 4xx or 5xx answer, e.g. a 404 from a
+    mirror that does not currently serve ``path``, disqualifies the mirror.
 
     Parameters
     ----------
@@ -392,12 +396,12 @@ def find_fastest_mirror(servers, *, path="/", timeout=1.0):
     server : str
         The mirror with the lowest response time.
     timings : dict
-        Response time in seconds for each reachable mirror.
+        Response time in seconds for each available mirror.
 
     Raises
     ------
     RuntimeError
-        If no mirror responds within ``timeout``.
+        If no mirror answers successfully within ``timeout``.
     """
     import time
     import requests
@@ -405,16 +409,18 @@ def find_fastest_mirror(servers, *, path="/", timeout=1.0):
     for server in servers:
         t0 = time.perf_counter()
         try:
-            # any non-5xx answer (even 4xx/405 for a HEAD on a CGI path) means the server is up
-            response = requests.head(f"https://{server}{path}", timeout=timeout,
-                                     allow_redirects=True)
-            if response.status_code >= 500:
-                failures[server] = f"HTTP {response.status_code}"
-                continue
+            # GET rather than HEAD, which naively would have been slightly
+            # lower-overhead and was therefore adopted as a previous solution.
+            with requests.get(f"https://{server}{path}", timeout=timeout,
+                              allow_redirects=True, stream=True) as response:
+                elapsed = time.perf_counter() - t0
         except requests.RequestException as ex:
             failures[server] = type(ex).__name__
             continue
-        timings[server] = time.perf_counter() - t0
+        if not response.ok:
+            failures[server] = f"HTTP {response.status_code}"
+            continue
+        timings[server] = elapsed
     if not timings:
-        raise RuntimeError(f"No mirror responded within {timeout}s: {failures}")
+        raise RuntimeError(f"No mirror responded successfully within {timeout}s: {failures}")
     return min(timings, key=timings.get), timings
