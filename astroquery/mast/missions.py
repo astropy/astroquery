@@ -14,11 +14,10 @@ import warnings
 from collections.abc import Iterable
 from json import JSONDecodeError
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urlsplit, urlunsplit
 
 import astropy.units as u
 import numpy as np
-import requests
 from astropy.coordinates import Angle, BaseCoordinateFrame, SkyCoord
 from astropy.io import fits
 from astropy.table import Column, Row, Table, vstack
@@ -157,14 +156,6 @@ def _open_refreshing_generic(download_url, headers):
     FS file object
         The opened file object from the S3 URL.
     """
-    # Perform an initial request to get the S3 URL for file
-    response = requests.get(
-        download_url,
-        headers=headers,
-        allow_redirects=False,
-    )
-    response.raise_for_status()
-    s3_url = response.headers["Location"]
 
     # Open the file using the refreshing HTTP file system
     fs = _RefreshingHTTPFileSystem(
@@ -173,13 +164,12 @@ def _open_refreshing_generic(download_url, headers):
         block_size=1 * 1024 * 1024,
         cache_type="bytes",
     )
-    return fs.open(s3_url, "rb")
+    return fs.open(download_url, "rb")
 
 
 def _open_refreshing_asdf(download_url, headers, **kwargs):
     """
     Open an ASDF file from an S3 URL that requires refreshing via the HTTP gateway.
-
     Parameters
     ----------
     download_url : str
@@ -188,7 +178,6 @@ def _open_refreshing_asdf(download_url, headers, **kwargs):
         The headers to include in the HTTP request.
     **kwargs : dict
         Additional keyword arguments to pass to `asdf.open`.
-
     Returns
     -------
     asdf.AsdfFile
@@ -197,7 +186,6 @@ def _open_refreshing_asdf(download_url, headers, **kwargs):
     # Open the ASDF file using the refreshing HTTP file system
     file_object = _open_refreshing_generic(download_url, headers)
     return asdf.open(file_object, **kwargs)
-
 
 @async_to_sync
 class MastMissionsClass(MastQueryWithLogin):
@@ -502,6 +490,8 @@ class MastMissionsClass(MastQueryWithLogin):
                     "`select_cols` must contain only strings (column names)."
                 )
             col = col.strip()
+            if col == 'pass_id' and 'pass_id' not in all_columns and 'pass' in all_columns:
+                col = 'pass'
             if col not in all_columns:
                 closest_match = difflib.get_close_matches(col, all_columns, n=1)
                 suggestion = f' Did you mean "{closest_match[0]}"?' if closest_match else ''
@@ -636,6 +626,8 @@ class MastMissionsClass(MastQueryWithLogin):
             If None, a default set of columns will be returned.
             Can either be an iterable of column names, a comma-separated string of column names,
             or 'all'/'*' to return all available columns.
+            For Roman, ``pass_id`` may be used as an alias for ``pass`` in both
+            ``select_cols`` and ``sort_by``.
         resolver : str, optional
             Default is None. The resolver to use when resolving a named target into coordinates. Valid options are
             "SIMBAD" and "NED". If not specified, the default resolver order will be used. Please see the
@@ -698,6 +690,10 @@ class MastMissionsClass(MastQueryWithLogin):
 
         self._build_params_from_criteria(params, **criteria)
 
+        columns = self.columns[self.mission]['name']
+        if isinstance(params.get('sort_by'), (list, tuple)) and 'pass' in columns and 'pass_id' not in columns:
+            params['sort_by'] = ['pass' if col == 'pass_id' else col for col in params['sort_by']]
+
         return self._service_api_connection.missions_request_async(self.service, params)
 
     @class_or_instance
@@ -727,6 +723,8 @@ class MastMissionsClass(MastQueryWithLogin):
             If None, a default set of columns will be returned.
             Can either be an iterable of column names, a comma-separated string of column names,
             or 'all'/'*' to return all available columns.
+            For Roman, ``pass_id`` may be used as an alias for ``pass`` in both
+            ``select_cols`` and ``sort_by``.
         count_only : bool, optional
             Default is False. If True, only the count of matching datasets will be returned.
         **criteria
@@ -783,6 +781,8 @@ class MastMissionsClass(MastQueryWithLogin):
             If None, a default set of columns will be returned.
             Can either be an iterable of column names, a comma-separated string of column names,
             or 'all'/'*' to return all available columns.
+            For Roman, ``pass_id`` may be used as an alias for ``pass`` in both
+            ``select_cols`` and ``sort_by``.
         resolver : str, optional
             Default is None. The resolver to use when resolving a named target into coordinates. Valid options are
             "SIMBAD" and "NED". If not specified, the default resolver order will be used. Please see the
@@ -953,7 +953,7 @@ class MastMissionsClass(MastQueryWithLogin):
 
         return products[filter_mask]
 
-    def _get_download_url(self, uri, mission=None):
+    def _get_download_url(self, uri, mission=None, ):
         """
         Construct the full download URL for a given data URI based on the mission.
 
@@ -972,21 +972,33 @@ class MastMissionsClass(MastQueryWithLogin):
         """
         current_mission = mission.lower() if mission else self.mission
 
-        if current_mission in ['hst', 'jwst', 'roman', 'roman_wfi', 'roman_spectra', 'roman_cgi', 'tess', 'hsla']:
-            # Certain missions have a dedicated endpoint for retrieving products
-            base_url = (f"{self._service_api_connection.MISSIONS_DOWNLOAD_URL}{current_mission}"
-                        "/api/v0.1/retrieve_product")
-            keyword = 'product_name'
-        else:
-            # HLSPs use MAST download URL
-            base_url = self._service_api_connection.MAST_DOWNLOAD_URL
-            keyword = 'uri'
-            # These files require a MAST URI and not just a filename
+        if current_mission in ['classy', 'ullyses', 'iue']:
             if not uri.startswith('mast'):
                 raise InvalidQueryError(f'For mission "{current_mission}", a full MAST URI is required '
                                         f'for downloading. Got "{uri}".')
 
-        return base_url + f'?{keyword}=' + quote(uri, safe='')
+        base_url = (f"{self._service_api_connection.MISSIONS_DOWNLOAD_URL}{current_mission}"
+                    "/api/v0.1/get_product_dl_info")
+        full_url = base_url + '?product_name=' + quote(uri, safe='')
+
+        # Make a request to get the full download information
+        response = utils._simple_request(full_url)
+        response.raise_for_status()
+        download_info = response.json()
+
+        download_url = download_info.get('url')
+
+        if current_mission in ['classy', 'ullyses', 'iue']:
+            # Split the URL so we only encode the query value
+            parts = urlsplit(download_url)
+            key, val = parts.query.split("=", 1)
+
+            # Encode the URI
+            encoded_query = f"{key}={quote(val, safe='')}"
+            encoded_url = urlunsplit((parts.scheme, parts.netloc, parts.path, encoded_query, parts.fragment))
+            return encoded_url
+
+        return download_url
 
     def _warn_no_auth(self, download_url):
         """
@@ -1253,8 +1265,8 @@ class MastMissionsClass(MastQueryWithLogin):
                 return fits.open(download_url, **kwargs)
             elif uri.endswith(".asdf"):
                 if not HAS_FSSPEC:
-                    raise ImportError('The "fsspec" package is required to read products directly from a URI. '
-                                      'Please install it with `pip install fsspec` or install astroquery with '
+                    raise ImportError('The "fsspec[http]" package is required to read products directly from a URI. '
+                                      'Please install it with `pip install fsspec[http]` or install astroquery with '
                                       'optional dependencies using `pip install astroquery[all]`.')
                 if not HAS_ASDF:
                     raise ImportError('The "asdf" package is required to read ASDF files. Please install it with '
@@ -1368,7 +1380,7 @@ class MastMissionsClass(MastQueryWithLogin):
             for uri in data_uris:
                 # Get the presigned S3 URL for the Roman data product
                 try:
-                    s3_url = self._get_roman_cloud_location(self._get_download_url(uri, mission))
+                    s3_url = self._get_download_url(uri, mission)
                 except HTTPError as e:
                     warnings.warn(f"Failed to get Roman cloud location for {uri}: {e}", NoResultsWarning)
                     s3_url = None
@@ -1404,30 +1416,6 @@ class MastMissionsClass(MastQueryWithLogin):
             )
             return {str(uri): normalized_uri_map.get(normalized_uri)
                     for uri, normalized_uri in zip(data_uris, normalized_uris)}
-
-    def _get_roman_cloud_location(self, download_url):
-        """
-        Retrieves the cloud location for a Roman data product given its download URL.
-
-        Parameters
-        ----------
-        download_url : str
-            The download URL for the Roman data product.
-
-        Returns
-        -------
-        str
-            The cloud location URL for the Roman data product.
-        """
-        # Make an authenticated request to get the presigned S3 URL for the ASDF file
-        headers = {}
-        if self._authenticated:
-            headers["Authorization"] = f"token {self._auth_obj.session.cookies['mast_token']}"
-
-        resp = self._session.request("get", download_url, headers=headers, allow_redirects=False)
-        resp.raise_for_status()
-
-        return resp.headers.get("Location")
 
     @class_or_instance
     def get_column_list(self):

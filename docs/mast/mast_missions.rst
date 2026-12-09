@@ -185,6 +185,8 @@ Criteria syntax supports several operations:
 
   For the Roman mission, query methods also support the ``pass_id`` parameter as an alias for the ``pass`` column,
   which refers to a single iteration of a pass plan. This is to avoid conflicts with the reserved Python keyword.
+  Both ``pass`` and ``pass_id`` can also be used in ``select_cols`` and ``sort_by``; the returned column is named
+  ``pass``. If the mission has an actual ``pass_id`` column, that name refers to the actual column instead.
 
 .. doctest-remote-data::
 
@@ -345,7 +347,7 @@ or `~asdf.AsdfFile` objects, respectively. The function accepts a product URI or
 FITS files are opened with `~astropy.io.fits.open` and are downloaded and cached locally.
 
 ASDF products from the Roman Space Telescope mission are opened directly with `~fsspec.open` and `~asdf.open`. The products are
-read as `~asdf.AsdfFile` objects from presigned S3 URLs, without being downloaded locally. This requires the ``asdf`` and ``fsspec``
+read as `~asdf.AsdfFile` objects from presigned S3 URLs, without being downloaded locally. This requires the ``asdf`` and ``fsspec[http]``
 packages to be installed. Other optional packages for reading products may be required depending on the product type and file format.
 These packages are ``gwcs``, ``lz4``, and ``roman_datamodels``.
 
