@@ -416,6 +416,7 @@ class TestMast:
         ("OFAE10C3Q/16j1600do_ccd.fits", "hst"),
         ("jwst_niriss_trappars_0002.fits", "jwst"),
         ("mast:HLSP/classy/j0021+0052/hlsp_classy_hst_cos_j0021+0052_multi_v1_coadded.fits", "classy"),
+        ("cgi_0110001002002001001_20261023t0520073_l1_.fits", "roman_cgi")
     ])
     def test_missions_get_product_fits(self, uri, mission):
         # Test that get_product can read a FITS file from a URI and return an HDUList

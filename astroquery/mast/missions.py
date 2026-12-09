@@ -164,9 +164,28 @@ def _open_refreshing_generic(download_url, headers):
         block_size=1 * 1024 * 1024,
         cache_type="bytes",
     )
-    file_object = fs.open(download_url, "rb")
-    return asdf.open(file_object, **kwargs)
+    return fs.open(download_url, "rb")
 
+
+def _open_refreshing_asdf(download_url, headers, **kwargs):
+    """
+    Open an ASDF file from an S3 URL that requires refreshing via the HTTP gateway.
+    Parameters
+    ----------
+    download_url : str
+        The URL to download the ASDF file from.
+    headers : dict
+        The headers to include in the HTTP request.
+    **kwargs : dict
+        Additional keyword arguments to pass to `asdf.open`.
+    Returns
+    -------
+    asdf.AsdfFile
+        The opened ASDF file.
+    """
+    # Open the ASDF file using the refreshing HTTP file system
+    file_object = _open_refreshing_generic(download_url, headers)
+    return asdf.open(file_object, **kwargs)
 
 @async_to_sync
 class MastMissionsClass(MastQueryWithLogin):
