@@ -40,6 +40,12 @@ utils
 New Tools and Services
 ----------------------
 
+lco
+^^^
+
+- New module to access the `Las Cumbres Observatory (LCO) <https://lco.global>`_
+  `Science Archive <https://archive.lco.global>`_. [#3659]
+
 esa.emds
 ^^^^^^^^
 
