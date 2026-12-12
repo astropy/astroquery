@@ -477,7 +477,7 @@ class Job:
         else:
             result = self.results.info()
         return f"Jobid: {self.jobid}" \
-               f"\nPhase: {self._phase}" \
-               f"\nOwner: {self.ownerid}" \
-               f"\nOutput file: {self.outputFile}" \
-               f"\nResults: {result}"
+            f"\nPhase: {self._phase}" \
+            f"\nOwner: {self.ownerid}" \
+            f"\nOutput file: {self.outputFile}" \
+            f"\nResults: {result}"

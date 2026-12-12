@@ -1,6 +1,5 @@
 # Licensed under a 3-clause BSD style license - see LICENSE.rst
 
-import socket
 import time
 import copy
 import sys
@@ -113,7 +112,7 @@ class BesanconClass(BaseQuery):
             sys.stdout.write("Awaiting Besancon file...\n")
         while True:
             if verbose:
-                sys.stdout.write(u"\r")
+                sys.stdout.write("\r")
                 sys.stdout.flush()
             try:
                 with commons.get_readable_fileobj(url, remote_timeout=timeout,
@@ -122,7 +121,7 @@ class BesanconClass(BaseQuery):
                 break
             except URLError:
                 if verbose:
-                    sys.stdout.write(u"Waiting %0.1fs for model to finish"
+                    sys.stdout.write("Waiting %0.1fs for model to finish"
                                      " (elapsed wait time %0.1fs, total "
                                      "wait time %0.1f)\r" % (self.ping_delay,
                                                              elapsed_time,
@@ -131,9 +130,9 @@ class BesanconClass(BaseQuery):
                 time.sleep(self.ping_delay)
                 elapsed_time += self.ping_delay
                 continue
-            except socket.timeout:
+            except TimeoutError:
                 if verbose:
-                    sys.stdout.write(u"Waiting %0.1fs for model to finish "
+                    sys.stdout.write("Waiting %0.1fs for model to finish "
                                      "(elapsed wait time %0.1fs, total wait "
                                      "time %0.1f)\r" % (self.ping_delay,
                                                         elapsed_time,
@@ -166,7 +165,7 @@ class BesanconClass(BaseQuery):
             raise ValueError("Errors: " + "\n".join(errors))
 
         if verbose:
-            print("File is {0} and can be acquired from {1}"
+            print("File is {} and can be acquired from {}"
                   .format(filename, self.url_download + '/' + filename))
 
         if retrieve_file:
@@ -362,7 +361,7 @@ def parse_besancon_model_file(filename):
     """
     Parse a besancon model from a file on disk
     """
-    with open(filename, 'r') as f:
+    with open(filename) as f:
         contents = f.read()
     return parse_besancon_model_string(contents)
 

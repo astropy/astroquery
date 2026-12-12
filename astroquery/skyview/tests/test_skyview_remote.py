@@ -31,7 +31,7 @@ class TestSkyviewRemote:
     def setup_class(cls):
         cls.SkyView = SkyView()
 
-    with open(data_path('survey_dict.json'), 'r') as fh:
+    with open(data_path('survey_dict.json')) as fh:
         survey_dict = json.load(fh)
 
     @pytest.mark.parametrize(('survey',
@@ -39,11 +39,11 @@ class TestSkyviewRemote:
                              list(zip(survey_dict.keys(), survey_dict.values())))
     def test_survey(self, survey, survey_data):
         # The print should help discover changes
-        print("Survey: {0} \n Canned reference return: {1} \n"
-              "Online service return: {2}".format(
+        print("Survey: {} \n Canned reference return: {} \n"
+              "Online service return: {}".format(
                   survey, survey_data,
                   self.SkyView.survey_dict.get(
-                      survey, "{0} is not in online version".format(survey))))
+                      survey, f"{survey} is not in online version")))
 
         assert set(self.SkyView.survey_dict[survey]) == set(survey_data)
 

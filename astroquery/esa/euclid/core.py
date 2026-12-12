@@ -88,17 +88,17 @@ class EuclidClass(TapPlus):
 
         url_server = conf.ENVIRONMENTS[environment]['url_server']
 
-        super(EuclidClass, self).__init__(url=url_server,
-                                          server_context='tap-server',
-                                          tap_context="tap",
-                                          upload_context="Upload",
-                                          table_edit_context="TableTool",
-                                          data_context="data",
-                                          datalink_context="datalink",
-                                          connhandler=tap_plus_conn_handler,
-                                          verbose=verbose,
-                                          client_id='ASTROQUERY',
-                                          use_names_over_ids=conf.USE_NAMES_OVER_IDS)
+        super().__init__(url=url_server,
+                         server_context='tap-server',
+                         tap_context="tap",
+                         upload_context="Upload",
+                         table_edit_context="TableTool",
+                         data_context="data",
+                         datalink_context="datalink",
+                         connhandler=tap_plus_conn_handler,
+                         verbose=verbose,
+                         client_id='ASTROQUERY',
+                         use_names_over_ids=conf.USE_NAMES_OVER_IDS)
 
         if datalink_handler is None:
             self.__eucliddata = TapPlus(url=url_server,
@@ -524,7 +524,7 @@ class EuclidClass(TapPlus):
                 ORDER BY
                   dist ASC
                 """.format(**{'ra_column': ra_column_name,
-                              'row_limit': "TOP {0}".format(self.ROW_LIMIT) if self.ROW_LIMIT > 0 else "",
+                              'row_limit': f"TOP {self.ROW_LIMIT}" if self.ROW_LIMIT > 0 else "",
                               'dec_column': dec_column_name, 'columns': columns, 'ra': ra, 'dec': dec,
                               'radius': radius_deg, 'table_name': table_name})
 
@@ -627,7 +627,7 @@ class EuclidClass(TapPlus):
                 ORDER BY
                   dist ASC
                 """.format(**{'ra_column': ra_column_name,
-                              'row_limit': "TOP {0}".format(self.ROW_LIMIT) if self.ROW_LIMIT > 0 else "",
+                              'row_limit': f"TOP {self.ROW_LIMIT}" if self.ROW_LIMIT > 0 else "",
                               'dec_column': dec_column_name, 'columns': columns, 'ra': ra, 'dec': dec,
                               'radius': radius_deg, 'table_name': table_name})
 
@@ -1962,14 +1962,12 @@ class EuclidClass(TapPlus):
             filtered = filtered[filtered[column] == value]
             if filtered is None or not filtered:
                 raise ValueError(
-                    (
-                        "Invalid parameter combination:\n"
-                        f"category={category}\n"
-                        f"group={group}\n"
-                        f"product_type={product_type}\n\n"
-                        "Valid values:\n"
-                        f"{pprint.pformat(le3_table)}"
-                    )
+                    "Invalid parameter combination:\n"
+                    f"category={category}\n"
+                    f"group={group}\n"
+                    f"product_type={product_type}\n\n"
+                    "Valid values:\n"
+                    f"{pprint.pformat(le3_table)}"
                 )
 
         conditions = [f"release_name='{dataset_release}'"]

@@ -63,7 +63,7 @@ def patch_get_readable_fileobj(request):
             with open(data_path(DATA_FILES["image"]), 'rb') as file_obj:
                 yield file_obj
         else:
-            with open(data_path(DATA_FILES["image"]), "r", encoding=encoding) as file_obj:
+            with open(data_path(DATA_FILES["image"]), encoding=encoding) as file_obj:
                 yield file_obj
 
     mp = request.getfixturevalue("monkeypatch")
@@ -95,7 +95,7 @@ def test_parse_coordinates(coordinates):
 
 
 def test_extract_image_urls():
-    with open(data_path(DATA_FILES['image_search']), 'r') as infile:
+    with open(data_path(DATA_FILES['image_search'])) as infile:
         html_in = infile.read()
     image_list = nvas.core.Nvas.extract_image_urls(html_in)
     assert len(image_list) == 2

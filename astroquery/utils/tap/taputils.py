@@ -293,7 +293,7 @@ def get_suitable_output_file_name_for_current_output_format(output_file, output_
             if not output_file.endswith(compressed_extension):
                 warnings.warn('By default, results in ' + ", ".join(
                     format_with_results_compressed) + f' format are returned in compressed format therefore your file '
-                                                      f'{output_file} will be renamed to {output_file}.gz')
+                    f'{output_file} will be renamed to {output_file}.gz')
                 if output_format == 'votable':
                     if output_file.endswith('.vot'):
                         output_file_with_extension = output_file + '.gz'

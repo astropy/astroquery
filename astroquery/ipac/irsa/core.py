@@ -347,7 +347,7 @@ class IrsaClass(BaseVOQuery):
         catalogs = self.list_catalogs()
 
         for catname in catalogs:
-            print("{:30s}  {:s}".format(catname, catalogs[catname]))
+            print(f"{catname:30s}  {catalogs[catname]:s}")
 
     def list_columns(self, catalog, *, full=False):
         """

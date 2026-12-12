@@ -59,11 +59,11 @@ class VsaClass(BaseWFAUClass):
 
     def __init__(self, *, username=None, password=None, community=None,
                  database='VVVDR4', programme_id='all'):
-        super(VsaClass, self).__init__(database=database,
-                                       programme_id=programme_id,
-                                       username=username,
-                                       community=community,
-                                       password=password)
+        super().__init__(database=database,
+                         programme_id=programme_id,
+                         username=username,
+                         community=community,
+                         password=password)
 
         self.BASE_URL = "http://vsa.roe.ac.uk:8080/vdfs/"
         self.LOGIN_URL = self.BASE_URL + "DBLogin"

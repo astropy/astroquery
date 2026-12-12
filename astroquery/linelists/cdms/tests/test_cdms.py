@@ -9,9 +9,9 @@ from astroquery.linelists.cdms.core import CDMS, parse_letternumber, build_looku
 from astroquery.utils.mocks import MockResponse
 from astroquery.exceptions import InvalidQueryError
 
-colname_set = set(['FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP', 'TAG', 'QNFMT',
-                   'Ju', 'Jl', "vu", "F1u", "F2u", "F3u", "vl", "Ku", "Kl",
-                   "F1l", "F2l", "F3l", "name", "MOLWT", "Lab"])
+colname_set = {'FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP', 'TAG', 'QNFMT',
+               'Ju', 'Jl', "vu", "F1u", "F2u", "F3u", "vl", "Ku", "Kl",
+               "F1l", "F2l", "F3l", "name", "MOLWT", "Lab"}
 
 
 def data_path(filename):
@@ -36,7 +36,7 @@ def mockreturn(*args, method='GET', data={}, url='', **kwargs):
             return MockResponse(content=content)
     elif method == 'POST':
         molecule = dict(data)['Molecules']
-        with open(data_path("post_response.html"), 'r') as fh:
+        with open(data_path("post_response.html")) as fh:
             content = fh.read().format(replace=molecule).encode()
         return MockResponse(content=content)
 

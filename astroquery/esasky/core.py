@@ -470,7 +470,7 @@ class ESASkyClass(EsaTap):
             specify_type = 'You can also narrow your search by specifying the sso_type.\n' \
                            'Allowed values are {}.\n'.format(', '.join(map(str, self.SSO_TYPES)))
             if sso_type != 'ALL':
-                type_text = ' and type {}'.format(sso_type)
+                type_text = f' and type {sso_type}'
             raise ValueError('Found {num_sso} SSO\'s with name: {sso_name}{type_text}.\n'
                              'Try narrowing your search by typing a more specific sso_name.\n{specify_type}'
                              'The following SSO\'s were found:\n{found_ssos}'
@@ -493,7 +493,7 @@ class ESASkyClass(EsaTap):
         sso_db_identifier = self._get_db_sso_identifier(sso['sso_type'])
         top = ""
         if sanitized_row_limit > 0:
-            top = "TOP {row_limit} ".format(row_limit=sanitized_row_limit)
+            top = f"TOP {sanitized_row_limit} "
         for name in sanitized_missions:
             data_table = sso_info[name]['table_name']
             x_match_table = self._x_match_table(data_table)
@@ -1410,7 +1410,7 @@ class ESASkyClass(EsaTap):
         if isinstance(sso_type, str) and sso_type.upper() in self.SSO_TYPES:
             return sso_type
         valid_types = ", ".join(map(str, self.SSO_TYPES))
-        raise ValueError("sso_type must be one of {}".format(valid_types))
+        raise ValueError(f"sso_type must be one of {valid_types}")
 
     def _sanitize_input_sso_mission(self, missions):
         if isinstance(missions, list):
@@ -1612,10 +1612,10 @@ class ESASkyClass(EsaTap):
                                 label = hduList[0].header[headerKey].upper()
                             if 'SIDEBAND' in hduList[0].header:
                                 headerKey = 'SIDEBAND'
-                                label = label + '_{}'.format(hduList[0].header[headerKey].upper())
+                                label = label + f'_{hduList[0].header[headerKey].upper()}'
                             if 'BAND' in hduList[0].header:
                                 headerKey = 'BAND'
-                                label = label + '_{}'.format(hduList[0].header[headerKey].lower())
+                                label = label + f'_{hduList[0].header[headerKey].lower()}'
                             hduListType[label] = hduList
                         else:
                             headerKey = 'TYPE'
@@ -1707,7 +1707,7 @@ class ESASkyClass(EsaTap):
 
         select_query = "SELECT "
         if row_limit > 0:
-            select_query = "".join([select_query, "TOP {} ".format(row_limit)])
+            select_query = "".join([select_query, f"TOP {row_limit} "])
         elif row_limit != -1:
             raise ValueError("Invalid value of row_limit")
 
@@ -1742,14 +1742,14 @@ class ESASkyClass(EsaTap):
     def _build_id_query(self, ids, row_limit, descriptor):
         select_query = "SELECT "
         if row_limit > 0:
-            select_query = "".join([select_query, "TOP {} ".format(row_limit)])
+            select_query = "".join([select_query, f"TOP {row_limit} "])
         elif row_limit != -1:
             raise ValueError("Invalid value of row_limit")
 
         select_query = "".join([select_query, "* "])
 
         table_name = descriptor[self.__TAP_TABLE_STRING]
-        from_query = " FROM {}".format(table_name)
+        from_query = f" FROM {table_name}"
         id_column = self._get_unique_identifier(table_name)
         if "observations" in table_name or "spectra" in table_name:
             if id_column in ("observation_oid", "plane_id"):
@@ -1771,7 +1771,7 @@ class ESASkyClass(EsaTap):
                 return ""
 
         observation_ids_query_list = ", ".join(repr(id) for id in valid_ids)
-        where_query = (" WHERE {} IN ({})".format(id_column, observation_ids_query_list))
+        where_query = (f" WHERE {id_column} IN ({observation_ids_query_list})")
 
         query = "".join([select_query, from_query,
                          where_query])
@@ -1809,7 +1809,7 @@ class ESASkyClass(EsaTap):
         return tables[mission.lower()]
 
     def _get_unique_identifier(self, table_name):
-        rows = self.query("select * from tap_schema.columns where table_name='{}'".format(table_name))
+        rows = self.query(f"select * from tap_schema.columns where table_name='{table_name}'")
         for row in rows:
             if 'meta.id' in row.get('ucd') and 'meta.main' in row.get('ucd'):
                 return row.get('column_name')

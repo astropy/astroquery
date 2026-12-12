@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*
-
 # Licensed under a 3-clause BSD style license - see LICENSE.rst
 
 import contextlib
@@ -84,7 +82,7 @@ def get_mockreturn(self, method, url, data=None, timeout=10,
                 else self.completed_job_key
             self.job_pass_num += 1
         else:
-            raise ValueError("Unexpected SODA async {} call to url {}".format(method, url))
+            raise ValueError(f"Unexpected SODA async {method} call to url {url}")
     elif 'datalink' in str(url):
         if 'cube-244' in str(url):
             key = 'DATALINK'
@@ -582,7 +580,7 @@ def test_args_to_payload_combined(patch_get):
     assert isclose(float(pos_parts[3]), 1/60)
     assert len(pos_parts) == 4
     assert payload['CHANNEL'] == '17 23'
-    assert set(payload.keys()) == set(['CHANNEL', 'POS'])
+    assert set(payload.keys()) == {'CHANNEL', 'POS'}
 
 
 def test_download_file(patch_get):

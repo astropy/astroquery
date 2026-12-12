@@ -200,10 +200,10 @@ class CloudAccess:  # pragma:no-cover
                     # Use `head_object` to verify that the product is available on S3 (not all products are)
                     self.s3_client.head_object(Bucket=self.pubdata_bucket, Key=path)
                     if include_bucket:
-                        s3_path = "s3://{}/{}".format(self.pubdata_bucket, path)
+                        s3_path = f"s3://{self.pubdata_bucket}/{path}"
                         uri_list.append(s3_path)
                     elif full_url:
-                        path = "http://s3.amazonaws.com/{}/{}".format(self.pubdata_bucket, path)
+                        path = f"http://s3.amazonaws.com/{self.pubdata_bucket}/{path}"
                         uri_list.append(path)
                     else:
                         uri_list.append(path)

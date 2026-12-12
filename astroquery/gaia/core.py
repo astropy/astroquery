@@ -58,16 +58,16 @@ class GaiaClass(TapPlus):
                  tap_server_context="tap-server",
                  data_server_context="data-server",
                  verbose=False, show_server_messages=True):
-        super(GaiaClass, self).__init__(url=gaia_tap_server,
-                                        server_context=tap_server_context,
-                                        tap_context="tap",
-                                        upload_context="Upload",
-                                        table_edit_context="TableTool",
-                                        data_context="data",
-                                        datalink_context="datalink",
-                                        connhandler=tap_plus_conn_handler,
-                                        verbose=verbose,
-                                        use_names_over_ids=self.USE_NAMES_OVER_IDS)
+        super().__init__(url=gaia_tap_server,
+                         server_context=tap_server_context,
+                         tap_context="tap",
+                         upload_context="Upload",
+                         table_edit_context="TableTool",
+                         data_context="data",
+                         datalink_context="datalink",
+                         connhandler=tap_plus_conn_handler,
+                         verbose=verbose,
+                         use_names_over_ids=self.USE_NAMES_OVER_IDS)
         # Data uses a different TapPlus connection
         if datalink_handler is None:
             self.__gaiadata = TapPlus(url=gaia_data_server,
@@ -270,7 +270,7 @@ class GaiaClass(TapPlus):
 
         output_file_specified = False
 
-        now = datetime.datetime.now(datetime.timezone.utc)
+        now = datetime.datetime.now(datetime.UTC)
         output_file: str
         if not dump_to_file:
             now_formatted = now.strftime("%Y%m%d_%H%M%S.%f")
@@ -583,7 +583,7 @@ class GaiaClass(TapPlus):
                       )
                     ORDER BY
                       dist ASC
-                    """.format(**{'row_limit': "TOP {0}".format(self.ROW_LIMIT) if self.ROW_LIMIT > 0 else "",
+                    """.format(**{'row_limit': f"TOP {self.ROW_LIMIT}" if self.ROW_LIMIT > 0 else "",
                                   'ra_column': self.MAIN_GAIA_TABLE_RA, 'dec_column': self.MAIN_GAIA_TABLE_DEC,
                                   'columns': columns, 'table_name': self.MAIN_GAIA_TABLE or conf.MAIN_GAIA_TABLE,
                                   'ra': ra, 'dec': dec,
@@ -735,7 +735,7 @@ class GaiaClass(TapPlus):
                 ORDER BY
                   dist ASC
                 """.format(**{'ra_column': ra_column_name,
-                              'row_limit': "TOP {0}".format(self.ROW_LIMIT) if self.ROW_LIMIT > 0 else "",
+                              'row_limit': f"TOP {self.ROW_LIMIT}" if self.ROW_LIMIT > 0 else "",
                               'dec_column': dec_column_name, 'columns': columns, 'ra': ra, 'dec': dec,
                               'radius': radiusDeg,
                               'table_name': table_name or self.MAIN_GAIA_TABLE or conf.MAIN_GAIA_TABLE})
@@ -1133,7 +1133,7 @@ class GaiaClass(TapPlus):
             raise ValueError("Please, do not specify schema for 'results_table_name'")
 
         query = f"SELECT crossmatch_positional('{schema_a}','{table_a}','{schema_b}','{table_b}',{radius_arc_sec}, " \
-                f"'{results_table_name}') FROM dual;"
+            f"'{results_table_name}') FROM dual;"
 
         name = str(results_table_name)
 

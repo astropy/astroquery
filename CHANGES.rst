@@ -24,6 +24,11 @@ mast
 Infrastructure, Utility and Other Changes and Additions
 -------------------------------------------------------
 
+- Versions of Python <3.11 are no longer supported. [#3722]
+
+- Versions of astropy <5.2 are no longer supported. [#3722]
+
+- Versions of numpy <1.24 are no longer supported. [#3722]
 
 utils
 ^^^^^

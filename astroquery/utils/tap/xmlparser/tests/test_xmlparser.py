@@ -30,7 +30,7 @@ def data_path(filename):
 
 def test_jobs_list_parser():
     fileName = data_path('test_jobs_list.xml')
-    file = open(fileName, 'r')
+    file = open(fileName)
     parser = JobListSaxParser()
     jobs = parser.parseData(file)
     assert len(jobs) == 2
@@ -41,7 +41,7 @@ def test_jobs_list_parser():
 
 def test_jobs_parser():
     fileName = data_path('test_jobs_async.xml')
-    file = open(fileName, 'r')
+    file = open(fileName)
     parser = JobSaxParser()
     jobs = parser.parseData(file)
     assert len(jobs) == 2
@@ -52,7 +52,7 @@ def test_jobs_parser():
 
 def test_table_list_parser():
     fileName = data_path('test_tables.xml')
-    file = open(fileName, 'r')
+    file = open(fileName)
     parser = TableSaxParser()
     tables = parser.parseData(file)
     assert len(tables) == 2
@@ -69,7 +69,7 @@ def test_table_list_parser():
 
 def test_table_list_parser_with_size_bytes():
     fileName = data_path('test_tables_gaia.xml')
-    file = open(fileName, 'r', encoding="utf8")
+    file = open(fileName, encoding="utf8")
     parser = TableSaxParser()
     tables = parser.parseData(file)
     assert len(tables) == 3

@@ -116,7 +116,7 @@ def check_conesearch_sites(*, destdir=os.curdir, verbose=True, parallel=True,
         if os.path.exists(db_file[key]):  # pragma: no cover
             os.remove(db_file[key])
             if verbose:
-                log.info('Existing file {0} deleted'.format(db_file[key]))
+                log.info(f'Existing file {db_file[key]} deleted')
 
     # Master VO database from registry. Silence all the warnings.
     with warnings.catch_warnings():
@@ -135,8 +135,8 @@ def check_conesearch_sites(*, destdir=os.curdir, verbose=True, parallel=True,
         uniq_rows = len(url_list)
         url_list_processed = []  # To track if given URL is valid in registry
         if verbose:
-            log.info('Only {0}/{1} site(s) are validated'.format(uniq_rows,
-                                                                 len(js_mstr)))
+            log.info('Only {}/{} site(s) are validated'.format(uniq_rows,
+                                                               len(js_mstr)))
     # Validate all services.
     else:
         uniq_rows = len(js_mstr)
@@ -156,7 +156,7 @@ def check_conesearch_sites(*, destdir=os.curdir, verbose=True, parallel=True,
 
         # Use testQuery to return non-empty VO table with max verbosity.
         testquery_pars = parse_cs(cur_cat['ivoid'], cap_index=cur_cat['cap_index'])
-        cs_pars_arr = ['{}={}'.format(key, testquery_pars[key])
+        cs_pars_arr = [f'{key}={testquery_pars[key]}'
                        for key in testquery_pars]
         cs_pars_arr += ['VERB=3']
 
@@ -170,10 +170,10 @@ def check_conesearch_sites(*, destdir=os.curdir, verbose=True, parallel=True,
         url_list_skipped = url_list - set(url_list_processed)
         n_skipped = len(url_list_skipped)
         if n_skipped > 0:
-            warn_str = '{0} not found in registry! Skipped:\n'.format(
+            warn_str = '{} not found in registry! Skipped:\n'.format(
                 n_skipped)
             for cur_url in url_list_skipped:
-                warn_str += '\t{0}\n'.format(cur_url)
+                warn_str += f'\t{cur_url}\n'
             warnings.warn(warn_str, AstropyUserWarning)
 
     all_urls = list(key_lookup_by_url)
@@ -189,7 +189,7 @@ def check_conesearch_sites(*, destdir=os.curdir, verbose=True, parallel=True,
         except Exception as exc:  # pragma: no cover
             raise ValidationMultiprocessingError(
                 'An exception occurred during parallel processing '
-                'of validation results: {0}'.format(exc))
+                'of validation results: {}'.format(exc))
     else:
         mp_list = map(_do_validation, map_args)
 
@@ -220,11 +220,11 @@ def check_conesearch_sites(*, destdir=os.curdir, verbose=True, parallel=True,
         n_tot += n[key]
         js_tree[key].to_json(db_file[key], overwrite=True)
         if verbose:
-            log.info('{0}: {1} catalog(s)'.format(key, n[key]))
+            log.info(f'{key}: {n[key]} catalog(s)')
 
     # Checksum
     if verbose:
-        log.info('total: {0} out of {1} catalog(s)'.format(n_tot, uniq_rows))
+        log.info(f'total: {n_tot} out of {uniq_rows} catalog(s)')
 
     if n['good'] == 0:  # pragma: no cover
         warnings.warn(
@@ -321,7 +321,7 @@ def _categorize_result(r):
         r['expected'] = 'incorrect'
     else:  # pragma: no cover
         raise InvalidValidationAttribute('Unhandled validation result attrib'
-                                         'utes: {0}'.format(r._attributes))
+                                         'utes: {}'.format(r._attributes))
 
 
 def _html_subindex(args):

@@ -2,7 +2,7 @@
 
 # 1. standard library imports
 from collections import OrderedDict
-from typing import Mapping
+from collections.abc import Mapping
 import warnings
 
 # 2. third party imports
@@ -144,7 +144,7 @@ class HorizonsClass(BaseQuery):
             id_type = None
         if id_type not in [None, 'smallbody', 'designation', 'name',
                            'asteroid_name', 'comet_name']:
-            raise ValueError('id_type ({:s}) not allowed'.format(id_type))
+            raise ValueError(f'id_type ({id_type:s}) not allowed')
         self.id_type = id_type
 
         # return raw response?
@@ -641,7 +641,7 @@ class HorizonsClass(BaseQuery):
                 if closest_apparition:
                     commandline += ' CAP;'
             else:
-                commandline += ' CAP{:s};'.format(closest_apparition)
+                commandline += f' CAP{closest_apparition:s};'
             if no_fragments:
                 commandline += ' NOFRAG;'
 
@@ -716,10 +716,10 @@ class HorizonsClass(BaseQuery):
 
         # check length of uri
         if len(self.uri) >= 2000:
-            warnings.warn(('The uri used in this query is very long '
-                           'and might have been truncated. The results of '
-                           'the query might be compromised. If you queried '
-                           'a list of epochs, consider querying a range.'))
+            warnings.warn('The uri used in this query is very long '
+                          'and might have been truncated. The results of '
+                          'the query might be compromised. If you queried '
+                          'a list of epochs, consider querying a range.')
 
         return response
 
@@ -885,13 +885,13 @@ class HorizonsClass(BaseQuery):
                 if closest_apparition:
                     commandline += ' CAP;'
             else:
-                commandline += ' CAP{:s};'.format(closest_apparition)
+                commandline += f' CAP{closest_apparition:s};'
             if no_fragments:
                 commandline += ' NOFRAG;'
 
         if isinstance(self.location, dict):
-            raise ValueError(('cannot use topographic position in orbital '
-                              'elements query'))
+            raise ValueError('cannot use topographic position in orbital '
+                             'elements query')
 
         # configure request_payload for ephemerides query
         request_payload = OrderedDict([
@@ -947,10 +947,10 @@ class HorizonsClass(BaseQuery):
 
         # check length of uri
         if len(self.uri) >= 2000:
-            warnings.warn(('The uri used in this query is very long '
-                           'and might have been truncated. The results of '
-                           'the query might be compromised. If you queried '
-                           'a list of epochs, consider querying a range.'))
+            warnings.warn('The uri used in this query is very long '
+                          'and might have been truncated. The results of '
+                          'the query might be compromised. If you queried '
+                          'a list of epochs, consider querying a range.')
 
         return response
 
@@ -1144,7 +1144,7 @@ class HorizonsClass(BaseQuery):
                 if closest_apparition:
                     commandline += ' CAP;'
             else:
-                commandline += ' CAP{:s};'.format(closest_apparition)
+                commandline += f' CAP{closest_apparition:s};'
             if no_fragments:
                 commandline += ' NOFRAG;'
         # configure request_payload for vectors query
@@ -1209,10 +1209,10 @@ class HorizonsClass(BaseQuery):
 
         # check length of uri
         if len(self.uri) >= 2000:
-            warnings.warn(('The uri used in this query is very long '
-                           'and might have been truncated. The results of '
-                           'the query might be compromised. If you queried '
-                           'a list of epochs, consider querying a range.'))
+            warnings.warn('The uri used in this query is very long '
+                          'and might have been truncated. The results of '
+                          'the query might be compromised. If you queried '
+                          'a list of epochs, consider querying a range.')
 
         return response
 
@@ -1240,7 +1240,7 @@ class HorizonsClass(BaseQuery):
         location = {
             "CENTER": f"coord@{loc_dict['body']}",
             "COORD_TYPE": "GEODETIC",
-            "SITE_COORD": "'{}'".format(str(HorizonsClass._format_site_coords(loc_dict)))
+            "SITE_COORD": f"'{str(HorizonsClass._format_site_coords(loc_dict))}'"
         }
         return location
 
@@ -1378,9 +1378,9 @@ class HorizonsClass(BaseQuery):
                     if (('To SELECT, enter record' in src[i]) or ('make unique selection.' in src[i])):
                         end_idx = i
                         break
-                raise ValueError(('Ambiguous target name; provide '
-                                  'unique id:\n%s' %
-                                  '\n'.join(src[idx + 2: end_idx])))
+                raise ValueError('Ambiguous target name; provide '
+                                 'unique id:\n%s' %
+                                 '\n'.join(src[idx + 2: end_idx]))
             # catch unknown target
             if ("Matching small-bodies" in line and "No matches found" in src[idx + 1]):
                 raise ValueError(('Unknown target ({:s}). Maybe try '
@@ -1389,17 +1389,17 @@ class HorizonsClass(BaseQuery):
             if "No ephemeris for target" in line:
                 errormsg = line[line.find('No ephemeris for target'):]
                 errormsg = errormsg[:errormsg.find('\n')]
-                raise ValueError('Horizons Error: {:s}'.format(errormsg))
+                raise ValueError(f'Horizons Error: {errormsg:s}')
             # catch elements errors
             if "Cannot output elements" in line:
                 errormsg = line[line.find('Cannot output elements'):]
                 errormsg = errormsg[:errormsg.find('\n')]
-                raise ValueError('Horizons Error: {:s}'.format(errormsg))
+                raise ValueError(f'Horizons Error: {errormsg:s}')
             # catch date error
             if "Cannot interpret date" in line:
                 errormsg = line[line.find('Cannot interpret date'):]
                 errormsg = errormsg[:errormsg.find('\n')]
-                raise ValueError('Horizons Error: {:s}'.format(errormsg))
+                raise ValueError(f'Horizons Error: {errormsg:s}')
             if 'INPUT ERROR' in line:
                 headerline = []
                 break

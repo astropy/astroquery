@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 import json
 import re
 import warnings
@@ -701,7 +699,7 @@ class MPCClass(BaseQuery):
         for row in tab:
             if row[0] == code:
                 return Angle(row[1], 'deg'), row[2], row[3], row[4]
-        raise LookupError('{} not found'.format(code))
+        raise LookupError(f'{code} not found')
 
     def _args_to_object_payload(self, **kwargs):
         request_args = kwargs
@@ -729,7 +727,7 @@ class MPCClass(BaseQuery):
         if isinstance(location, str):
             request_args['c'] = location
         elif isinstance(location, int):
-            request_args['c'] = '{:03d}'.format(location)
+            request_args['c'] = f'{location:03d}'
         elif isinstance(location, EarthLocation):
             loc = location.geodetic
             request_args['long'] = loc[0].deg
@@ -1134,17 +1132,17 @@ class MPCClass(BaseQuery):
                     # table includes Alt, Az, Sun and Moon geometry
                     names += ('Azimuth', 'Altitude', 'Sun altitude', 'Moon phase',
                               'Moon distance', 'Moon altitude')
-                    col_starts += tuple((col_ends[-1] + offset for offset in
-                                        (1, 8, 13, 19, 26, 32)))
-                    col_ends += tuple((col_ends[-1] + offset for offset in
-                                      (7, 12, 18, 25, 31, 36)))
+                    col_starts += tuple(col_ends[-1] + offset for offset in
+                                        (1, 8, 13, 19, 26, 32))
+                    col_ends += tuple(col_ends[-1] + offset for offset in
+                                      (7, 12, 18, 25, 31, 36))
                     units += ('deg', 'deg', 'deg', None, 'deg', 'deg')
                 if 'Uncertainty' in columns:
                     names += ('Uncertainty 3sig', 'Unc. P.A.')
-                    col_starts += tuple((col_ends[-1] + offset for offset in
-                                         (1, 10)))
-                    col_ends += tuple((col_ends[-1] + offset for offset in
-                                       (9, 15)))
+                    col_starts += tuple(col_ends[-1] + offset for offset in
+                                        (1, 10))
+                    col_ends += tuple(col_ends[-1] + offset for offset in
+                                      (9, 15))
                     units += ('arcsec', 'deg')
                 if ">Map</a>" in first_row and self._unc_links:
                     names += ('Unc. map', 'Unc. offsets')
@@ -1225,12 +1223,12 @@ class MPCClass(BaseQuery):
                         result.text))
 
             if len(src) == 0:
-                raise EmptyResponseError(('No data queried. Are the target '
-                                          'identifiers correct?  Is the MPC '
-                                          'database search working for your '
-                                          'object? The service is hosted at '
-                                          'https://www.minorplanetcenter.net/'
-                                          'search_db'))
+                raise EmptyResponseError('No data queried. Are the target '
+                                         'identifiers correct?  Is the MPC '
+                                         'database search working for your '
+                                         'object? The service is hosted at '
+                                         'https://www.minorplanetcenter.net/'
+                                         'search_db')
 
             # return raw response if requested
             if self.get_raw_response:
@@ -1328,7 +1326,7 @@ class MPCClass(BaseQuery):
             else:
                 raise ValueError(('Object type is ambiguous. "{}" '
                                   'are present.').format(
-                                      set([o['object_type'] for o in src])))
+                                      {o['object_type'] for o in src}))
 
             # convert dates to Julian Dates
             dates = [d[:10].replace(' ', '-') for d in data['epoch']]
