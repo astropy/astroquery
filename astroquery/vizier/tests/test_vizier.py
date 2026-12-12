@@ -294,10 +294,7 @@ class TestVizierClass:
         v = vizier.core.Vizier(catalog="should_return_empty_result")
 
         def return_empty_votable(_):
-            if commons.ASTROPY_LT_6_0:
-                table = votree.Table(votree.VOTableFile())
-            else:
-                table = votree.TableElement(votree.VOTableFile())
+            table = votree.TableElement(votree.VOTableFile())
             return table
 
         monkeypatch.setattr(registry.regtap.RegistryQuery, "execute",
