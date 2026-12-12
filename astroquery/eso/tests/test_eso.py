@@ -194,6 +194,25 @@ def test_list_instruments(monkeypatch):
     assert set(TEST_INSTRUMENTS) <= set(saved_list)
 
 
+@pytest.mark.parametrize("value, expected", [
+    ("'GRAVITY/176642' / Instrument ID.", "GRAVITY/176642"),
+    ("'PIONIER/$Revision: 350678 $' / Instrument ID.", "PIONIER/$Revision: 350678 $"),
+    ("'O''Brien/A/B' / observer's name", "O'Brien/A/B"),
+    ("'A/B '", "A/B "),
+    ("'GRAVITY' / Instrument ID.", "GRAVITY"),
+])
+def test_get_headers_quoted_values(monkeypatch, value, expected):
+    eso = Eso()
+    content = f"<pre>HIERARCH ESO INS ID = {value}\nEXPTIME = 5E-05 / Exposure time\nEND</pre>".encode()
+    monkeypatch.setattr(eso, '_request', lambda *args, **kwargs: MockResponse(content=content))
+
+    headers = eso.get_headers(['test'])
+
+    assert headers['DP.ID'][0] == 'test'
+    assert headers['HIERARCH ESO INS ID'][0] == expected
+    assert headers['EXPTIME'][0] == 5e-5
+
+
 def test_authenticate(monkeypatch):
     # monkeypatch instructions from https://pytest.org/latest/monkeypatch.html
     eso = Eso()

@@ -12,6 +12,11 @@ esa.emds.cheops
 Service fixes and enhancements
 ------------------------------
 
+eso
+^^^
+
+- Preserve slashes and decode doubled quotes in FITS strings returned by ``Eso.get_headers``. [#XXXX]
+
 mast
 ^^^^
 

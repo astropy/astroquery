@@ -799,15 +799,17 @@ class EsoClass(QueryWithLogin):
                 if "=" in key_value:
                     key, value = key_value.split('=', 1)
                     key = key.strip()
-                    value = value.split('/', 1)[0].strip()
                     if key[0:7] != "COMMENT":  # drop comments
+                        # In FITS strings, slashes are literal and two single quotes encode one.
+                        quoted = re.match(r"\s*'((?:[^']|'')*)'", value)
+                        if quoted:
+                            header[key] = quoted.group(1).replace("''", "'")
+                            continue
+                        value = value.split('/', 1)[0].strip()
                         if value == "T":  # Convert boolean T to True
                             value = True
                         elif value == "F":  # Convert boolean F to False
                             value = False
-                        # Convert to string, removing quotation marks
-                        elif value[0] == "'":
-                            value = value[1:-1]
                         elif "." in value or "E" in value:  # Convert to float
                             value = float(value)
                         else:  # Convert to integer
