@@ -10,8 +10,8 @@ from astroquery.utils.mocks import MockResponse
 from astroquery.exceptions import InvalidQueryError
 
 colname_set = {'FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP', 'TAG', 'QNFMT',
-                   'Ju', 'Jl', "vu", "F1u", "F2u", "F3u", "vl", "Ku", "Kl",
-                   "F1l", "F2l", "F3l", "name", "MOLWT", "Lab"}
+               'Ju', 'Jl', "vu", "F1u", "F2u", "F3u", "vl", "Ku", "Kl",
+               "F1l", "F2l", "F3l", "name", "MOLWT", "Lab"}
 
 
 def data_path(filename):

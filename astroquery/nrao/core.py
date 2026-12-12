@@ -289,8 +289,8 @@ class NraoClass(BaseVOQuery):
               "More elaborate queries on the ObsCore model "
               "are possible with `query_tap` methods")
         print("  {:33s} {:35s} {:35s}".format("Description",
-                                                 "Astroquery keyword",
-                                                 "ObsCore keyword"))
+                                              "Astroquery keyword",
+                                              "ObsCore keyword"))
         print("-"*103)
         for title, section in NRAO_FORM_KEYS.items():
             print()

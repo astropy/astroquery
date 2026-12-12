@@ -30,7 +30,7 @@ class SpeciesLookuptable(dict):
         R = re.compile(s, flags)
 
         out = SpeciesLookuptable({k: v for k, v in self.items()
-                                      if R.search(k)})
+                                  if R.search(k)})
 
         if return_dict:
             return out
@@ -72,6 +72,6 @@ def species_lookuptable(*, filename='splat-species.json', recache=False):
             species = json.load(f)
 
     lookuptable = SpeciesLookuptable({v: k for d in species.values()
-                                          for k, v in d.items()})
+                                      for k, v in d.items()})
 
     return lookuptable

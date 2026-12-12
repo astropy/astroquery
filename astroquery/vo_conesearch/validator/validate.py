@@ -136,7 +136,7 @@ def check_conesearch_sites(*, destdir=os.curdir, verbose=True, parallel=True,
         url_list_processed = []  # To track if given URL is valid in registry
         if verbose:
             log.info('Only {}/{} site(s) are validated'.format(uniq_rows,
-                                                                 len(js_mstr)))
+                                                               len(js_mstr)))
     # Validate all services.
     else:
         uniq_rows = len(js_mstr)

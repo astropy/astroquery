@@ -811,17 +811,17 @@ class TapPlus(Tap):
         """
 
         super().__init__(url=url, host=host,
-                                      server_context=server_context,
-                                      tap_context=tap_context,
-                                      upload_context=upload_context,
-                                      table_edit_context=table_edit_context,
-                                      data_context=data_context,
-                                      datalink_context=datalink_context,
-                                      port=port, sslport=sslport,
-                                      default_protocol_is_https=default_protocol_is_https,  # noqa
-                                      connhandler=connhandler,
-                                      verbose=verbose,
-                                      use_names_over_ids=use_names_over_ids)
+                         server_context=server_context,
+                         tap_context=tap_context,
+                         upload_context=upload_context,
+                         table_edit_context=table_edit_context,
+                         data_context=data_context,
+                         datalink_context=datalink_context,
+                         port=port, sslport=sslport,
+                         default_protocol_is_https=default_protocol_is_https,  # noqa
+                         connhandler=connhandler,
+                         verbose=verbose,
+                         use_names_over_ids=use_names_over_ids)
         self.__internalInit()
         self.__set_client_id(client_id=client_id)
 

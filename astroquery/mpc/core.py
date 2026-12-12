@@ -1140,9 +1140,9 @@ class MPCClass(BaseQuery):
                 if 'Uncertainty' in columns:
                     names += ('Uncertainty 3sig', 'Unc. P.A.')
                     col_starts += tuple(col_ends[-1] + offset for offset in
-                                         (1, 10))
+                                        (1, 10))
                     col_ends += tuple(col_ends[-1] + offset for offset in
-                                       (9, 15))
+                                      (9, 15))
                     units += ('arcsec', 'deg')
                 if ">Map</a>" in first_row and self._unc_links:
                     names += ('Unc. map', 'Unc. offsets')
@@ -1224,11 +1224,11 @@ class MPCClass(BaseQuery):
 
             if len(src) == 0:
                 raise EmptyResponseError('No data queried. Are the target '
-                                          'identifiers correct?  Is the MPC '
-                                          'database search working for your '
-                                          'object? The service is hosted at '
-                                          'https://www.minorplanetcenter.net/'
-                                          'search_db')
+                                         'identifiers correct?  Is the MPC '
+                                         'database search working for your '
+                                         'object? The service is hosted at '
+                                         'https://www.minorplanetcenter.net/'
+                                         'search_db')
 
             # return raw response if requested
             if self.get_raw_response:

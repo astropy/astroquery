@@ -181,8 +181,8 @@ class PortalAPI(BaseQuery):
 
             while status == "EXECUTING":
                 response = super()._request(method, url, params=params, data=data,
-                                                           headers=headers, files=files, cache=False,
-                                                           stream=stream, auth=auth)
+                                            headers=headers, files=files, cache=False,
+                                            stream=stream, auth=auth)
 
                 if (time.time() - start_time) >= self.TIMEOUT:
                     raise TimeoutError(f"Timeout limit of {self.TIMEOUT} exceeded.")

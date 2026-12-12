@@ -717,9 +717,9 @@ class HorizonsClass(BaseQuery):
         # check length of uri
         if len(self.uri) >= 2000:
             warnings.warn('The uri used in this query is very long '
-                           'and might have been truncated. The results of '
-                           'the query might be compromised. If you queried '
-                           'a list of epochs, consider querying a range.')
+                          'and might have been truncated. The results of '
+                          'the query might be compromised. If you queried '
+                          'a list of epochs, consider querying a range.')
 
         return response
 
@@ -891,7 +891,7 @@ class HorizonsClass(BaseQuery):
 
         if isinstance(self.location, dict):
             raise ValueError('cannot use topographic position in orbital '
-                              'elements query')
+                             'elements query')
 
         # configure request_payload for ephemerides query
         request_payload = OrderedDict([
@@ -948,9 +948,9 @@ class HorizonsClass(BaseQuery):
         # check length of uri
         if len(self.uri) >= 2000:
             warnings.warn('The uri used in this query is very long '
-                           'and might have been truncated. The results of '
-                           'the query might be compromised. If you queried '
-                           'a list of epochs, consider querying a range.')
+                          'and might have been truncated. The results of '
+                          'the query might be compromised. If you queried '
+                          'a list of epochs, consider querying a range.')
 
         return response
 
@@ -1210,9 +1210,9 @@ class HorizonsClass(BaseQuery):
         # check length of uri
         if len(self.uri) >= 2000:
             warnings.warn('The uri used in this query is very long '
-                           'and might have been truncated. The results of '
-                           'the query might be compromised. If you queried '
-                           'a list of epochs, consider querying a range.')
+                          'and might have been truncated. The results of '
+                          'the query might be compromised. If you queried '
+                          'a list of epochs, consider querying a range.')
 
         return response
 
@@ -1379,8 +1379,8 @@ class HorizonsClass(BaseQuery):
                         end_idx = i
                         break
                 raise ValueError('Ambiguous target name; provide '
-                                  'unique id:\n%s' %
-                                  '\n'.join(src[idx + 2: end_idx]))
+                                 'unique id:\n%s' %
+                                 '\n'.join(src[idx + 2: end_idx]))
             # catch unknown target
             if ("Matching small-bodies" in line and "No matches found" in src[idx + 1]):
                 raise ValueError(('Unknown target ({:s}). Maybe try '

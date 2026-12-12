@@ -252,7 +252,7 @@ class SkyViewClass(BaseQuery):
             size_deg = str(radius.to(u.deg).value * 2)
         elif width is not None and height is not None:
             size_deg = "{},{}".format(u.Quantity(width).to(u.deg).value,
-                                        u.Quantity(height).to(u.deg).value)
+                                      u.Quantity(height).to(u.deg).value)
         elif width is not None or height is not None:
             raise ValueError("Must specify width and height if you "
                              "specify either.")

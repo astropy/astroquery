@@ -19,7 +19,6 @@ import subprocess
 import time
 import warnings
 import xml.etree.ElementTree as ET
-from typing import List, Optional, Tuple, Dict, Set, Union
 
 import astropy.utils.data
 import keyring

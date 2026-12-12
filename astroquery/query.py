@@ -454,9 +454,9 @@ class BaseQuery(metaclass=LoginABCMeta):
             length = None
 
         if (os.path.exists(local_filepath)
-             and ('Accept-Ranges' in response.headers)
-             and length is not None
-             and continuation):
+            and ('Accept-Ranges' in response.headers)
+            and length is not None
+                and continuation):
             open_mode = 'ab'
 
             existing_file_length = os.stat(local_filepath).st_size
@@ -482,7 +482,7 @@ class BaseQuery(metaclass=LoginABCMeta):
                 # https://en.wikipedia.org/wiki/List_of_HTTP_header_fields#range-request-header
                 end = f"{length-1}" if length is not None else ""
                 self._session.headers['Range'] = "bytes={}-{}".format(existing_file_length,
-                                                                        end)
+                                                                      end)
                 log.debug(f"Continuing with range={self._session.headers['Range']}")
 
                 response = self._session.request(method, url,

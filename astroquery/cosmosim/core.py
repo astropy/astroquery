@@ -333,7 +333,7 @@ class CosmoSimClass(QueryWithLogin):
             tag_phase = str(tag.find('uws:phase').string)
             if tag_phase in ['COMPLETED', 'EXECUTING', 'ABORTED', 'ERROR']:
                 self.job_dict['{}'.format(tag.get('xlink:href')
-                                           .split('/')[-1])] = tag_phase
+                                          .split('/')[-1])] = tag_phase
             else:
                 self.job_dict[str(tag.get('id'))] = tag_phase
 

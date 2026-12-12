@@ -39,7 +39,7 @@ def species_lookuptable(cache=True):
         molecules = result.data['Molecules']
 
         lutdict = {"{} {}".format(molecules[key].ChemicalName,
-                                    molecules[key].OrdinaryStructuralFormula):
+                                  molecules[key].OrdinaryStructuralFormula):
                    molecules[key].VAMDCSpeciesID
                    for key in molecules}
         lookuptable = SpeciesLookuptable(lutdict)

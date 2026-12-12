@@ -59,15 +59,15 @@ class GaiaClass(TapPlus):
                  data_server_context="data-server",
                  verbose=False, show_server_messages=True):
         super().__init__(url=gaia_tap_server,
-                                        server_context=tap_server_context,
-                                        tap_context="tap",
-                                        upload_context="Upload",
-                                        table_edit_context="TableTool",
-                                        data_context="data",
-                                        datalink_context="datalink",
-                                        connhandler=tap_plus_conn_handler,
-                                        verbose=verbose,
-                                        use_names_over_ids=self.USE_NAMES_OVER_IDS)
+                         server_context=tap_server_context,
+                         tap_context="tap",
+                         upload_context="Upload",
+                         table_edit_context="TableTool",
+                         data_context="data",
+                         datalink_context="datalink",
+                         connhandler=tap_plus_conn_handler,
+                         verbose=verbose,
+                         use_names_over_ids=self.USE_NAMES_OVER_IDS)
         # Data uses a different TapPlus connection
         if datalink_handler is None:
             self.__gaiadata = TapPlus(url=gaia_data_server,
@@ -1133,7 +1133,7 @@ class GaiaClass(TapPlus):
             raise ValueError("Please, do not specify schema for 'results_table_name'")
 
         query = f"SELECT crossmatch_positional('{schema_a}','{table_a}','{schema_b}','{table_b}',{radius_arc_sec}, " \
-                f"'{results_table_name}') FROM dual;"
+            f"'{results_table_name}') FROM dual;"
 
         name = str(results_table_name)
 
