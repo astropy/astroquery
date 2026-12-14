@@ -12,6 +12,11 @@ esa.emds.cheops
 Service fixes and enhancements
 ------------------------------
 
+esa.euclid
+^^^^^^^^^^
+
+- Restore default public Euclid cone searches by using ``q1.mer_catalogue``.
+
 mast
 ^^^^
 

@@ -404,7 +404,7 @@ class EuclidClass(TapPlus):
     def query_object(self, coordinate, *, radius=None, width=None, height=None,
                      async_job=False, verbose=False, columns=None):
         """
-        Searches for objects around a given position with the default catalog sascat_pvpr01.mer_final_cat_pvpr01
+        Searches for objects around a given position in the default catalogue for the selected environment.
 
         Parameters
         ----------

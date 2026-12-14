@@ -106,14 +106,8 @@ It is possible to access to the metadata (e.g., table names, sizes, descriptions
     INFO: Retrieving tables... [astroquery.utils.tap.core]
     INFO: Parsing tables... [astroquery.utils.tap.core]
     INFO: Done. [astroquery.utils.tap.core]
-    >>> print(f'* Found {len(tables)} tables')
-    * Found 98 tables
-    >>> print(*(table.name for table in tables), sep="\n")  # doctest: +IGNORE_OUTPUT
-    catalogue.mer_catalogue
-    catalogue.mer_cutouts
-    catalogue.mer_morphology
-    catalogue.phz_classification
-    ...
+    >>> 'q1.mer_catalogue' in {table.name for table in tables}
+    True
 
 
 To load only one table and inspect its columns:
@@ -136,7 +130,7 @@ To load only one table and inspect its columns:
 
 The cone_search_ method allows to easily retrieve data around a projected circular region in a given sky location from a given catalogue.
 The example below shows how to launch a 0.5 degrees radius cone search around `NGC 6505 <https://simbad.cds.unistra.fr/simbad/sim-id?Ident=NGC+6505>`_. By default, this method targets
-the "mer_catalogue" and its outcome is restricted to 50 rows.
+the public Q1 MER catalogue (``q1.mer_catalogue``) and returns up to 50 rows.
 
 
     >>> from astropy.coordinates import SkyCoord
@@ -193,7 +187,7 @@ that the name is recognised by the Simbad, VizieR, or NED services.
 This is the recommended access mode for queries that do not require excessive computation time and/or generate tables with less than 2,000 rows.
 The example below shows how to extract a subset of three sources with ellipticity larger than zero from the "mer_catalogue":
 
-    >>> mer_cat_name = 'catalogue.mer_catalogue'
+    >>> mer_cat_name = 'q1.mer_catalogue'
     >>> query = f"SELECT TOP 3 object_id, right_ascension, declination, segmentation_area, ellipticity, kron_radius FROM {mer_cat_name} WHERE ellipticity > 0 ORDER BY object_id"
     >>> job   = Euclid.launch_job(query)
     >>> res   = job.get_results()

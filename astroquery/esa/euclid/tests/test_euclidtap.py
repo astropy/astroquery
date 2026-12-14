@@ -522,6 +522,21 @@ def test_list_async_jobs():
     assert 0 == len(jobs), len(jobs)
 
 
+@pytest.mark.parametrize(('table_name', 'expected_table'), [
+    (None, 'q1.mer_catalogue'),
+    ('dr1.mer_catalogue_wide_survey', 'dr1.mer_catalogue_wide_survey'),
+])
+def test_cone_search_catalogue(table_name, expected_table):
+    euclid = EuclidClass(show_server_messages=False)
+    kwargs = {} if table_name is None else {'table_name': table_name}
+
+    with patch.object(TapPlus, 'launch_job') as launch_job:
+        euclid.cone_search(SKYCOORD, radius=RADIUS, **kwargs)
+
+    query = ' '.join(launch_job.call_args.kwargs['query'].split())
+    assert f'FROM {expected_table} WHERE' in query
+
+
 def test_cone_search_sync():
     conn_handler = DummyConnHandler()
     tap_plus = TapPlus(url="http://test:1111/tap", connhandler=conn_handler)
@@ -1839,9 +1854,9 @@ def test_cross_match_basic_2(monkeypatch, background, cross_match_basic_2_kwargs
 def test_cross_match_basic_3(monkeypatch, background, mock_querier_async):
     def load_table_monkeypatched_2(self, table, verbose):
         tap_table_a = make_table_metadata("schemaA.tableA", "ra", "dec")
-        tap_table_b = make_table_metadata("catalogue.mer_catalogue", "right_ascension", "declination")
+        tap_table_b = make_table_metadata("q1.mer_catalogue", "right_ascension", "declination")
 
-        return_val = {"user_hola.tableA": tap_table_a, "catalogue.mer_catalogue": tap_table_b}
+        return_val = {"user_hola.tableA": tap_table_a, "q1.mer_catalogue": tap_table_b}
         return return_val[table]
 
     def update_user_table(self, table_name, list_of_changes, verbose):
@@ -1875,9 +1890,9 @@ def test_cross_match_basic_3(monkeypatch, background, mock_querier_async):
 def test_cross_match_basic_wrong_column(monkeypatch, background, mock_querier_async):
     def load_table_monkeypatched(self, table, verbose):
         tap_table_a = make_table_metadata("schemaA.tableA", "ra", "dec")
-        tap_table_b = make_table_metadata("catalogue.mer_catalogue", "right_ascension", "declination")
+        tap_table_b = make_table_metadata("q1.mer_catalogue", "right_ascension", "declination")
 
-        return_val = {"schemaA.tableA": tap_table_a, "catalogue.mer_catalogue": tap_table_b}
+        return_val = {"schemaA.tableA": tap_table_a, "q1.mer_catalogue": tap_table_b}
         return return_val[table]
 
     def update_user_table(self, table_name, list_of_changes, verbose):

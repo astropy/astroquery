@@ -39,7 +39,7 @@ class Conf(_config.ConfigNamespace):
                             'main_table_ra_column': 'right_ascension', 'main_table_dec_column': 'declination',
                             'data_set_release_part1': 'environment', 'data_set_release_part2': 'activity_code',
                             'data_set_release_part3': 'version'},
-                    'PDR': {'url_server': 'https://eas.esac.esa.int/', 'main_table': 'catalogue.mer_catalogue',
+                    'PDR': {'url_server': 'https://eas.esac.esa.int/', 'main_table': 'q1.mer_catalogue',
                             'main_table_ra_column': 'right_ascension', 'main_table_dec_column': 'declination',
                             'data_set_release_part1': 'environment', 'data_set_release_part2': 'activity_code',
                             'data_set_release_part3': 'version'}

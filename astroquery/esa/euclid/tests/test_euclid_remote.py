@@ -75,7 +75,7 @@ def test_get_tables():
     r = euclid.load_tables()
     assert len(r) > 1
 
-    table = euclid.load_table("catalogue.mer_catalogue")
+    table = euclid.load_table(euclid.main_table)
     assert len(table.columns) == 471
 
 
