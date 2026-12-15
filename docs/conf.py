@@ -64,6 +64,7 @@ intersphinx_mapping.update({
     'pyvo': ('https://pyvo.readthedocs.io/en/stable', None),
     'asdf': ('https://asdf.readthedocs.io/en/stable', None),
     'fsspec': ('https://filesystem-spec.readthedocs.io/en/stable', None),
+    'regions': ('https://docs.astropy.org/projects/regions/en/stable/', None)
 })
 
 # Disable type hints in the API documentation.
