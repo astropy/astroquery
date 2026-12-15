@@ -409,7 +409,7 @@ Cone searches are the most common type of spatial query, defined by a center pos
 - The ``coordinates`` and ``radius`` parameters together.
 - The ``object_name`` and ``radius`` parameters together, where the object name is resolved to coordinates.
 - The ``region`` parameter as:
-  - A `~regions.CircleSkyRegion` object from the `~regions` package.
+- A `~regions.CircleSkyRegion` object from the ``regions`` package.
   - A Space-Time Coordinate (STC) string in the format ``CIRCLE [frame] <ra> <dec> <radius>``, where ra, dec, and radius are in degrees.
 
 Let's demonstrate this on the ``skymapperdr4`` collection, which contains catalogs from the
@@ -448,7 +448,7 @@ Polygon searches allow for more complex spatial queries by defining a polygonal 
 They may be specified using any of the following as the ``region`` parameter:
 
 - An iterable of (RA, Dec) tuples representing the vertices of the polygon.
-- A `~regions.PolygonSkyRegion` object from the `~regions` package.
+- A `~regions.PolygonSkyRegion` object from the ``regions`` package.
 - A Space-Time Coordinate (STC) string in the format ``POLYGON [frame] <ra_1> <dec_1> <ra_2> <dec_2> ... <ra_n> <dec_n>``, where (ra_i, dec_i)
   are the vertices of the polygon in degrees.
 

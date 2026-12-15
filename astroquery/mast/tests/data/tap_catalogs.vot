@@ -5,7 +5,6 @@
  <RESOURCE type="results">
   <INFO ID="QUERY_STATUS" name="QUERY_STATUS" value="OK"/>
   <INFO ID="QUERY" name="QUERY" value="SELECT table_name, description FROM tap_schema.tables WHERE table_name LIKE &apos;tic_v82.%&apos;"/>
-  <INFO ID="QUERY_STATUS" name="QUERY_STATUS" value="OVERFLOW"/>
   <TABLE nrows="1">
    <FIELD ID="table_name" arraysize="*" datatype="char" name="table_name">
     <DESCRIPTION>

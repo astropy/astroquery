@@ -5,7 +5,6 @@
  <RESOURCE type="results">
   <INFO ID="QUERY_STATUS" name="QUERY_STATUS" value="OK"/>
   <INFO ID="QUERY" name="QUERY" value="SELECT column_name, datatype, unit, ucd, description FROM tap_schema.columns WHERE table_name = &apos;tic_v82.source&apos;"/>
-  <INFO ID="QUERY_STATUS" name="QUERY_STATUS" value="OVERFLOW"/>
   <TABLE nrows="124">
    <FIELD ID="column_name" arraysize="*" datatype="char" name="column_name">
     <DESCRIPTION>
