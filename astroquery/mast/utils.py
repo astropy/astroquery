@@ -73,18 +73,27 @@ def parse_type(dbtype):
     }.get(dbtype, (dbtype, dbtype, dbtype))
 
 
-def _simple_request(url, params=None):
+def _simple_request(url, params=None, *, headers=None, stream=False):
     """
     Light wrapper on requests.session().get basically to make monkey patched testing easier/more effective.
     """
 
     session = requests.session()
-    headers = {"User-Agent": (f"astroquery/{version} Python/{platform.python_version()} ({platform.system()}) "
-                              f"{session.headers['User-Agent']}"),
-               "Content-type": "application/x-www-form-urlencoded",
-               "Accept": "text/plain"}
+    request_headers = {
+        "User-Agent": (
+            f"astroquery/{version} Python/{platform.python_version()} "
+            f"({platform.system()}) {session.headers['User-Agent']}"
+        ),
+        "Content-type": "application/x-www-form-urlencoded",
+        "Accept": "text/plain",
+    }
+    request_headers.update(headers or {})
 
-    response = requests.get(url, params=params, headers=headers)
+    request_kwargs = {"params": params, "headers": request_headers}
+    if stream:
+        request_kwargs["stream"] = True
+
+    response = requests.get(url, **request_kwargs)
     response.raise_for_status()
 
     return response

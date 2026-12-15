@@ -201,9 +201,19 @@ def service_mockreturn(self, method="POST", url=None, data=None, params=None, ti
     return MockResponse(content)
 
 
-def request_mockreturn(url, params={}, headers=None, allow_redirects=False):
+def request_mockreturn(url, params={}, headers=None, allow_redirects=False, stream=False):
     if 'column_list' in url:
         filename = data_path(DATA_FILES['mission_columns'])
+    elif '.ecsv' in url:
+        return MockResponse(
+            b"# %ECSV 1.0\n"
+            b"# ---\n"
+            b"# datatype:\n"
+            b"# - {name: value, datatype: int64}\n"
+            b"# schema: astropy-2.0\n"
+            b"value\n"
+            b"1\n"
+        )
     elif 'mastresolver' in url:
         filename = data_path(DATA_FILES["Mast.Name.Lookup"])
     elif 'panstarrs' in url:
@@ -1024,6 +1034,13 @@ def test_missions_get_product_fits_roman_cgi(mocker, mock_fits_open):
     obj = MastMissions.get_product(uri, mission='roman_cgi', memmap=False)
     mock_fits_open.assert_called_with(mock_fs, memmap=False)
     assert isinstance(obj, fits.HDUList)
+
+
+def test_missions_get_product_ecsv_streams_response():
+    result = MastMissions.get_product("file.ecsv", mission="hst")
+    assert isinstance(result, Table)
+    assert len(result) > 0
+    assert result["value"].tolist() == [1]
 
 
 @pytest.mark.skipif(not HAS_ASDF or not HAS_FSSPEC, reason="Requires asdf and fsspec")
