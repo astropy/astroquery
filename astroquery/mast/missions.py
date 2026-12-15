@@ -396,13 +396,14 @@ class MastMissionsClass(MastQueryWithLogin):
 
         # Check each criteria argument for validity
         valid_cols = list(self.columns[self.mission]['name']) + self._search_option_fields
-        for kwd in criteria.keys():
+        validated_criteria = {}
+        for kwd, value in criteria.items():
             if kwd == "pass_id" and "pass_id" not in valid_cols and "pass" in valid_cols:
                 # Special case where the actual column name is "pass", but that's a reserved keyword in Python
                 # We allow "pass_id" as an alias
                 kwd = "pass"
-            col = next((name for name in valid_cols if name == kwd), None)
-            if not col:
+
+            if kwd not in valid_cols:
                 closest_match = difflib.get_close_matches(kwd, valid_cols, n=1)
                 error_msg = (
                     f"Filter '{kwd}' does not exist. Did you mean '{closest_match[0]}'?"
@@ -410,6 +411,13 @@ class MastMissionsClass(MastQueryWithLogin):
                     else f"Filter '{kwd}' does not exist."
                 )
                 raise InvalidQueryError(error_msg)
+
+            if kwd in validated_criteria:
+                raise InvalidQueryError(f"Filter '{kwd}' was specified more than once through aliases.")
+
+            validated_criteria[kwd] = value
+
+        return validated_criteria
 
     def _build_params_from_criteria(self, params, **criteria):
         """
@@ -661,7 +669,7 @@ class MastMissionsClass(MastQueryWithLogin):
         self.service = self._search
 
         # Check that criteria arguments are valid
-        self._validate_criteria(**criteria)
+        criteria = self._validate_criteria(**criteria)
 
         # Build query
         params = {"limit": self.limit, "offset": offset, "select_cols": self._parse_select_cols(select_cols)}

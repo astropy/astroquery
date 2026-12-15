@@ -366,6 +366,22 @@ def test_missions_query_pass_column_alias(mocker, select_cols, sort_by, has_pass
     assert params['sort_by'] == sorted_cols
 
 
+@pytest.mark.parametrize(('columns', 'expected_column'), [
+    (['pass'], 'pass'),
+    (['pass_id'], 'pass_id'),
+    (['pass', 'pass_id'], 'pass_id'),
+])
+def test_missions_query_criteria_pass_id_alias(mocker, columns, expected_column):
+    missions = MastMissions(mission='roman')
+    missions.columns['roman'] = Table({'name': columns})
+    request = mocker.patch.object(missions._service_api_connection, 'missions_request_async')
+
+    missions.query_criteria_async(pass_id=1)
+
+    params = request.call_args.args[1]
+    assert params['conditions'] == [{expected_column: 1}]
+
+
 def test_missions_query_criteria():
     result = MastMissions.query_criteria(
         coordinates=regionCoords,
