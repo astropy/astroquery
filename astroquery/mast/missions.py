@@ -814,7 +814,7 @@ class MastMissionsClass(MastQueryWithLogin):
                                          **criteria)
 
     @class_or_instance
-    def get_product_list_async(self, datasets, *, batch_size=1000):
+    def get_product_list_async(self, datasets, *, batch_size=100):
         """
         Given a dataset ID or list of dataset IDs, returns a list of associated data products.
 
