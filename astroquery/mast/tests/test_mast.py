@@ -26,6 +26,7 @@ from astroquery.mast import (Catalogs, MastMissions, Observations, Tesscut, Zcut
                              discovery_portal, auth, core, cloud)
 from astroquery.mast.cloud import CloudAccess
 from astroquery.mast import missions as missions_module
+from astroquery.mast.utils import _simple_request as simple_request
 from astroquery.mast.cutouts import _parse_cutout_size
 from astroquery.utils.mocks import MockResponse
 from astroquery.exceptions import (LargeQueryWarning)
@@ -2568,6 +2569,38 @@ def test_json_to_table_fallback_type_coercion():
     # Bad + ignored values are masked
     assert col.mask[2]  # 'not_an_int'
     assert col.mask[4]  # ignore_value
+
+
+@pytest.mark.parametrize("stream", [False, True])
+def test_simple_request(mocker, stream):
+    session = MagicMock()
+    session.headers = {"User-Agent": "test-agent"}
+    response = MagicMock()
+    mocker.patch("astroquery.mast.utils.requests.session", return_value=session)
+    request = mocker.patch("astroquery.mast.utils.requests.get", return_value=response)
+
+    result = simple_request(
+        "https://example.test/data",
+        params={"product": "test"},
+        headers={"Authorization": "token test"},
+        stream=stream,
+    )
+
+    expected_kwargs = {
+        "params": {"product": "test"},
+        "headers": {
+            "User-Agent": request.call_args.kwargs["headers"]["User-Agent"],
+            "Content-type": "application/x-www-form-urlencoded",
+            "Accept": "text/plain",
+            "Authorization": "token test",
+        },
+    }
+    if stream:
+        expected_kwargs["stream"] = True
+
+    assert result is response
+    request.assert_called_once_with("https://example.test/data", **expected_kwargs)
+    response.raise_for_status.assert_called_once_with()
 
 
 ################
