@@ -954,7 +954,7 @@ class MastMissionsClass(MastQueryWithLogin):
 
         return products[filter_mask]
 
-    def _get_download_url(self, uri, mission=None, ):
+    def _get_download_url(self, uri, mission=None):
         """
         Construct the full download URL for a given data URI based on the mission.
 
