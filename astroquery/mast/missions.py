@@ -187,6 +187,7 @@ def _open_refreshing_asdf(download_url, headers, **kwargs):
     file_object = _open_refreshing_generic(download_url, headers)
     return asdf.open(file_object, **kwargs)
 
+
 @async_to_sync
 class MastMissionsClass(MastQueryWithLogin):
     """
@@ -860,7 +861,7 @@ class MastMissionsClass(MastQueryWithLogin):
             raise InvalidQueryError("Dataset list is empty, no associated products.")
 
         # Filter out duplicates
-        datasets = list(set(datasets))
+        datasets = list(dict.fromkeys(datasets))
 
         results = utils._batched_request(
             datasets,
