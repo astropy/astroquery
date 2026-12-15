@@ -60,7 +60,7 @@ def get_json_species_ids(*, outfile='splat-species.json', base_url=conf.base_url
         if hasattr(kid, 'attrs') and 'class' in kid.attrs:
             species_types.add(kid['class'][0])
 
-    species = dict((k, {}) for k in species_types)
+    species = {k: {} for k in species_types}
 
     for kid in sid.children:
         if hasattr(kid, 'attrs') and 'class' in kid.attrs:

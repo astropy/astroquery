@@ -483,7 +483,7 @@ class TesscutClass(MastQueryWithLogin):
 
         # Checking if we got a zip file or a json no results message
         if not zipfile.is_zipfile(zipfile_path):
-            with open(zipfile_path, 'r') as FLE:
+            with open(zipfile_path) as FLE:
                 response = json.load(FLE)
             warnings.warn(response['msg'], NoResultsWarning)
             return localpath_table
@@ -769,13 +769,13 @@ class ZcutClass(MastQueryWithLogin):
                                                                     size_dict["units"])
 
         if survey:
-            astrocut_request += "&survey={}".format(survey)
+            astrocut_request += f"&survey={survey}"
 
-        astrocut_request += "&cutout_format={}".format(cutout_format)
+        astrocut_request += f"&cutout_format={cutout_format}"
 
         for key in img_params:
             if key in self.accepted_img_params:
-                astrocut_request += "&{}={}".format(key, img_params[key])
+                astrocut_request += f"&{key}={img_params[key]}"
 
         astrocut_url = self._service_api_connection.REQUEST_URL + "astrocut?" + astrocut_request
         zipfile_path = "{}zcut_{}.zip".format(path, time.strftime("%Y%m%d%H%M%S"))
@@ -784,7 +784,7 @@ class ZcutClass(MastQueryWithLogin):
         localpath_table = Table(names=["Local Path"], dtype=[str])
 
         if not zipfile.is_zipfile(zipfile_path):
-            with open(zipfile_path, 'r') as FLE:
+            with open(zipfile_path) as FLE:
                 response = json.load(FLE)
             warnings.warn(response['msg'], NoResultsWarning)
             return localpath_table
@@ -947,7 +947,7 @@ class HapcutClass(MastQueryWithLogin):
 
         # Checking if we got a zip file or a json no results message
         if not zipfile.is_zipfile(zipfile_path):
-            with open(zipfile_path, 'r') as FLE:
+            with open(zipfile_path) as FLE:
                 response = json.load(FLE)
             warnings.warn(response['msg'], NoResultsWarning)
             return localpath_table

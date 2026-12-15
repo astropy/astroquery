@@ -663,7 +663,7 @@ class ESAHubbleClass(EsaTap):
         cone_query = "1=CONTAINS(POINT('ICRS', ra, dec)," \
                      "CIRCLE('ICRS', {0}, {1}, {2}))". \
             format(str(ra), str(dec), str(radius_in_grades))
-        query = "{}{})".format(crit_query, cone_query)
+        query = f"{crit_query}{cone_query})"
         if verbose:
             log.info(query)
 
@@ -792,12 +792,12 @@ class ESAHubbleClass(EsaTap):
                 raise ValueError("data_product_type must be a string")
         if intent is not None:
             if isinstance(intent, str):
-                parameters.append("intent LIKE '%{}%'".format(intent.lower()))
+                parameters.append(f"intent LIKE '%{intent.lower()}%'")
             else:
                 raise ValueError("intent must be a string")
         if proposal is not None:
             if isinstance(proposal, int):
-                parameters.append("proposal_id = '{}'".format(proposal))
+                parameters.append(f"proposal_id = '{proposal}'")
             else:
                 raise ValueError("Proposal ID must be an integer")
         if self.__check_list_strings(obs_collection):

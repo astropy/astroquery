@@ -130,7 +130,7 @@ class NvasClass(BaseQuery):
             return image_urls
 
         if verbose:
-            print("{num} images found.".format(num=len(image_urls)))
+            print(f"{len(image_urls)} images found.")
 
         return [commons.FileContainer(U, encoding='binary',
                                       show_progress=show_progress)

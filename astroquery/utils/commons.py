@@ -29,15 +29,9 @@ __all__ = ['parse_coordinates',
            'TableList',
            'suppress_vo_warnings',
            'validate_email',
-           'ASTROPY_LT_5_1',
-           'ASTROPY_LT_5_3',
-           'ASTROPY_LT_6_0',
            'ASTROPY_LT_7_1_1',
            'ASTROPY_LT_8_1']
 
-ASTROPY_LT_5_1 = not minversion('astropy', '5.1')
-ASTROPY_LT_5_3 = not minversion('astropy', '5.3')
-ASTROPY_LT_6_0 = not minversion('astropy', '6.0')
 ASTROPY_LT_7_1_1 = not minversion('astropy', '7.1.1')
 ASTROPY_LT_8_1 = not minversion('astropy', '8.1dev')
 
@@ -193,7 +187,7 @@ class TableList(list):
         if ntables == 0:
             return "Empty TableList"
 
-        header_str = "TableList with {keylen} tables:".format(keylen=ntables)
+        header_str = f"TableList with {ntables} tables:"
         body_str = "\n".join(["\t'{t_number}:{t_name}' with {ncol} column(s) "
                               "and {nrow} row(s) "
                               .format(t_number=t_number, t_name=t_name,

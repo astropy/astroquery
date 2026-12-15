@@ -49,7 +49,7 @@ class XMMNewtonClass(BaseQuery):
             self._tap = TapPlus(url="https://nxsa.esac.esa.int/tap-server/tap")
         else:
             self._tap = tap_handler
-        self._rmf_ftp = str("http://sasdev-xmm.esac.esa.int/pub/ccf/constituents/extras/responses/")
+        self._rmf_ftp = "http://sasdev-xmm.esac.esa.int/pub/ccf/constituents/extras/responses/"
 
     def download_data(self, observation_id, *, filename=None, verbose=False,
                       cache=True, prop=False, credentials_file=None, **kwargs):
@@ -180,7 +180,7 @@ class XMMNewtonClass(BaseQuery):
                   'OBS_IMAGE_TYPE': image_type,
                   'PROTOCOL': 'HTTP'}
 
-        link = self.data_url + "".join("&{0}={1}".format(key, val)
+        link = self.data_url + "".join(f"&{key}={val}"
                                        for key, val in params.items())
 
         if verbose:
@@ -292,7 +292,7 @@ class XMMNewtonClass(BaseQuery):
 
     def _create_link(self, observation_id, **kwargs):
         link = f"{self.data_aio_url}obsno={observation_id}"
-        link = link + "".join("&{0}={1}".format(key, val)
+        link = link + "".join(f"&{key}={val}"
                               for key, val in kwargs.items())
         return link
 

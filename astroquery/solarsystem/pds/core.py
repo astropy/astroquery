@@ -299,9 +299,9 @@ class RMSNodeClass(BaseQuery):
                 for line in group.splitlines():
                     lines = line.split(":")
                     if "Ring sub-solar latitude" in lines[0]:
-                        sub_sun_lat, sub_sun_lat_min, sub_sun_lat_max = [
+                        sub_sun_lat, sub_sun_lat_min, sub_sun_lat_max = (
                             float(s.strip("()")) for s in re.split(r"\(|to", lines[1])
-                        ]
+                        )
                         systemtable = {
                             "sub_sun_lat": sub_sun_lat * u.deg,
                             "sub_sun_lat_min": sub_sun_lat_min * u.deg,

@@ -287,7 +287,7 @@ class HitranClass(BaseQuery):
         """
         if formatfile is None:
             formatfile = HitranClass.FORMATFILE
-        with open(filename, 'r') as fh:
+        with open(filename) as fh:
             text = fh.read()
         return parse_hitran_text(text, formatfile=formatfile)
 

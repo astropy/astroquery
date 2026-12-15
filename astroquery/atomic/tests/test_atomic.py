@@ -62,7 +62,7 @@ def test_transitions():
             == Transition.IC | (Transition.M1 | Transition.E1))
     # commutativity
     assert Transition.IC | Transition.M1 == Transition.M1 | Transition.IC
-    assert str((Transition.IC | Transition.M1)) == 'IC,M1'
+    assert str(Transition.IC | Transition.M1) == 'IC,M1'
 
 
 def test_validate_transitions():

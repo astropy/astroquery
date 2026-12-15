@@ -134,7 +134,7 @@ class BaseWFAUClass(QueryWithLogin):
             return 'all'
         elif pid == 'all' and query_type == 'catalog':
             raise ValueError(
-                "Cannot query all catalogs at once. Valid catalogs are: {0}.\n"
+                "Cannot query all catalogs at once. Valid catalogs are: {}.\n"
                 "Change programmeID to one of these."
                 .format(",".join(self.programmes_short.keys())))
         elif pid in self.programmes_long:
@@ -142,7 +142,7 @@ class BaseWFAUClass(QueryWithLogin):
         elif pid in self.programmes_short:
             return self.programmes_short[pid]
         elif query_type != 'image':
-            raise ValueError("programme_id {0} not recognized".format(pid))
+            raise ValueError(f"programme_id {pid} not recognized")
 
     def _parse_system(self, system):
         if system is None:
@@ -283,7 +283,7 @@ class BaseWFAUClass(QueryWithLogin):
             return image_urls
 
         if verbose:
-            print("Found {num} targets".format(num=len(image_urls)))
+            print(f"Found {len(image_urls)} targets")
 
         return [commons.FileContainer(url, encoding='binary',
                                       remote_timeout=self.TIMEOUT,
@@ -810,7 +810,7 @@ class BaseWFAUClass(QueryWithLogin):
         fh = StringIO()
         assert len(coordinates) > 0
         for crd in coordinates:
-            fh.write("{0} {1}\n".format(crd.ra.deg, crd.dec.deg))
+            fh.write(f"{crd.ra.deg} {crd.dec.deg}\n")
         fh.seek(0)
 
         if hasattr(self, 'session') and self.logged_in():

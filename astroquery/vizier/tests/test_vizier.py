@@ -269,8 +269,8 @@ class TestVizierClass:
         assert len(v.columns) == 4
 
     def test_columns_unicode(self):
-        v = vizier.core.Vizier(columns=[u'Vmag', u'B-V',
-                                        u'_RAJ2000', u'_DEJ2000'])
+        v = vizier.core.Vizier(columns=['Vmag', 'B-V',
+                                        '_RAJ2000', '_DEJ2000'])
         assert len(v.columns) == 4
 
     def test_column_filters(self):
@@ -278,7 +278,7 @@ class TestVizierClass:
         assert len(v.column_filters) == 1
 
     def test_column_filters_unicode(self):
-        v = vizier.core.Vizier(column_filters={u'Vmag': u'>10'})
+        v = vizier.core.Vizier(column_filters={'Vmag': '>10'})
         assert len(v.column_filters) == 1
 
     def test_get_catalog_metadata(self):
@@ -294,10 +294,7 @@ class TestVizierClass:
         v = vizier.core.Vizier(catalog="should_return_empty_result")
 
         def return_empty_votable(_):
-            if commons.ASTROPY_LT_6_0:
-                table = votree.Table(votree.VOTableFile())
-            else:
-                table = votree.TableElement(votree.VOTableFile())
+            table = votree.TableElement(votree.VOTableFile())
             return table
 
         monkeypatch.setattr(registry.regtap.RegistryQuery, "execute",

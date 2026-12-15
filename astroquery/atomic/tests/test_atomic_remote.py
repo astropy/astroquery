@@ -18,15 +18,15 @@ def test_default_form_values():
 
     default_form_values = AtomicLineList._get_default_form_values(form)
     assert default_form_values == {
-        'air': u'Vacuum',
-        'auto': u'Suppress',
-        'ener': u'cm^-1',
-        'form': [u'spec', u'type', u'term', u'angm', u'ener'],
-        'hydr': u'Suppress',
-        'jval': u'usej',
-        'mode': u'Plain',
-        'type': u'All',
-        'wave': u'Angstrom'}
+        'air': 'Vacuum',
+        'auto': 'Suppress',
+        'ener': 'cm^-1',
+        'form': ['spec', 'type', 'term', 'angm', 'ener'],
+        'hydr': 'Suppress',
+        'jval': 'usej',
+        'mode': 'Plain',
+        'type': 'All',
+        'wave': 'Angstrom'}
 
 
 def test_query_with_default_params():

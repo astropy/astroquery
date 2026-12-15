@@ -45,7 +45,7 @@ def test_show_allowed_settings(capsys):
     anet.show_allowed_settings()
     output = capsys.readouterr()
     for key in anet._constraints.keys():
-        assert "{}: type ".format(key) in output.out
+        assert f"{key}: type " in output.out
 
 
 def test_login_fails_with_no_api_key():

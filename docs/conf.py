@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Licensed under a 3-clause BSD style license - see LICENSE.rst
 #
 # Astropy documentation build configuration file.
@@ -14,10 +13,7 @@
 import datetime
 import sys
 
-if sys.version_info < (3, 11):
-    import tomli as tomllib
-else:
-    import tomllib
+import tomllib
 
 from pathlib import Path
 
@@ -74,7 +70,7 @@ autodoc_typehints = "none"
 # This does not *have* to match the package name, but typically does
 project = project_meta['name']
 author = project_meta['authors'][0]['name']
-copyright = f'2011-{datetime.datetime.now(datetime.timezone.utc).year}, {author}'
+copyright = f'2011-{datetime.datetime.now(datetime.UTC).year}, {author}'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -114,7 +110,7 @@ release = package.__version__
 
 # The name for this set of Sphinx documents.  If None, it defaults to
 # "<project> v<release> documentation".
-html_title = '{0} v{1}'.format(project, release)
+html_title = f'{project} v{release}'
 
 # Output file base name for HTML help builder.
 htmlhelp_basename = project + 'doc'
@@ -130,7 +126,7 @@ html_theme_options = {
 
 # Grouping the document tree into LaTeX files. List of tuples
 # (source start file, target name, title, author, documentclass [howto/manual]).
-latex_documents = [('index', project + '.tex', project + u' Documentation',
+latex_documents = [('index', project + '.tex', project + ' Documentation',
                     author, 'manual')]
 
 
@@ -138,7 +134,7 @@ latex_documents = [('index', project + '.tex', project + u' Documentation',
 
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
-man_pages = [('index', project.lower(), project + u' Documentation',
+man_pages = [('index', project.lower(), project + ' Documentation',
               [author], 1)]
 
 

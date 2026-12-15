@@ -39,7 +39,7 @@ def data_path(filename):
                                   (10.20, 9.70))))
 def test_reader(filename, length, ncols, d1, mv1):
     besancon_model = data_path(filename)
-    with open(besancon_model, 'r') as f:
+    with open(besancon_model) as f:
         data = f.read()
     B = besancon.core.parse_besancon_model_string(data)
     B.pprint()

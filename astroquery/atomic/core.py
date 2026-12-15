@@ -199,7 +199,7 @@ class AtomicLineListClass(BaseQuery):
             raise ValueError('Length of `wavelength_range` must be 2 or 0, '
                              'but is: {}'.format(len(wlrange)))
         if not is_valid_transitions_param(transitions):
-            raise ValueError('Invalid parameter "transitions": {0!r}'
+            raise ValueError('Invalid parameter "transitions": {!r}'
                              .format(transitions))
         if transitions is None:
             _type = default_values.get('type')
@@ -357,7 +357,7 @@ class AtomicLineListClass(BaseQuery):
                 for option in elem.find_all('option'):
                     if option.get('selected') == '':
                         value = option.get('value', option.text.strip())
-            if value and value not in [None, u'None', u'null']:
+            if value and value not in [None, 'None', 'null']:
                 res[key].append(value)
 
         # avoid values with size 1 lists

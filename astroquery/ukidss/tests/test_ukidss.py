@@ -127,7 +127,7 @@ def test_get_image_list(patch_get, patch_get_readable_fileobj):
 
 
 def test_extract_urls():
-    with open(data_path(DATA_FILES["image_results"]), 'r') as infile:
+    with open(data_path(DATA_FILES["image_results"])) as infile:
         html_in = infile.read()
     urls = ukidss.core.Ukidss.extract_urls(html_in)
     assert len(urls) == 1

@@ -57,14 +57,14 @@ def ncrit(lamda_tables, transition_upper, transition_lower, temperature, *, OPR=
 
     if temperature < crate_temperatures.min():
         crates_ji_all = {
-            coll: cr['C_ij(T={0})'.format(crate_temperatures.min())]
+            coll: cr[f'C_ij(T={crate_temperatures.min()})']
             for coll, cr in crates.items()}
     elif temperature > crate_temperatures.max():
         crates_ji_all = {
-            coll: cr['C_ij(T={0})'.format(crate_temperatures.max())]
+            coll: cr[f'C_ij(T={crate_temperatures.max()})']
             for coll, cr in crates.items()}
     elif temperature in crate_temperatures:
-        crates_ji_all = {coll: cr['C_ij(T={0})'.format(temperature)]
+        crates_ji_all = {coll: cr[f'C_ij(T={temperature})']
                          for coll, cr in crates.items()}
     else:  # interpolate
         nearest = np.argmin(np.abs(temperature - crate_temperatures))
@@ -75,9 +75,9 @@ def ncrit(lamda_tables, transition_upper, transition_lower, temperature, *, OPR=
             low, high = (crate_temperatures[nearest - 1],
                          crate_temperatures[nearest])
         crates_ji_all = {coll:
-                         (cr['C_ij(T={0})'.format(high)] - cr['C_ij(T={0})'.format(low)])
+                         (cr[f'C_ij(T={high})'] - cr[f'C_ij(T={low})'])
                          * (temperature - low) / (high - low)
-                         + cr['C_ij(T={0})'.format(low)]
+                         + cr[f'C_ij(T={low})']
                          for coll, cr in crates.items()}
 
     transition_indices_ji = {

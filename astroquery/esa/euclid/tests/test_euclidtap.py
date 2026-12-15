@@ -536,7 +536,7 @@ def test_cone_search_sync():
     job = tap.cone_search(SKYCOORD, radius=RADIUS, output_format='votable')
     assert job is not None, "Expected a valid job"
     assert job.async_ is False, "Expected a synchronous job"
-    assert job.get_phase() == 'COMPLETED', "Wrong job phase. Expected: %s, found %s" % (
+    assert job.get_phase() == 'COMPLETED', "Wrong job phase. Expected: {}, found {}".format(
         'COMPLETED', job.get_phase())
     assert job.failed is False, "Wrong job status (set Failed = True)"
     # results
@@ -626,12 +626,12 @@ def test_cone_search_async():
 def __check_results_column(results, columnName, description, unit, dataType):
     c = results[columnName]
     assert c.description == description, \
-        "Wrong description for results column '%s'. Expected: '%s', found '%s'" % (
+        "Wrong description for results column '{}'. Expected: '{}', found '{}'".format(
             columnName, description, c.description)
-    assert c.unit == unit, "Wrong unit for results column '%s'. Expected: '%s', found '%s'" % (
+    assert c.unit == unit, "Wrong unit for results column '{}'. Expected: '{}', found '{}'".format(
         columnName, unit, c.unit)
     assert c.dtype == dataType, \
-        "Wrong dataType for results column '%s'. Expected: '%s', found '%s'" % (columnName, dataType, c.dtype)
+        "Wrong dataType for results column '{}'. Expected: '{}', found '{}'".format(columnName, dataType, c.dtype)
 
 
 def test_get_product_list():
@@ -2104,4 +2104,4 @@ def remove_temp_dir():
             print(dir_path)
             shutil.rmtree(dir_path)
         except OSError as e:
-            print("Error: %s : %s" % (dir_path, e.strerror))
+            print("Error: {} : {}".format(dir_path, e.strerror))

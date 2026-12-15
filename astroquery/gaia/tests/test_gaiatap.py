@@ -199,7 +199,7 @@ def mock_querier():
 
 @pytest.fixture(scope="function")
 def mock_datalink_querier(patch_datetime_now):
-    assert datetime.datetime.now(datetime.timezone.utc) == FAKE_TIME
+    assert datetime.datetime.now(datetime.UTC) == FAKE_TIME
 
     conn_handler = DummyConnHandler()
     tapplus = TapPlus(url="http://test:1111/tap", connhandler=conn_handler)
@@ -883,9 +883,9 @@ def test_cone_search_and_changing_MAIN_GAIA_TABLE(mock_querier_async):
 
 @pytest.mark.parametrize("overwrite_output_file", [True])
 def test_datalink_querier_load_data_vot_exception(mock_datalink_querier, overwrite_output_file):
-    assert datetime.datetime.now(datetime.timezone.utc) == FAKE_TIME
+    assert datetime.datetime.now(datetime.UTC) == FAKE_TIME
 
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     output_file = 'datalink_output_' + now.strftime("%Y%m%dT%H%M%S") + '.zip'
 
     file_final = Path(os.getcwd(), output_file)
@@ -1157,9 +1157,9 @@ def test_datalink_querier_load_data_fits(mock_datalink_querier_fits):
 
 
 def test_load_data_vot(monkeypatch, tmp_path, tmp_path_factory, patch_datetime_now):
-    assert datetime.datetime.now(datetime.timezone.utc) == FAKE_TIME
+    assert datetime.datetime.now(datetime.UTC) == FAKE_TIME
 
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     output_file = 'datalink_output_' + now.strftime("%Y%m%dT%H%M%S.%f") + '.zip'
 
     path = Path(os.getcwd(), output_file)
@@ -1200,9 +1200,9 @@ def test_load_data_vot(monkeypatch, tmp_path, tmp_path_factory, patch_datetime_n
 
 @pytest.mark.filterwarnings("ignore:")
 def test_load_data_fits(monkeypatch, tmp_path, tmp_path_factory, patch_datetime_now):
-    assert datetime.datetime.now(datetime.timezone.utc) == FAKE_TIME
+    assert datetime.datetime.now(datetime.UTC) == FAKE_TIME
 
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     output_file = 'datalink_output_' + now.strftime("%Y%m%dT%H%M%S.%f") + '.zip'
 
     path = Path(os.getcwd(), output_file)
@@ -1232,9 +1232,9 @@ def test_load_data_fits(monkeypatch, tmp_path, tmp_path_factory, patch_datetime_
 
 
 def test_load_data_csv(monkeypatch, tmp_path, tmp_path_factory, patch_datetime_now):
-    assert datetime.datetime.now(datetime.timezone.utc) == FAKE_TIME
+    assert datetime.datetime.now(datetime.UTC) == FAKE_TIME
 
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     output_file = 'datalink_output_' + now.strftime("%Y%m%dT%H%M%S.%f") + '.zip'
 
     path = Path(os.getcwd(), output_file)
@@ -1264,9 +1264,9 @@ def test_load_data_csv(monkeypatch, tmp_path, tmp_path_factory, patch_datetime_n
 
 
 def test_load_data_ecsv(monkeypatch, tmp_path, tmp_path_factory, patch_datetime_now):
-    assert datetime.datetime.now(datetime.timezone.utc) == FAKE_TIME
+    assert datetime.datetime.now(datetime.UTC) == FAKE_TIME
 
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     output_file = 'datalink_output_' + now.strftime("%Y%m%dT%H%M%S.%f") + '.zip'
 
     path = Path(os.getcwd(), output_file)
@@ -1296,9 +1296,9 @@ def test_load_data_ecsv(monkeypatch, tmp_path, tmp_path_factory, patch_datetime_
 
 
 def test_load_data_linking_parameter(monkeypatch, tmp_path, patch_datetime_now):
-    assert datetime.datetime.now(datetime.timezone.utc) == FAKE_TIME
+    assert datetime.datetime.now(datetime.UTC) == FAKE_TIME
 
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     output_file = 'datalink_output_' + now.strftime("%Y%m%dT%H%M%S.%f") + '.zip'
 
     path = Path(os.getcwd(), output_file)
@@ -1329,9 +1329,9 @@ def test_load_data_linking_parameter(monkeypatch, tmp_path, patch_datetime_now):
 
 @pytest.mark.parametrize("linking_param", ['TRANSIT_ID', 'IMAGE_ID'])
 def test_load_data_linking_parameter_with_values(monkeypatch, tmp_path, linking_param, patch_datetime_now):
-    assert datetime.datetime.now(datetime.timezone.utc) == FAKE_TIME
+    assert datetime.datetime.now(datetime.UTC) == FAKE_TIME
 
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     output_file = 'datalink_output_' + now.strftime("%Y%m%dT%H%M%S.%f") + '.zip'
 
     path = Path(os.getcwd(), output_file)

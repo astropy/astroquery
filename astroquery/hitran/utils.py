@@ -8,7 +8,7 @@ fmt_dict = {'f': float, 's': str, 'd': int, 'e': float, 'A': str, 'I': int,
 
 
 def parse_readme(filename, *, group_global=None, group_local=None):
-    with open(filename, 'r') as f:
+    with open(filename) as f:
         lines = f.readlines()
 
     formats = OrderedDict()

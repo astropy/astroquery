@@ -9,7 +9,7 @@ class AtomicTransition:
         return self.name
 
     def __repr__(self):
-        return '{0}<{1!r}>'.format(self.__class__.__name__, self.name)
+        return f'{self.__class__.__name__}<{self.name!r}>'
 
     def __or__(self, other):
         return MultiTransition([self, other])
@@ -31,7 +31,7 @@ class MultiTransition:
         return ','.join(transition.name for transition in self.transitions)
 
     def __repr__(self):
-        return '{0}<{1!r}>'.format(self.__class__.__name__, self.transitions)
+        return f'{self.__class__.__name__}<{self.transitions!r}>'
 
     def __eq__(self, other):
         return isinstance(other, self.__class__) and\

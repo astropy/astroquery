@@ -143,8 +143,8 @@ class Schema:
                         raise SchemaError([f'key {key!r} is required'] + x.autos, [e] + x.errors)
                     else:
                         raise SchemaError(f'key {skey!r} is required', e)
-            coverage = set(k for k in coverage if type(k) is not Optional)
-            required = set(k for k in s if type(k) is not Optional)
+            coverage = {k for k in coverage if type(k) is not Optional}
+            required = {k for k in s if type(k) is not Optional}
             if coverage != required:
                 raise SchemaError(f'missed keys {(required - coverage)!r}', e)
             if len(new) != len(data):

@@ -48,7 +48,7 @@ def _prepare_service_request_string(json_obj):
     if 'cacheBreaker' not in json_obj:
         json_obj['cacheBreaker'] = str(uuid.uuid4())
     request_string = json.dumps(json_obj)
-    return 'request={}'.format(urlencode(request_string))
+    return f'request={urlencode(request_string)}'
 
 
 def _json_to_table(json_obj, col_config=None):
@@ -180,12 +180,12 @@ class PortalAPI(BaseQuery):
             status = "EXECUTING"
 
             while status == "EXECUTING":
-                response = super(PortalAPI, self)._request(method, url, params=params, data=data,
-                                                           headers=headers, files=files, cache=False,
-                                                           stream=stream, auth=auth)
+                response = super()._request(method, url, params=params, data=data,
+                                            headers=headers, files=files, cache=False,
+                                            stream=stream, auth=auth)
 
                 if (time.time() - start_time) >= self.TIMEOUT:
-                    raise TimeoutError("Timeout limit of {} exceeded.".format(self.TIMEOUT))
+                    raise TimeoutError(f"Timeout limit of {self.TIMEOUT} exceeded.")
 
                 # Raising error based on HTTP status if necessary
                 response.raise_for_status()
@@ -424,13 +424,13 @@ class PortalAPI(BaseQuery):
             # validate user input
             if colType == "continuous":
                 if len(value) < 2:
-                    warning_string = "{} is continuous, ".format(colname) + \
+                    warning_string = f"{colname} is continuous, " + \
                         "and filters based on min and max values.\n" + \
                         "Not enough values provided, skipping..."
                     warnings.warn(warning_string, InputWarning)
                     continue
                 elif len(value) > 2:
-                    warning_string = "{} is continuous, ".format(colname) + \
+                    warning_string = f"{colname} is continuous, " + \
                         "and filters based on min and max values.\n" + \
                         "Too many values provided, the first two will be " + \
                         "assumed to be the min and max values."
@@ -487,7 +487,7 @@ class PortalAPI(BaseQuery):
                    "Accept": "text/plain"}
 
         response = self._request("POST", self.COLUMNS_CONFIG_URL,
-                                 data=("colConfigId={}".format(colconf_name)), headers=headers)
+                                 data=(f"colConfigId={colconf_name}"), headers=headers)
 
         column_dict = response[0].json()
 

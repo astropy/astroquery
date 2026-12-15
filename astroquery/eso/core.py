@@ -19,7 +19,6 @@ import subprocess
 import time
 import warnings
 import xml.etree.ElementTree as ET
-from typing import List, Optional, Tuple, Dict, Set, Union
 
 import astropy.utils.data
 import keyring
@@ -115,7 +114,7 @@ class EsoClass(QueryWithLogin):
 
     def __init__(self):
         super().__init__()
-        self._auth_info: Optional[_AuthInfo] = None
+        self._auth_info: _AuthInfo | None = None
         self._hash = None
         self._ROW_LIMIT = None
         self.ROW_LIMIT = conf.ROW_LIMIT
@@ -145,7 +144,7 @@ class EsoClass(QueryWithLogin):
 
         self._ROW_LIMIT = mr
 
-    def _tap_urls(self) -> Dict[str, str]:
+    def _tap_urls(self) -> dict[str, str]:
         return {
             "tap_obs": conf.tap_obs_url,
             "tap_cat": conf.tap_cat_url,
@@ -197,7 +196,7 @@ class EsoClass(QueryWithLogin):
             return False
 
     def _get_auth_info(self, username: str, *, store_password: bool = False,
-                       reenter_password: bool = False) -> Tuple[str, str]:
+                       reenter_password: bool = False) -> tuple[str, str]:
         """
         Get the auth info (user, password) for use in another function
         """
@@ -244,7 +243,7 @@ class EsoClass(QueryWithLogin):
 
         return self._authenticate(username=username, password=password)
 
-    def _get_auth_header(self) -> Dict[str, str]:
+    def _get_auth_header(self) -> dict[str, str]:
         if self._auth_info and self._auth_info._expired():
             raise LoginError(
                 "Authentication token has expired! Please log in again."
@@ -269,7 +268,7 @@ class EsoClass(QueryWithLogin):
 
     def _try_retrieve_pyvo_table(self,
                                  query_str: str,
-                                 tap: TAPService) -> Optional[Table]:
+                                 tap: TAPService) -> Table | None:
         table_with_an_extra_row = Table()
 
         def message(query_str):
@@ -362,7 +361,7 @@ class EsoClass(QueryWithLogin):
 
     @unlimited_maxrec
     @deprecated_renamed_argument('cache', None, since='0.4.12')
-    def list_instruments(self, cache=True) -> List[str]:
+    def list_instruments(self, cache=True) -> list[str]:
         """
         List all the available instrument-specific queries offered by the ESO archive.
 
@@ -389,7 +388,7 @@ class EsoClass(QueryWithLogin):
 
     @unlimited_maxrec
     @deprecated_renamed_argument('cache', None, since='0.4.12')
-    def list_surveys(self, *, cache=True) -> List[str]:
+    def list_surveys(self, *, cache=True) -> list[str]:
         """
         List all the available surveys (phase 3) in the ESO archive.
 
@@ -439,7 +438,7 @@ class EsoClass(QueryWithLogin):
                      f"\nNumber of records present in the table {table_name}:\n{num_records}\n")
 
     @unlimited_maxrec
-    def list_catalogs(self, *, all_versions: bool = False) -> List[str]:
+    def list_catalogs(self, *, all_versions: bool = False) -> list[str]:
         """
         List available catalogue tables offered by the ESO archive.
 
@@ -473,7 +472,7 @@ class EsoClass(QueryWithLogin):
     def _query_on_allowed_values(
         self,
         user_params: _UserParams,
-    ) -> Union[Table, int, str, None]:
+    ) -> Table | int | str | None:
         if user_params.print_help:
             self._list_column(user_params.table_name, tap_endpoint=user_params.tap_endpoint)
             return
@@ -495,17 +494,17 @@ class EsoClass(QueryWithLogin):
                                  since=['0.4.12', '0.4.12'])
     def query_surveys(
             self,
-            surveys: Union[List[str], str] = None, *,
+            surveys: list[str] | str = None, *,
             cone_ra: float = None, cone_dec: float = None, cone_radius: float = None,
-            columns: Union[List, str] = None,
-            column_filters: Optional[dict] = None,
+            columns: list | str = None,
+            column_filters: dict | None = None,
             top: int = None,
             count_only: bool = False,
             get_query_payload: bool = False,
             help: bool = False,
             authenticated: bool = False,
             open_form: bool = False, cache: bool = False,
-    ) -> Union[Table, int, str]:
+    ) -> Table | int | str:
         """
         Query survey Phase 3 data contained in the ESO archive.
 
@@ -585,17 +584,17 @@ class EsoClass(QueryWithLogin):
                                  since=['0.4.12', '0.4.12'])
     def query_main(
             self,
-            instruments: Union[List[str], str] = None, *,
+            instruments: list[str] | str = None, *,
             cone_ra: float = None, cone_dec: float = None, cone_radius: float = None,
-            columns: Union[List, str] = None,
-            column_filters: Optional[dict] = None,
+            columns: list | str = None,
+            column_filters: dict | None = None,
             top: int = None,
             count_only: bool = False,
             get_query_payload: bool = False,
             help: bool = False,
             authenticated: bool = False,
             open_form: bool = False, cache: bool = False,
-    ) -> Union[Table, int, str]:
+    ) -> Table | int | str:
         """
         Query raw data from all instruments contained in the ESO archive.
 
@@ -677,15 +676,15 @@ class EsoClass(QueryWithLogin):
             self,
             instrument: str, *,
             cone_ra: float = None, cone_dec: float = None, cone_radius: float = None,
-            columns: Union[List, str] = None,
-            column_filters: Optional[dict] = None,
+            columns: list | str = None,
+            column_filters: dict | None = None,
             top: int = None,
             count_only: bool = False,
             get_query_payload: bool = False,
             help: bool = False,
             authenticated: bool = False,
             open_form: bool = False, cache: bool = False,
-    ) -> Union[Table, int, str]:
+    ) -> Table | int | str:
         """
         Query instrument-specific raw data contained in the ESO archive.
 
@@ -852,7 +851,7 @@ class EsoClass(QueryWithLogin):
         return False
 
     def _download_eso_file(self, file_link: str, destination: str,
-                           overwrite: bool) -> Tuple[str, bool]:
+                           overwrite: bool) -> tuple[str, bool]:
         block_size = astropy.utils.data.conf.download_block_size
         headers = self._get_auth_header()
         with self._session.get(file_link, stream=True, headers=headers) as response:
@@ -871,8 +870,8 @@ class EsoClass(QueryWithLogin):
                 os.rename(part_filename, filename)
         return filename, download_required
 
-    def _download_eso_files(self, file_ids: List[str], destination: Optional[str],
-                            overwrite: bool) -> List[str]:
+    def _download_eso_files(self, file_ids: list[str], destination: str | None,
+                            overwrite: bool) -> list[str]:
         destination = destination or self.cache_location
         destination = os.path.abspath(destination)
         os.makedirs(destination, exist_ok=True)
@@ -914,7 +913,7 @@ class EsoClass(QueryWithLogin):
                     log.error(f"Failed to unzip {filename}: {ex}")
         return uncompressed_filename or filename
 
-    def _unzip_files(self, files: List[str]) -> List[str]:
+    def _unzip_files(self, files: list[str]) -> list[str]:
         if shutil.which(self.GUNZIP):
             files = [self._unzip_file(file) for file in files]
         else:
@@ -923,7 +922,7 @@ class EsoClass(QueryWithLogin):
         return files
 
     @staticmethod
-    def _get_unique_files_from_association_tree(xml: str) -> Set[str]:
+    def _get_unique_files_from_association_tree(xml: str) -> set[str]:
         tree = ET.fromstring(xml)
         return {element.attrib['name'] for element in tree.iter('file')}
 
@@ -936,8 +935,8 @@ class EsoClass(QueryWithLogin):
         with open(filename, "wb") as fd:
             fd.write(payload)
 
-    def get_associated_files(self, datasets: List[str], *, mode: str = "raw",
-                             savexml: bool = False, destination: str = None) -> List[str]:
+    def get_associated_files(self, datasets: list[str], *, mode: str = "raw",
+                             savexml: bool = False, destination: str = None) -> list[str]:
         """
         Invoke Calselector service to find calibration files associated to the provided datasets.
 
@@ -1061,16 +1060,16 @@ class EsoClass(QueryWithLogin):
     @deprecated_renamed_argument(('open_form', 'cache'), (None, None),
                                  since=['0.4.12', '0.4.12'])
     def query_apex_quicklooks(self,
-                              project_id: Union[List[str], str] = None, *,
-                              columns: Union[List, str] = None,
-                              column_filters: Optional[dict] = None,
+                              project_id: list[str] | str = None, *,
+                              columns: list | str = None,
+                              column_filters: dict | None = None,
                               top: int = None,
                               count_only: bool = False,
                               get_query_payload: bool = False,
                               help: bool = False,
                               authenticated: bool = False,
                               open_form: bool = False, cache: bool = False,
-                              ) -> Union[Table, int, str]:
+                              ) -> Table | int | str:
         """
         APEX data are distributed with quicklook products identified with a
         different name than other ESO products. This query tool searches by
@@ -1139,14 +1138,14 @@ class EsoClass(QueryWithLogin):
                       cone_ra: float = None,
                       cone_dec: float = None,
                       cone_radius: float = None,
-                      columns: Union[List, str] = None,
-                      column_filters: Optional[dict] = None,
+                      columns: list | str = None,
+                      column_filters: dict | None = None,
                       top: int = None,
                       count_only: bool = False,
                       get_query_payload: bool = False,
                       help: bool = False,
                       authenticated: bool = False,
-                      ) -> Union[Table, int, str]:
+                      ) -> Table | int | str:
         """
         Query catalogue data contained in the ESO archive.
 

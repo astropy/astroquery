@@ -20,8 +20,8 @@ def test_remote():
                               fallback_to_getmolecule=False)
     assert isinstance(tbl, Table)
     assert len(tbl) == 36
-    assert set(tbl.keys()) == set(['FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
-                                   'TAG', 'QNFMT', 'QN\'', 'QN"'])
+    assert set(tbl.keys()) == {'FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
+                               'TAG', 'QNFMT', 'QN\'', 'QN"'}
 
     assert tbl['FREQ'][0] == 503568.5200
     assert tbl['ERR'][0] == 0.0200
@@ -45,11 +45,11 @@ def test_remote_regex_fallback():
     tbl = tbl[((tbl['FREQ'].quantity > 500*u.GHz) & (tbl['FREQ'].quantity < 1*u.THz))]
     assert len(tbl) == 16
     # there are more QN formats than the original query had
-    assert set(tbl.keys()) == set(['FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
-                                   'TAG', 'QNFMT', 'QN\'', 'QN"', 'Lab',
-                                   'QN"1', 'QN"2', "QN'", "QN'1", "QN'2",
-                                   'Name'
-                                   ])
+    assert set(tbl.keys()) == {'FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
+                               'TAG', 'QNFMT', 'QN\'', 'QN"', 'Lab',
+                               'QN"1', 'QN"2', "QN'", "QN'1", "QN'2",
+                               'Name'
+                               }
 
     assert tbl['FREQ'][0] == 576267.9305
     assert tbl['ERR'][0] == .0005
@@ -68,9 +68,9 @@ def test_remote_regex():
                               fallback_to_getmolecule=False)
     assert isinstance(tbl, Table)
     assert len(tbl) == 16
-    assert set(tbl.keys()) == set(['FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
-                                   'TAG', 'QNFMT', 'QN\'', 'QN"',
-                                   ])
+    assert set(tbl.keys()) == {'FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
+                               'TAG', 'QNFMT', 'QN\'', 'QN"',
+                               }
 
     assert tbl['FREQ'][0] == 576267.9305
     assert tbl['ERR'][0] == .0005
@@ -137,11 +137,11 @@ def test_remote_fallback():
     assert isinstance(tbl, Table)
     tbl = tbl[((tbl['FREQ'].quantity > 500*u.GHz) & (tbl['FREQ'].quantity < 1*u.THz))]
     assert len(tbl) == 36
-    assert set(tbl.keys()) == set(['FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
-                                   'TAG', 'QNFMT', 'Lab',
-                                   'QN"1', 'QN"2', 'QN"3', 'QN"4',
-                                   "QN'1", "QN'2", "QN'3", "QN'4"
-                                   ])
+    assert set(tbl.keys()) == {'FREQ', 'ERR', 'LGINT', 'DR', 'ELO', 'GUP',
+                               'TAG', 'QNFMT', 'Lab',
+                               'QN"1', 'QN"2', 'QN"3', 'QN"4',
+                               "QN'1", "QN'2", "QN'3", "QN'4"
+                               }
 
     assert tbl['FREQ'][0] == 503568.5200
     assert tbl['ERR'][0] == 0.0200

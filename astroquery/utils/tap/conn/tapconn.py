@@ -738,7 +738,7 @@ class TapConn:
 
     def __str__(self):
         return f"\tHost: {self.__connHost}\n\tUse HTTPS: {self.__isHttps}" \
-               f"\n\tPort: {self.__connPort}\n\tSSL Port: {self.__connPortSsl}"
+            f"\n\tPort: {self.__connPort}\n\tSSL Port: {self.__connPortSsl}"
 
 
 class ConnectionHandler:

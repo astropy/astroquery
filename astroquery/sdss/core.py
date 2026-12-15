@@ -1030,7 +1030,7 @@ class SDSSClass(BaseQuery):
         results = []
         for index in indices:
             name = str(index).zfill(3)
-            link = '%s-%s.fit' % (self.TEMPLATES_URL, name)
+            link = '{}-{}.fit'.format(self.TEMPLATES_URL, name)
             results.append(commons.FileContainer(link,
                                                  remote_timeout=timeout,
                                                  encoding='binary',

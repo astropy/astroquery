@@ -92,9 +92,9 @@ def _gen_pos_sql(field, value):
 
 def _gen_pub_sql(field, value):
     if value is True:
-        return "{}='PUBLIC'".format(field)
+        return f"{field}='PUBLIC'"
     elif value is False:
-        return "{}='LOCKED'".format(field)
+        return f"{field}='LOCKED'"
     else:
         return None
 

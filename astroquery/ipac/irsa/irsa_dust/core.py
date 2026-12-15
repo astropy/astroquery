@@ -343,10 +343,10 @@ class IrsaDustClass(BaseQuery):
             except NameResolveError:
                 C = commons.parse_coordinates(coordinate).transform_to('fk5')
                 # check if this is resolvable?
-                payload = {"locstr": "{0} {1}".format(C.ra.deg, C.dec.deg)}
+                payload = {"locstr": f"{C.ra.deg} {C.dec.deg}"}
         elif isinstance(coordinate, SkyCoord):
             C = coordinate.transform_to('fk5')
-            payload = {"locstr": "{0} {1}".format(C.ra.deg, C.dec.deg)}
+            payload = {"locstr": f"{C.ra.deg} {C.dec.deg}"}
         # check if radius is given with proper units
         if radius is not None:
             reg_size = Angle(radius).deg

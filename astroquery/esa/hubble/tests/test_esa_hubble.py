@@ -596,7 +596,7 @@ class TestESAHubble:
         mock_query.return_value = data_table
         dummy_obs_id = "1234"
         oids = ehst._select_related_composite(observation_id=dummy_obs_id)
-        assert set(['x', 'y']).issubset(set(oids))
+        assert {'x', 'y'}.issubset(set(oids))
 
     @patch.object(ESAHubbleClass, 'query_tap')
     def test_select_related_members(self, mock_query):

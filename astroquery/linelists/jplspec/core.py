@@ -275,7 +275,7 @@ class JPLSpecClass(BaseQuery):
                             format='fixed_width', fast_reader=False)
 
         if len(result) > self.maxlines:
-            warnings.warn("This form is currently limited to {0} lines."
+            warnings.warn("This form is currently limited to {} lines."
                           "Please limit your search.".format(self.maxlines))
 
         result['FREQ'].unit = u.MHz

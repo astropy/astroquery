@@ -29,7 +29,7 @@ def get_field_info(cls, tablename, sqlurl, timeout=conf.timeout):
     # Empty tables could be cached when running local mock tests, those should
     # always be discarded
     if key not in _cached_table_fields or not _cached_table_fields[key]:
-        request_payload = {'cmd': ("select * from dbo.fDocColumns('{0}')"
+        request_payload = {'cmd': ("select * from dbo.fDocColumns('{}')"
                                    .format(tablename)),
                            'format': 'json'}
         if data_release > 11:
@@ -54,7 +54,7 @@ def get_field_info(cls, tablename, sqlurl, timeout=conf.timeout):
 
 def _columns_json_to_table(jsonobj):
     rows = jsonobj[0]['Rows']
-    columns = dict([(nm, []) for nm in rows[0].keys()])
+    columns = {nm: [] for nm in rows[0].keys()}
 
     for row in rows:
         for k, v in row.items():

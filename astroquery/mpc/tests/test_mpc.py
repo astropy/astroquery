@@ -129,7 +129,7 @@ def post_mockreturn(self, httpverb, url, data={}, **kwargs):
     if url == mpc.core.MPC.MPES_URL:
         prefix = data['TextArea'].replace(' ', '')
         suffix = '-'.join((data['c'], data['raty'], data['s']))
-        filename = data_path('{}_ephemeris_{}.html'.format(prefix, suffix))
+        filename = data_path(f'{prefix}_ephemeris_{suffix}.html')
         with open(filename, 'rb') as infile:
             content = infile.read()
     else:

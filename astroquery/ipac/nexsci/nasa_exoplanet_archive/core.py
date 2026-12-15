@@ -199,7 +199,7 @@ class NasaExoplanetArchiveClass(BaseVOQuery, BaseQuery):
         # Warn if old table is requested
         if table in MAP_TABLEWARNINGS.keys():
             raise InvalidTableError(
-                "The `{0}` table is no longer updated and has been replacedby the `{1}` table, which"
+                "The `{}` table is no longer updated and has been replacedby the `{}` table, which"
                 " is connected to the Exoplanet Archive TAP service. Although the argument keywords "
                 "of the called method should still work on the new table, the allowed values could "
                 "have changed since the database column names have changed; this document contains "
@@ -306,7 +306,7 @@ class NasaExoplanetArchiveClass(BaseVOQuery, BaseQuery):
 
         criteria["ra"] = coordinates.ra.deg
         criteria["dec"] = coordinates.dec.deg
-        criteria["radius"] = "{0} degree".format(radius.deg)
+        criteria["radius"] = f"{radius.deg} degree"
 
         # Runs the query method defined above, but with added region filter
         return self.query_criteria_async(
@@ -416,11 +416,11 @@ class NasaExoplanetArchiveClass(BaseVOQuery, BaseQuery):
             else:
                 aliases = data['system']['objects']['stellar_set']['stars'][resolved_name]['alias_set']['aliases']
 
-            aliases = [resolved_name] + list(set(aliases) - set([resolved_name]))
+            aliases = [resolved_name] + list(set(aliases) - {resolved_name})
 
         except KeyError:
             aliases = []
-            warnings.warn("No aliases found for name: '{0}'".format(object_name), NoResultsWarning)
+            warnings.warn(f"No aliases found for name: '{object_name}'", NoResultsWarning)
 
         return aliases
 
@@ -433,7 +433,7 @@ class NasaExoplanetArchiveClass(BaseVOQuery, BaseQuery):
             aliases = []
         if aliases:
             return aliases[0]
-        warnings.warn("No aliases found for name: '{0}'".format(object_name), NoResultsWarning)
+        warnings.warn(f"No aliases found for name: '{object_name}'", NoResultsWarning)
         return object_name
 
     def _request_query_aliases(self, object_name):
@@ -495,7 +495,7 @@ class NasaExoplanetArchiveClass(BaseVOQuery, BaseQuery):
             if match:
                 raise InvalidQueryError(
                     (
-                        "'{0}' is an invalid identifier. This error can be caused by invalid "
+                        "'{}' is an invalid identifier. This error can be caused by invalid "
                         "column names, missing quotes, or other syntax errors"
                     ).format(match.group(1).lower())
                 )
@@ -506,9 +506,9 @@ class NasaExoplanetArchiveClass(BaseVOQuery, BaseQuery):
             #   Message: ... "NAME_OF_TABLE" is not a valid table.
             match = re.search(r'"(.*)" is not a valid table', error_message)
             if match:
-                raise InvalidTableError("'{0}' is not a valid table".format(match.group(1).lower()))
+                raise InvalidTableError(f"'{match.group(1).lower()}' is not a valid table")
 
-            raise InvalidQueryError("{0}\n{1}".format(error_type, error_message))
+            raise InvalidQueryError(f"{error_type}\n{error_message}")
 
         # Finally just return the full error message if we got here
         message = "\n".join(line for line in (error_type, error_message) if line is not None)
@@ -653,14 +653,14 @@ class NasaExoplanetArchiveClass(BaseVOQuery, BaseQuery):
         """Convert request_payload dict to SQL query string to be parsed by TAP."""
 
         # Required minimum query string
-        query_req = "select {0} from {1}".format(request_payload.pop("select", "*"), request_payload.pop("table", None))
+        query_req = "select {} from {}".format(request_payload.pop("select", "*"), request_payload.pop("table", None))
         if "order" in request_payload.keys():
             request_payload["order by"] = request_payload.pop("order")
         if "format" in request_payload.keys():
             # TODO figure out what to do with the format keyword
             request_payload.pop("format")
         if "ra" in request_payload.keys():  # means this is a `query_region` call
-            request_payload["where"] = ("contains(point('icrs',ra,dec),circle('icrs',{0},{1},{2}))=1"
+            request_payload["where"] = ("contains(point('icrs',ra,dec),circle('icrs',{},{},{}))=1"
                                         .format(request_payload["ra"], request_payload["dec"],
                                                 request_payload["radius"]))
             del request_payload["ra"], request_payload["dec"], request_payload["radius"]
@@ -672,8 +672,8 @@ class NasaExoplanetArchiveClass(BaseVOQuery, BaseQuery):
                     request_payload["where"].find("=")+2:request_payload["where"].find("OR")-2]
                 request_payload["where"] = f"pl_hostname or pl_name like {name}"
 
-        query_opt = " ".join("{0} {1}".format(key, value) for key, value in request_payload.items())
-        tap_query = "{0} {1}".format(query_req, query_opt)
+        query_opt = " ".join(f"{key} {value}" for key, value in request_payload.items())
+        tap_query = f"{query_req} {query_opt}"
 
         return tap_query
 

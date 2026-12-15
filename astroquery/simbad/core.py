@@ -499,7 +499,7 @@ class SimbadClass(BaseVOQuery):
         # fluxes are case-dependant
         fluxes = set(output_options[output_options["type"] == "filter name"]["name"])
         # add fluxes
-        fluxes_from_names = set(flux for flux in args if flux in fluxes)
+        fluxes_from_names = {flux for flux in args if flux in fluxes}
         fluxes_to_add += fluxes_from_names
         if fluxes_to_add:
             self.joins.append(_Join("allfluxes", _Column("basic", "oid"),

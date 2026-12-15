@@ -465,7 +465,7 @@ class CatalogsClass(MastQueryWithLogin):
                     service += ".Position"
                 column_config_name = "Mast.Catalogs.Dd.Cone"
             else:
-                raise InvalidQueryError("Criteria query not available for {}".format(catalog))
+                raise InvalidQueryError(f"Criteria query not available for {catalog}")
 
             filters = self._current_connection.build_filter_set(column_config_name, service, **criteria)
 
@@ -585,11 +585,11 @@ class CatalogsClass(MastQueryWithLogin):
             path_list = []
             for spec in spectra:
                 if spec['SpectrumType'] < 2:
-                    url_list.append('https://hla.stsci.edu/cgi-bin/getdata.cgi?config=ops&dataset={0}'
+                    url_list.append('https://hla.stsci.edu/cgi-bin/getdata.cgi?config=ops&dataset={}'
                                     .format(spec['DatasetName']))
 
                 else:
-                    url_list.append('https://hla.stsci.edu/cgi-bin/ecfproxy?file_id={0}'
+                    url_list.append('https://hla.stsci.edu/cgi-bin/ecfproxy?file_id={}'
                                     .format(spec['DatasetName']) + '.fits')
 
                 path_list.append(download_file + "/HSC/" + spec['DatasetName'] + '.fits')
@@ -608,7 +608,7 @@ class CatalogsClass(MastQueryWithLogin):
             response = self._portal_api_connection.service_request_async(service, params)
             bundler_response = response[0].json()
 
-            local_path = os.path.join(download_dir, "{}.sh".format(download_file))
+            local_path = os.path.join(download_dir, f"{download_file}.sh")
             self._download_file(bundler_response['url'], local_path, head_safe=True)
 
             status = "COMPLETE"
@@ -623,7 +623,7 @@ class CatalogsClass(MastQueryWithLogin):
                 missing_files = [x for x in bundler_response['statusList'].keys()
                                  if bundler_response['statusList'][x] != 'COMPLETE']
                 if len(missing_files):
-                    msg = "{} files could not be added to the curl script".format(len(missing_files))
+                    msg = f"{len(missing_files)} files could not be added to the curl script"
                     url = ",".join(missing_files)
 
             manifest = Table({'Local Path': [local_path],
@@ -662,7 +662,7 @@ class CatalogsClass(MastQueryWithLogin):
 
                 except HTTPError as err:
                     status = "ERROR"
-                    msg = "HTTPError: {0}".format(err)
+                    msg = f"HTTPError: {err}"
                     url = data_url
 
                 manifest_array.append([local_path, status, msg, url])

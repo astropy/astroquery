@@ -262,13 +262,13 @@ class RunTimePredictor:
             model = modeling.models.Polynomial1D(1)
         elif not isinstance(model, modeling.core.Model):
             raise modeling.fitting.ModelsError(
-                '{} is not a model.'.format(model))
+                f'{model} is not a model.')
 
         if fitter is None:
             fitter = modeling.fitting.LinearLSQFitter()
         elif not isinstance(fitter, modeling.fitting.Fitter):
             raise modeling.fitting.ModelsError(
-                '{} is not a fitter.'.format(fitter))
+                f'{fitter} is not a fitter.')
 
         self._fit_func = fitter(
             model, x_arr**power, list(self._cache_good.values()))
@@ -362,7 +362,7 @@ class RunTimePredictor:
         ax.set_yscale(yscale)
 
         ax.set_xlabel(xlabeltext)
-        ax.set_ylabel('Run time ({})'.format(cur_u.to_string()))
+        ax.set_ylabel(f'Run time ({cur_u.to_string()})')
         ax.set_title(self._funcname)
         ax.legend(loc='best', numpoints=1)
 

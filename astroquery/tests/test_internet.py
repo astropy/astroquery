@@ -9,6 +9,6 @@ from .. import version
 def test_net_connection():
     R = requests.post('http://httpbin.org/post',
                       headers={'User-Agent':
-                               'astropy:astroquery.{0}'
+                               'astropy:astroquery.{}'
                                .format(version.version)})
     R.raise_for_status()

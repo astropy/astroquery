@@ -74,7 +74,7 @@ def patch_get_readable_fileobj(request):
             with open(file_obj, 'rb') as infile:
                 yield infile
         else:
-            with open(file_obj, 'r', encoding=encoding) as infile:
+            with open(file_obj, encoding=encoding) as infile:
                 yield infile
 
     mp = request.getfixturevalue("monkeypatch")
@@ -786,7 +786,7 @@ def test_field_help_region(patch_request):
     assert existing_s_field is None
 
     assert len(non_existing_field) == 2
-    assert set(non_existing_field.keys()) == set(('photoobj_all', 'specobj_all'))
+    assert set(non_existing_field.keys()) == {'photoobj_all', 'specobj_all'}
 
 
 def test_rectangle_sql():

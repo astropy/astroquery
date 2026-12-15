@@ -113,7 +113,7 @@ def _parse_coordinates(coordinates):
 
 def _fermi_format_coords(c):
     c = c.transform_to('fk5')
-    return "{0:0.5f},{1:0.5f}".format(c.ra.degree, c.dec.degree)
+    return f"{c.ra.degree:0.5f},{c.dec.degree:0.5f}"
 
 
 class GetFermilatDatafile:

@@ -25,8 +25,8 @@ def parse_letternumber(st):
 
     asc = string.ascii_lowercase
     ASC = string.ascii_uppercase
-    newst = ''.join(['-' + str((asc.index(x)+1)) if x in asc else
-                     str((ASC.index(x)+10)) if x in ASC else
+    newst = ''.join(['-' + str(asc.index(x)+1) if x in asc else
+                     str(ASC.index(x)+10) if x in ASC else
                      x for x in st])
     return int(newst)
 

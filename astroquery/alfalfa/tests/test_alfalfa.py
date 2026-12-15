@@ -18,8 +18,7 @@ class MockResponseAlfalfa(MockResponse):
         super().__init__(content, **kwargs)
 
     def iter_lines(self):
-        for line in self.text.split("\n"):
-            yield line
+        yield from self.text.split("\n")
 
     def close(self):
         pass
