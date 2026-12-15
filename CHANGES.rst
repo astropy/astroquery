@@ -20,6 +20,9 @@ mast
 - Bugfix where Roman Coronograph Instrument (``roman_cgi``) FITS products with a presigned S3 URL raise an authentication
   error in ``MastMissions.get_product``. Products now open correctly with a refreshing file handle. [#3727]
 
+- The ``pass_id`` alias for Roman queries in the ``MastMissions`` class is now accepted in the ``select_cols``
+  and ``sort_by`` arguments. [#3731]
+
 
 Infrastructure, Utility and Other Changes and Additions
 -------------------------------------------------------

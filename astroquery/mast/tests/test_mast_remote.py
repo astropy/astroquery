@@ -3,6 +3,7 @@
 import json
 import logging
 import os
+import warnings
 from pathlib import Path
 
 import astropy.units as u
@@ -13,7 +14,7 @@ from astropy.io import fits
 from astropy.table import Table, unique
 from requests.models import Response
 
-from astroquery.mast import (Catalogs, Hapcut, Mast, MastMissions, Observations, Tesscut, Zcut, utils)
+from astroquery.mast import (Catalogs, Hapcut, Mast, MastMissions, Observations, Tesscut, Zcut, missions, utils)
 
 from ...exceptions import (InputWarning, InvalidQueryError, MaxResultsWarning, NoResultsWarning)
 from ..utils import ResolverError
@@ -416,6 +417,7 @@ class TestMast:
         ("OFAE10C3Q/16j1600do_ccd.fits", "hst"),
         ("jwst_niriss_trappars_0002.fits", "jwst"),
         ("mast:HLSP/classy/j0021+0052/hlsp_classy_hst_cos_j0021+0052_multi_v1_coadded.fits", "classy"),
+        ("cgi_0110001002002001001_20261023t0520073_l1_.fits", "roman_cgi")
     ])
     def test_missions_get_product_fits(self, uri, mission):
         # Test that get_product can read a FITS file from a URI and return an HDUList
@@ -435,6 +437,11 @@ class TestMast:
     def test_missions_get_cloud_uri_map(self, mission, prods):
         m = MastMissions(mission=mission)
 
+        # Should not return full URL by default
+        cloud_uris_default = m.get_cloud_uri_map(prods)
+        for s3_uri in cloud_uris_default.values():
+            assert s3_uri.startswith("s3://")
+
         # Include bucket, not full URL
         cloud_uris = m.get_cloud_uri_map(prods, include_bucket=True, full_url=False)
         assert isinstance(cloud_uris, dict)
@@ -452,11 +459,45 @@ class TestMast:
             assert not s3_uri.startswith("s3://")
             assert not s3_uri.startswith("https://")
 
+    @pytest.mark.parametrize("mission, prods", [
+        ('roman_wfi', [
+            "r0100601001001001001_0001_wfi01_f213_wcs.asdf"
+        ]),
+        ('roman_cgi', [
+            "cgi_0110001002002001001_20261023t0520073_l1_.fits"
+        ])
+    ])
+    def test_missions_get_cloud_uri_map_roman(self, mission, prods):
+        m = MastMissions(mission=mission)
+
+        # Should return full URL by default
+        cloud_uris_default = m.get_cloud_uri_map(prods)
+        for s3_uri in cloud_uris_default.values():
+            assert s3_uri.startswith("https://")
+
+        # Include bucket, not full URL
+        cloud_uris = m.get_cloud_uri_map(prods, include_bucket=True, full_url=False)
+        assert isinstance(cloud_uris, dict)
+        for s3_uri in cloud_uris.values():
+            assert s3_uri.startswith("s3://")
+
+        # Full URL
+        cloud_uris_full = m.get_cloud_uri_map(prods, include_bucket=False, full_url=True)
+        for s3_uri in cloud_uris_full.values():
+            assert s3_uri.startswith("https://")
+
+        # Do not include bucket or full URL
+        cloud_uris_none = m.get_cloud_uri_map(prods, include_bucket=False, full_url=False)
+        for s3_uri in cloud_uris_none.values():
+            assert not s3_uri.startswith("s3://")
+            assert not s3_uri.startswith("https://")
+
     @pytest.mark.parametrize("mission, query_params", [
         ('jwst', {'fileSetName': 'jw01189001001_02101_00001'}),
         ('classy', {'Target': 'J0021+0052'}),
         ('ullyses', {'host_galaxy_name': 'WLM', 'select_cols': ['observation_id']}),
-        # ('roman', {'program': 3, 'pass_id': 1}),  # Commenting this case out until Roman data is publicly available
+        ('roman_wfi', {'fileSetName': 'r0100601001001001001_0001_wfi01_f213'}),
+        ('roman_cgi', {'fileSetName': 'cgi_0110001001002001002_20260902t0156286'}),
         ('iue', {'iue_data_id': 'LWR08496'}),
     ])
     def test_missions_workflow(self, tmp_path, mission, query_params):
@@ -473,7 +514,8 @@ class TestMast:
         assert isinstance(prods, Table)
         assert len(prods)
 
-        # Download products
+        # Download smallest products
+        prods.sort('size')
         result = m.download_products(prods[:3],
                                      download_dir=tmp_path)
         for row in result:
@@ -481,15 +523,29 @@ class TestMast:
                 assert (row['Local Path']).is_file()
 
         # Read a product
+        # Locate a product that is either a FITS or ASDF file
         product = None
         for prod in prods:
             if prod['filename'].endswith(('.fits', '.asdf')):
                 product = prod
                 break
-        obj = m.get_product(product['uri'], mission=mission)
-        if mission == 'roman' and asdf is not None:
-            assert isinstance(obj, asdf.AsdfFile)
-        assert isinstance(obj, fits.HDUList)
+
+        # Determine if the current mission is a Roman mission
+        # Skip the test if asdf or fsspec is not available for Roman missions
+        is_roman = mission in ('roman_wfi', 'roman_cgi')
+        if is_roman and not (missions.HAS_ASDF and missions.HAS_FSSPEC):
+            return
+
+        if product['filename'].endswith('.asdf'):
+            # Catch warnings that might come up due to ASDF package versioning
+            with warnings.catch_warnings(record=True):
+                warnings.simplefilter('always')
+                obj = m.get_product(product['uri'], mission=mission)
+                assert isinstance(obj, asdf.AsdfFile)
+        else:
+            obj = m.get_product(product['uri'], mission=mission)
+            assert isinstance(obj, fits.HDUList)
+
         obj.close()
 
     ###################
