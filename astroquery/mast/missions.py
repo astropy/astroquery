@@ -1267,7 +1267,7 @@ class MastMissionsClass(MastQueryWithLogin):
             elif uri.endswith(".asdf"):
                 if not HAS_FSSPEC:
                     raise ImportError('The "fsspec[http]" package is required to read products directly from a URI. '
-                                      'Please install it with `pip install fsspec[http]` or install astroquery with '
+                                      'Please install it with `pip install "fsspec[http]"` or install astroquery with '
                                       'optional dependencies using `pip install astroquery[all]`.')
                 if not HAS_ASDF:
                     raise ImportError('The "asdf" package is required to read ASDF files. Please install it with '
