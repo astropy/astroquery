@@ -102,7 +102,7 @@ def test_ephemerides_query(patch_request):
          res['V'], res['surfbright'], res['illumination'],
          res['EclLon'], res['EclLat'], res['r'], res['r_rate'],
          res['delta'], res['delta_rate'], res['lighttime'],
-         res['elong'], res['alpha'], res['sunTargetPA'], res['velocityPA'],
+         res['elong'], res['alpha'], res['sunTargetPA'], res['negativeVelocityPA'],
          res['ObsEclLon'], res['ObsEclLat'], res['GlxLon'], res['GlxLat'],
          res['RA_3sigma'], res['DEC_3sigma']], rtol=1e-3)
 

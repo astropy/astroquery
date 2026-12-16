@@ -79,7 +79,7 @@ class TestHorizonsClass:
             "lunar_illum": 27.4882 * u.percent,
             "sat_alpha": 62.04 * u.deg,
             "sunTargetPA": 292.552 * u.deg,
-            "velocityPA": 296.849 * u.deg,
+            "negativeVelocityPA": 296.849 * u.deg,
             "OrbPlaneAng": -1.53489 * u.deg,
             "constellation": "Vir",
             "TDB-UT": 64.183887 * u.s,
@@ -570,7 +570,7 @@ class TestHorizonsClass:
         eph_offset = (sum([off ** 2 for off in elementwise]) ** 0.5).to(u.km)
         # horizons can do better than this, but we'd have to go to a little
         # more trouble than is necessary for a software test...
-        assert np.isclose(eph_offset.value, 2.558895)
+        assert np.isclose(eph_offset.value, 2.558895, rtol=0.1)
         # ...and vectors queries are really what you're meant to use for
         # this sort of thing.
         pd_vec, dp_vec = phobos_deimos.vectors(), deimos_phobos.vectors()

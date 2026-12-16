@@ -146,7 +146,7 @@ class Conf(_config.ConfigNamespace):
                    'O-P-T': ('sat_alpha', 'deg'),
                    'PlAng': ('OrbPlaneAng', 'deg'),
                    'PsAng': ('sunTargetPA', 'deg'),
-                   'PsAMV': ('velocityPA', 'deg'),
+                   'PsAMV': ('negativeVelocityPA', 'deg'),
                    'Cnst': ('constellation', '---'),
                    'TDB-UT': ('TDB-UT', 'second'),
                    'ObsEcLon': ('ObsEclLon', 'deg'),

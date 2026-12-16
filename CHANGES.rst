@@ -22,6 +22,12 @@ mast
 
 - Accept ECSV files as input for ``MastMissions.get_product`` and return them as an ``astropy.Table``. [#3735]
 
+jplhorizons
+^^^^^^^^^^^
+
+- Changed returned ephemeris column name from "velocityPA" to the more correct
+  and less confusing "negativeVelocityPA"  [#3736]
+
 
 Infrastructure, Utility and Other Changes and Additions
 -------------------------------------------------------
