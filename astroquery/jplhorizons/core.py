@@ -1099,7 +1099,7 @@ class HorizonsClass(BaseQuery):
         --------
 
         >>> from astroquery.jplhorizons import Horizons
-        >>> obj = Horizons(id='2012 TC4', location='257',
+        >>> obj = Horizons(id='2012 TC4', location='-25',
         ...                epochs={'start': '2017-10-01',
         ...                        'stop': '2017-10-02',
         ...                        'step': '10m'})
