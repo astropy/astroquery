@@ -201,16 +201,16 @@ ephemerides of asteroid (1) Ceres for a range of dates as seen from Mauna Kea:
    ...		      epochs={'start':'2010-01-01', 'stop':'2010-03-01',
    ...                        'step':'10d'})
    >>> eph = obj.ephemerides()
-   >>> print(eph)
-        targetname       datetime_str   datetime_jd ... alpha_true  PABLon  PABLat
-           ---               ---             d      ...    deg       deg     deg
-    ----------------- ----------------- ----------- ... ---------- -------- ------
-    1 Ceres (A801 AA) 2010-Jan-01 00:00   2455197.5 ...    12.3609 238.2494 4.5532
-    1 Ceres (A801 AA) 2010-Jan-11 00:00   2455207.5 ...    14.1057 241.3339 4.2832
-    1 Ceres (A801 AA) 2010-Jan-21 00:00   2455217.5 ...    15.7313 244.3394 4.0089
-    1 Ceres (A801 AA) 2010-Jan-31 00:00   2455227.5 ...    17.2067 247.2518 3.7289
-    1 Ceres (A801 AA) 2010-Feb-10 00:00   2455237.5 ...    18.5029 250.0576 3.4415
-    1 Ceres (A801 AA) 2010-Feb-20 00:00   2455247.5 ...    19.5814 252.7383 3.1451
+   >>> print(eph)  # doctest: +FLOAT_CMP
+        targetname     datetime_str   datetime_jd ... alpha_true  PABLon  PABLat
+           ---             ---             d      ...    deg       deg     deg
+    --------------- ----------------- ----------- ... ---------- -------- ------
+    Ceres (2000001) 2010-Jan-01 00:00   2455197.5 ...    12.3609 238.2494 4.5532
+    Ceres (2000001) 2010-Jan-11 00:00   2455207.5 ...    14.1057 241.3339 4.2832
+    Ceres (2000001) 2010-Jan-21 00:00   2455217.5 ...    15.7313 244.3394 4.0089
+    Ceres (2000001) 2010-Jan-31 00:00   2455227.5 ...    17.2067 247.2518 3.7289
+    Ceres (2000001) 2010-Feb-10 00:00   2455237.5 ...    18.5029 250.0576 3.4415
+    Ceres (2000001) 2010-Feb-20 00:00   2455247.5 ...    19.5814 252.7383 3.1451
 
 
 The following fields are available for each ephemerides query:
@@ -218,7 +218,7 @@ The following fields are available for each ephemerides query:
 .. code-block:: python
 
    >>> print(eph.columns)  # doctest: +REMOTE_DATA
-   <TableColumns names=('targetname','datetime_str','datetime_jd','H','G','solar_presence','lunar_presence','RA','DEC','RA_app','DEC_app','RA_rate','DEC_rate','AZ','EL','AZ_rate','EL_rate','sat_X','sat_Y','sat_PANG','siderealtime','airmass','magextinct','V','surfbright','illumination','illum_defect','sat_sep','sat_vis','ang_width','PDObsLon','PDObsLat','PDSunLon','PDSunLat','SubSol_ang','SubSol_dist','NPole_ang','NPole_dist','EclLon','EclLat','r','r_rate','delta','delta_rate','lighttime','vel_sun','vel_obs','elong','elongFlag','alpha','lunar_elong','lunar_illum','sat_alpha','sunTargetPA','negativeVelocityPA','OrbPlaneAng','constellation','TDB-UT','ObsEclLon','ObsEclLat','NPole_RA','NPole_DEC','GlxLon','GlxLat','solartime','earth_lighttime','RA_3sigma','DEC_3sigma','SMAA_3sigma','SMIA_3sigma','Theta_3sigma','Area_3sigma','RSS_3sigma','r_3sigma','r_rate_3sigma','SBand_3sigma','XBand_3sigma','DoppDelay_3sigma','true_anom','hour_angle','alpha_true','PABLon','PABLat')>
+   <TableColumns names=('targetname','datetime_str','datetime_jd','solar_presence','lunar_presence','RA','DEC','RA_app','DEC_app','RA_rate','DEC_rate','AZ','EL','AZ_rate','EL_rate','sat_X','sat_Y','sat_PANG','siderealtime','airmass','magextinct','V','surfbright','illumination','illum_defect','sat_sep','sat_vis','ang_width','PDObsLon','PDObsLat','PDSunLon','PDSunLat','SubSol_ang','SubSol_dist','NPole_ang','NPole_dist','EclLon','EclLat','r','r_rate','delta','delta_rate','lighttime','vel_sun','vel_obs','elong','elongFlag','alpha','lunar_elong','lunar_illum','sat_alpha','sunTargetPA','negativeVelocityPA','OrbPlaneAng','constellation','TDB-UT','ObsEclLon','ObsEclLat','NPole_RA','NPole_DEC','GlxLon','GlxLat','solartime','earth_lighttime','RA_3sigma','DEC_3sigma','SMAA_3sigma','SMIA_3sigma','Theta_3sigma','Area_3sigma','RSS_3sigma','r_3sigma','r_rate_3sigma','SBand_3sigma','XBand_3sigma','DoppDelay_3sigma','true_anom','hour_angle','alpha_true','PABLon','PABLat')>
 
 The values in these columns are the same as those defined in the Horizons
 `Definition of Observer Table Quantities`_; names have been simplified in a few
