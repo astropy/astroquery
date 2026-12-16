@@ -26,6 +26,7 @@ from astroquery.mast import (Catalogs, MastMissions, Observations, Tesscut, Zcut
                              discovery_portal, auth, core, cloud)
 from astroquery.mast.cloud import CloudAccess
 from astroquery.mast import missions as missions_module
+from astroquery.mast.utils import _simple_request as simple_request
 from astroquery.mast.cutouts import _parse_cutout_size
 from astroquery.utils.mocks import MockResponse
 from astroquery.exceptions import (LargeQueryWarning)
@@ -201,9 +202,19 @@ def service_mockreturn(self, method="POST", url=None, data=None, params=None, ti
     return MockResponse(content)
 
 
-def request_mockreturn(url, params={}, headers=None, allow_redirects=False):
+def request_mockreturn(url, params={}, headers=None, allow_redirects=False, stream=False):
     if 'column_list' in url:
         filename = data_path(DATA_FILES['mission_columns'])
+    elif '.ecsv' in url:
+        return MockResponse(
+            b"# %ECSV 1.0\n"
+            b"# ---\n"
+            b"# datatype:\n"
+            b"# - {name: value, datatype: int64}\n"
+            b"# schema: astropy-2.0\n"
+            b"value\n"
+            b"1\n"
+        )
     elif 'mastresolver' in url:
         filename = data_path(DATA_FILES["Mast.Name.Lookup"])
     elif 'panstarrs' in url:
@@ -1024,6 +1035,13 @@ def test_missions_get_product_fits_roman_cgi(mocker, mock_fits_open):
     obj = MastMissions.get_product(uri, mission='roman_cgi', memmap=False)
     mock_fits_open.assert_called_with(mock_fs, memmap=False)
     assert isinstance(obj, fits.HDUList)
+
+
+def test_missions_get_product_ecsv_streams_response():
+    result = MastMissions.get_product("file.ecsv", mission="hst")
+    assert isinstance(result, Table)
+    assert len(result) > 0
+    assert result["value"].tolist() == [1]
 
 
 @pytest.mark.skipif(not HAS_ASDF or not HAS_FSSPEC, reason="Requires asdf and fsspec")
@@ -2551,6 +2569,38 @@ def test_json_to_table_fallback_type_coercion():
     # Bad + ignored values are masked
     assert col.mask[2]  # 'not_an_int'
     assert col.mask[4]  # ignore_value
+
+
+@pytest.mark.parametrize("stream", [False, True])
+def test_simple_request(mocker, stream):
+    session = MagicMock()
+    session.headers = {"User-Agent": "test-agent"}
+    response = MagicMock()
+    mocker.patch("astroquery.mast.utils.requests.session", return_value=session)
+    request = mocker.patch("astroquery.mast.utils.requests.get", return_value=response)
+
+    result = simple_request(
+        "https://example.test/data",
+        params={"product": "test"},
+        headers={"Authorization": "token test"},
+        stream=stream,
+    )
+
+    expected_kwargs = {
+        "params": {"product": "test"},
+        "headers": {
+            "User-Agent": request.call_args.kwargs["headers"]["User-Agent"],
+            "Content-type": "application/x-www-form-urlencoded",
+            "Accept": "text/plain",
+            "Authorization": "token test",
+        },
+    }
+    if stream:
+        expected_kwargs["stream"] = True
+
+    assert result is response
+    request.assert_called_once_with("https://example.test/data", **expected_kwargs)
+    response.raise_for_status.assert_called_once_with()
 
 
 ################

@@ -424,6 +424,13 @@ class TestMast:
         assert len(hdul) > 1
         hdul.close()
 
+    def test_missions_get_product_ecsv(self):
+        filename = "jw01714-o001_t001_miri_f2100w_cat.ecsv"
+        result = MastMissions.get_product(filename, mission='jwst')
+        assert isinstance(result, Table)
+        assert len(result) > 0
+        assert len(result.colnames) > 0
+
     @pytest.mark.parametrize("mission, prods", [
         ('jwst', [
             "jw01979003001_02101_00001/jw01979003001_02101_00001_nrca3_cal.fits"

@@ -20,6 +20,8 @@ mast
 - Bugfix where Roman Coronograph Instrument (``roman_cgi``) FITS products with a presigned S3 URL raise an authentication
   error in ``MastMissions.get_product``. Products now open correctly with a refreshing file handle. [#3727]
 
+- Accept ECSV files as input for ``MastMissions.get_product`` and return them as an ``astropy.Table``. [#3735]
+
 
 Infrastructure, Utility and Other Changes and Additions
 -------------------------------------------------------

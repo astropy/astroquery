@@ -13,6 +13,7 @@ import re
 import warnings
 from collections.abc import Iterable
 from json import JSONDecodeError
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
@@ -1270,9 +1271,17 @@ class MastMissionsClass(MastQueryWithLogin):
                 if self._authenticated:
                     headers["Authorization"] = f"token {self._auth_obj.session.cookies['mast_token']}"
                 return _open_refreshing_asdf(download_url, headers, **kwargs)
+            elif uri.endswith(".ecsv"):
+                headers = {}
+                if self._authenticated:
+                    headers["Authorization"] = f"token {self._auth_obj.session.cookies['mast_token']}"
+                with utils._simple_request(download_url, headers=headers, stream=True) as response:
+                    if hasattr(response.raw, "decode_content"):
+                        response.raw.decode_content = True
+                    return Table.read(BytesIO(response.content), format="ascii.ecsv", **kwargs)
             else:
                 raise InvalidQueryError(f"Unsupported file type for reading: {uri}. "
-                                        "Supported types are .fits and .asdf.")
+                                        "Supported types are .fits, .asdf, and .ecsv.")
         except HTTPError as err:
             if err.response.status_code == 401:
                 self._warn_no_auth(download_url)
