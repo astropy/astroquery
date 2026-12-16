@@ -268,7 +268,7 @@ an astropy table. The following example queries the osculating elements of
 asteroid (433) Eros for a given date relative to the Sun:
 
 .. doctest-remote-data::
-''
+
    >>> from astroquery.jplhorizons import Horizons
    >>> obj = Horizons(id='433', location='500@10',
    ...                epochs=2458133.33546)
