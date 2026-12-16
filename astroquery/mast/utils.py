@@ -100,6 +100,12 @@ def _simple_request(url, params=None, *, headers=None, stream=False):
     return response
 
 
+def _raise_for_status(resp):
+    """Raise for an HTTP error in a response or in each of a list of responses."""
+    for response in (resp if isinstance(resp, list) else [resp]):
+        response.raise_for_status()
+
+
 def _batched_request(
     items,
     params,
@@ -123,9 +129,10 @@ def _batched_request(
     param_key : str
         Key in the params dictionary that will hold the batch of items.
     request_func : callable
-        Function to call for each batch request.
+        Function to call for each batch request. It may return a single
+        `~requests.Response` or a list of them (e.g. one per result page).
     extract_func : callable
-        Function to extract the relevant data from the response.
+        Function to extract the relevant data from what ``request_func`` returns.
     desc : str
         Description of the operation for progress reporting.
 
@@ -143,7 +150,7 @@ def _batched_request(
             for chunk in chunks:
                 params[param_key] = chunk
                 resp = request_func(params)
-                resp.raise_for_status()
+                _raise_for_status(resp)
 
                 # Extend results with new response
                 new_resp = extract_func(resp)
@@ -156,7 +163,7 @@ def _batched_request(
     else:
         params[param_key] = items
         resp = request_func(params)
-        resp.raise_for_status()
+        _raise_for_status(resp)
         return extract_func(resp)
 
 
