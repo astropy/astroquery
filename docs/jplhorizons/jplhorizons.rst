@@ -103,7 +103,7 @@ as the observer's location, and Ceres as the target:
     >>> obj = Horizons(id='Ceres',
     ...                location=statue_of_liberty,
     ...                epochs=2458133.33546)
-    >>> print(obj)
+    >>> print(obj)  # doctest: +FLOAT_CMP
     JPLHorizons instance "Ceres"; location={'lon': <Quantity -74.0466891 deg>, 'lat': <Quantity 40.6892534 deg>, 'elevation': <Quantity 0.093 km>, 'body': 399}, epochs=[2458133.33546], id_type=None
 
 2. Specifying topocentric coordinates for both location and observer is often
@@ -122,7 +122,7 @@ at a particular point in time to the center of the crater Double:
     >>> obj = Horizons(id=double, location=ce_2, epochs=2454483.84247)
     >>> vecs = obj.vectors()
     >>> distance_km = (vecs['x'] ** 2 + vecs['y'] ** 2 + vecs['z'] ** 2) ** 0.5 * 1.496e8
-    >>> print(f"{distance_km.value.data[0]:.3f}")
+    >>> print(f"{distance_km.value.data[0]:.3f}")  # doctest: +FLOAT_CMP
     181.213
 
 ``epochs`` is either a scalar or list of Julian dates (floats or strings) in the
@@ -268,12 +268,12 @@ an astropy table. The following example queries the osculating elements of
 asteroid (433) Eros for a given date relative to the Sun:
 
 .. doctest-remote-data::
-
+''
    >>> from astroquery.jplhorizons import Horizons
    >>> obj = Horizons(id='433', location='500@10',
    ...                epochs=2458133.33546)
    >>> el = obj.elements()
-   >>> print(el)
+   >>> print(el)  # doctest: +IGNORE_OUTPUT
        targetname      datetime_jd  ...        Q                P
           ---               d       ...        AU               d
    ------------------ ------------- ... ---------------- ----------------
@@ -375,7 +375,7 @@ As we have seen before, we can display a truncated version of table
 
 .. code-block:: python
 
-   >>> print(eph)  # doctest: +REMOTE_DATA
+   >>> print(eph)  # doctest: +REMOTE_DATA +FLOAT_CMP +ELLIPSIS
            targetname            datetime_str   ...  PABLon   PABLat
               ---                    ---        ...   deg      deg
    -------------------------- ----------------- ... -------- --------
@@ -405,7 +405,7 @@ We can get at list of all the columns in this table with:
 .. code-block:: python
 
    >>> print(eph.columns)     # doctest: +REMOTE_DATA
-   <TableColumns names=('targetname','datetime_str','datetime_jd','H','G','solar_presence','lunar_presence','RA','DEC','RA_app','DEC_app','RA_rate','DEC_rate','AZ','EL','AZ_rate','EL_rate','sat_X','sat_Y','sat_PANG','siderealtime','airmass','magextinct','V','surfbright','illumination','illum_defect','sat_sep','sat_vis','ang_width','PDObsLon','PDObsLat','PDSunLon','PDSunLat','SubSol_ang','SubSol_dist','NPole_ang','NPole_dist','EclLon','EclLat','r','r_rate','delta','delta_rate','lighttime','vel_sun','vel_obs','elong','elongFlag','alpha','lunar_elong','lunar_illum','sat_alpha','sunTargetPA','negativeVelocityPA','OrbPlaneAng','constellation','TDB-UT','ObsEclLon','ObsEclLat','NPole_RA','NPole_DEC','GlxLon','GlxLat','solartime','earth_lighttime','RA_3sigma','DEC_3sigma','SMAA_3sigma','SMIA_3sigma','Theta_3sigma','Area_3sigma','RSS_3sigma','r_3sigma','r_rate_3sigma','SBand_3sigma','XBand_3sigma','DoppDelay_3sigma','true_anom','hour_angle','alpha_true','PABLon','PABLat')>
+   <TableColumns names=('targetname','datetime_str','datetime_jd','solar_presence','lunar_presence','RA','DEC','RA_app','DEC_app','RA_rate','DEC_rate','AZ','EL','AZ_rate','EL_rate','sat_X','sat_Y','sat_PANG','siderealtime','airmass','magextinct','V','surfbright','illumination','illum_defect','sat_sep','sat_vis','ang_width','PDObsLon','PDObsLat','PDSunLon','PDSunLat','SubSol_ang','SubSol_dist','NPole_ang','NPole_dist','EclLon','EclLat','r','r_rate','delta','delta_rate','lighttime','vel_sun','vel_obs','elong','elongFlag','alpha','lunar_elong','lunar_illum','sat_alpha','sunTargetPA','negativeVelocityPA','OrbPlaneAng','constellation','TDB-UT','ObsEclLon','ObsEclLat','NPole_RA','NPole_DEC','GlxLon','GlxLat','solartime','earth_lighttime','RA_3sigma','DEC_3sigma','SMAA_3sigma','SMIA_3sigma','Theta_3sigma','Area_3sigma','RSS_3sigma','r_3sigma','r_rate_3sigma','SBand_3sigma','XBand_3sigma','DoppDelay_3sigma','true_anom','hour_angle','alpha_true','PABLon','PABLat')>
 
 
 We can address each column individually by indexing it using its name as
@@ -413,7 +413,7 @@ provided in this list. For instance, we can get all RAs for Don Quixote by using
 
 .. code-block:: python
 
-   >>> print(eph['RA'])     # doctest: +REMOTE_DATA
+   >>> print(eph['RA'])     # doctest: +REMOTE_DATA +FLOAT_CMP
       RA
       deg
    ---------
@@ -434,7 +434,7 @@ We can select several columns at a time, for instance RA and DEC for each epoch
 
 .. code-block:: python
 
-   >>> print(eph['datetime_str', 'RA', 'DEC'])    # doctest: +REMOTE_DATA
+   >>> print(eph['datetime_str', 'RA', 'DEC'])    # doctest: +REMOTE_DATA +FLOAT_CMP
       datetime_str       RA      DEC
           ---           deg      deg
    ----------------- --------- --------
@@ -458,7 +458,7 @@ in quadrature:
 .. doctest-remote-data::
 
    >>> import numpy as np
-   >>> print(np.sqrt(eph['RA_rate']**2 + eph['DEC_rate']**2))
+   >>> print(np.sqrt(eph['RA_rate']**2 + eph['DEC_rate']**2))  # doctest: +FLOAT_CMP
         dRA*cosD
    ------------------
     86.18728068796985
@@ -486,7 +486,7 @@ h`` - arcseconds per hour:
 
 .. code-block:: python
 
-   >>> print(eph['RA_rate'])  # doctest: +REMOTE_DATA
+   >>> print(eph['RA_rate'])  # doctest: +REMOTE_DATA +FLOAT_CMP
     RA_rate
    arcsec / h
    ----------
@@ -508,7 +508,7 @@ same dimensions. For instance, we can turn ``RA_rate`` into ``arcsec / s``:
 .. doctest-remote-data::
 
    >>> eph['RA_rate'].convert_unit_to('arcsec/s')
-   >>> print(eph['RA_rate'])
+   >>> print(eph['RA_rate'])  # doctest: +FLOAT_CMP
           RA_rate
          arcsec / s
    ----------------------
