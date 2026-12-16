@@ -79,7 +79,7 @@ class TestHorizonsClass:
             "lunar_illum": 27.4882 * u.percent,
             "sat_alpha": 62.04 * u.deg,
             "sunTargetPA": 292.552 * u.deg,
-            "velocityPA": 296.849 * u.deg,
+            "negativeVelocityPA": 296.849 * u.deg,
             "OrbPlaneAng": -1.53489 * u.deg,
             "constellation": "Vir",
             "TDB-UT": 64.183887 * u.s,

@@ -238,285 +238,294 @@ class HorizonsClass(BaseQuery):
         more information on the definitions of these quantities, please refer to
         the `Horizons User Manual <https://ssd.jpl.nasa.gov/horizons/manual.html>`_.
 
-        +------------------+-----------------------------------------------+
-        | Column Name      | Definition                                    |
-        +==================+===============================================+
-        | targetname       | official number, name, designation (string)   |
-        +------------------+-----------------------------------------------+
-        | H                | absolute magnitude in V band (float, mag)     |
-        +------------------+-----------------------------------------------+
-        | G                | photometric slope parameter (float)           |
-        +------------------+-----------------------------------------------+
-        | M1               | comet total abs mag (float, mag, ``M1``)      |
-        +------------------+-----------------------------------------------+
-        | M2               | comet nuclear abs mag (float, mag, ``M2``)    |
-        +------------------+-----------------------------------------------+
-        | k1               | total mag scaling factor (float, ``k1``)      |
-        +------------------+-----------------------------------------------+
-        | k2               | nuclear mag scaling factor (float, ``k2``)    |
-        +------------------+-----------------------------------------------+
-        | phasecoeff       | comet phase coeff (float, mag/deg, ``PHCOFF``)|
-        +------------------+-----------------------------------------------+
-        | datetime_str     | epoch (str, ``Date__(UT)__HR:MN:SC.fff``)     |
-        +------------------+-----------------------------------------------+
-        | datetime_jd      | epoch Julian Date (float,                     |
-        |                  | ``Date_________JDUT``)                        |
-        +------------------+-----------------------------------------------+
-        | solar_presence   | information on Sun's presence (str)           |
-        +------------------+-----------------------------------------------+
-        | flags            | information on Moon, target status (str)      |
-        +------------------+-----------------------------------------------+
-        | RA               | target RA (float, deg, ``DEC_(XXX)``)         |
-        +------------------+-----------------------------------------------+
-        | DEC              | target DEC (float, deg, ``DEC_(XXX)``)        |
-        +------------------+-----------------------------------------------+
-        | RA_app           | target apparent RA (float, deg,               |
-        |                  | ``R.A._(a-app)``)                             |
-        +------------------+-----------------------------------------------+
-        | DEC_app          | target apparent DEC (float, deg,              |
-        |                  | ``DEC_(a-app)``)                              |
-        +------------------+-----------------------------------------------+
-        | RA_rate          | target rate RA (float, arcsec/hr, ``RA*cosD``)|
-        +------------------+-----------------------------------------------+
-        | DEC_rate         | target RA (float, arcsec/hr, ``d(DEC)/dt``)   |
-        +------------------+-----------------------------------------------+
-        | AZ               | Azimuth (float, deg, EoN, ``Azi_(a-app)``)    |
-        +------------------+-----------------------------------------------+
-        | EL               | Elevation (float, deg, ``Elev_(a-app)``)      |
-        +------------------+-----------------------------------------------+
-        | AZ_rate          | Azimuth rate (float, arcsec/minute,           |
-        |                  | ``dAZ*cosE``)                                 |
-        +------------------+-----------------------------------------------+
-        | EL_rate          | Elevation rate (float, arcsec/minute,         |
-        |                  | ``d(ELV)/dt``)                                |
-        +------------------+-----------------------------------------------+
-        | sat_X            | satellite X position (arcsec,                 |
-        |                  | ``X_(sat-prim)``)                             |
-        +------------------+-----------------------------------------------+
-        | sat_Y            | satellite Y position (arcsec,                 |
-        |                  | ``Y_(sat-prim)``)                             |
-        +------------------+-----------------------------------------------+
-        | sat_PANG         | satellite position angle (deg,                |
-        |                  | ``SatPANG``)                                  |
-        +------------------+-----------------------------------------------+
-        | siderealtime     | local apparent sidereal time (str,            |
-        |                  | ``L_Ap_Sid_Time``)                            |
-        +------------------+-----------------------------------------------+
-        | airmass          | target optical airmass (float, ``a-mass``)    |
-        +------------------+-----------------------------------------------+
-        | magextinct       | V-mag extinction (float, mag, ``mag_ex``)     |
-        +------------------+-----------------------------------------------+
-        | V                | V magnitude (float, mag, ``APmag``)           |
-        +------------------+-----------------------------------------------+
-        | Tmag             | comet Total magnitude (float, mag, ``T-mag``) |
-        +------------------+-----------------------------------------------+
-        | Nmag             | comet Nucleaus magnitude (float, mag,         |
-        |                  | ``N-mag``)                                    |
-        +------------------+-----------------------------------------------+
-        | surfbright       | surf brightness (float, mag/arcsec^2,         |
-        |                  | ``S-brt``)                                    |
-        +------------------+-----------------------------------------------+
-        | illumination     | frac of illumination (float, percent,         |
-        |                  | ``Illu%``)                                    |
-        +------------------+-----------------------------------------------+
-        | illum_defect     | Defect of illumination (float, arcsec,        |
-        |                  | ``Dec_illu``)                                 |
-        +------------------+-----------------------------------------------+
-        | sat_sep          | Target-primary angular separation (float,     |
-        |                  | arcsec, ``ang-sep``)                          |
-        +------------------+-----------------------------------------------+
-        | sat_vis          | Target-primary visibility (str, ``v``)        |
-        +------------------+-----------------------------------------------+
-        | ang_width        | Angular width of target (float, arcsec,       |
-        |                  | ``Ang-diam``)                                 |
-        +------------------+-----------------------------------------------+
-        | PDObsLon         | Apparent planetodetic longitude (float, deg,  |
-        |                  | ``ObsSub-LON``)                               |
-        +------------------+-----------------------------------------------+
-        | PDObsLat         | Apparent planetodetic latitude  (float, deg,  |
-        |                  | ``ObsSub-LAT``)                               |
-        +------------------+-----------------------------------------------+
-        | PDSunLon         | Subsolar planetodetic longitude (float, deg,  |
-        |                  | ``SunSub-LON``)                               |
-        +------------------+-----------------------------------------------+
-        | PDSunLat         | Subsolar planetodetic latitude  (float, deg,  |
-        |                  | ``SunSub-LAT``)                               |
-        +------------------+-----------------------------------------------+
-        | SubSol_ang       | Target sub-solar point position angle         |
-        |                  | (float, deg, ``SN.ang``)                      |
-        +------------------+-----------------------------------------------+
-        | SubSol_dist      | Target sub-solar point position angle distance|
-        |                  | (float, arcsec, ``SN.dist``)                  |
-        +------------------+-----------------------------------------------+
-        | NPole_ang        | Target's North Pole position angle            |
-        |                  | (float, deg, ``NP.ang``)                      |
-        +------------------+-----------------------------------------------+
-        | NPole_dist       | Target's North Pole position angle distance   |
-        |                  | (float, arcsec, ``NP.dist``)                  |
-        +------------------+-----------------------------------------------+
-        | EclLon           | heliocentr ecl long (float, deg, ``hEcl-Lon``)|
-        +------------------+-----------------------------------------------+
-        | EclLat           | heliocentr ecl lat (float, deg, ``hEcl-Lat``) |
-        +------------------+-----------------------------------------------+
-        | ObsEclLon        | obscentr ecl long (float, deg, ``ObsEcLon``)  |
-        +------------------+-----------------------------------------------+
-        | ObsEclLat        | obscentr ecl lat (float, deg, ``ObsEcLat``)   |
-        +------------------+-----------------------------------------------+
-        | r                | heliocentric distance (float, au, ``r``)      |
-        +------------------+-----------------------------------------------+
-        | r_rate           | heliocentric radial rate (float, km/s,        |
-        |                  | ``rdot``)                                     |
-        +------------------+-----------------------------------------------+
-        | delta            | distance from observer (float, au, ``delta``) |
-        +------------------+-----------------------------------------------+
-        | delta_rate       | obs-centric rad rate (float, km/s, ``deldot``)|
-        +------------------+-----------------------------------------------+
-        | lighttime        | one-way light time (float, min, ``1-way_LT``) |
-        +------------------+-----------------------------------------------+
-        | vel_sun          | Target center velocity wrt Sun                |
-        |                  | (float, km/s, ``VmagSn``)                     |
-        +------------------+-----------------------------------------------+
-        | vel_obs          | Target center velocity wrt Observer           |
-        |                  | (float, km/s, ``VmagOb``)                     |
-        +------------------+-----------------------------------------------+
-        | elong            | solar elongation (float, deg, ``S-O-T``)      |
-        +------------------+-----------------------------------------------+
-        | elongFlag        | app. position relative to Sun (str, ``/r``)   |
-        +------------------+-----------------------------------------------+
-        | alpha            | solar phase angle (float, deg, ``S-T-O``)     |
-        +------------------+-----------------------------------------------+
-        | lunar_elong      | Apparent lunar elongation angle wrt target    |
-        |                  | (float, deg, ``T-O-M``)                       |
-        +------------------+-----------------------------------------------+
-        | lunar_illum      | Lunar illumination percentage                 |
-        |                  | (float, percent, ``MN_Illu%``)                |
-        +------------------+-----------------------------------------------+
-        | IB_elong         | Apparent interfering body elongation angle    |
-        |                  | wrt target (float, deg, ``T-O-I``)            |
-        +------------------+-----------------------------------------------+
-        | IB_illum         | Interfering body illumination percentage      |
-        |                  | (float, percent, ``IB_Illu%``)                |
-        +------------------+-----------------------------------------------+
-        | sat_alpha        | Observer-Primary-Target angle                 |
-        |                  | (float, deg, ``O-P-T``)                       |
-        +------------------+-----------------------------------------------+
-        | OrbPlaneAng      | orbital plane angle (float, deg, ``PlAng``)   |
-        +------------------+-----------------------------------------------+
-        | sunTargetPA      | -Sun vector PA (float, deg, EoN, ``PsAng``)   |
-        +------------------+-----------------------------------------------+
-        | velocityPA       | -velocity vector PA (float, deg, EoN,         |
-        |                  | ``PsAMV``)                                    |
-        +------------------+-----------------------------------------------+
-        | constellation    | constellation ID containing target (str,      |
-        |                  | ``Cnst``)                                     |
-        +------------------+-----------------------------------------------+
-        | TDB-UT           | difference between TDB and UT (float,         |
-        |                  | seconds, ``TDB-UT``)                          |
-        +------------------+-----------------------------------------------+
-        | NPole_RA         | Target's North Pole RA (float, deg,           |
-        |                  | ``N.Pole-RA``)                                |
-        +------------------+-----------------------------------------------+
-        | NPole_DEC        | Target's North Pole DEC (float, deg,          |
-        |                  | ``N.Pole-DC``)                                |
-        +------------------+-----------------------------------------------+
-        | GlxLon           | galactic longitude (float, deg, ``GlxLon``)   |
-        +------------------+-----------------------------------------------+
-        | GlxLat           | galactic latitude  (float, deg, ``GlxLat``)   |
-        +------------------+-----------------------------------------------+
-        | solartime        | local apparent solar time (string,            |
-        |                  | ``L_Ap_SOL_Time``)                            |
-        +------------------+-----------------------------------------------+
-        | earth_lighttime  | observer lighttime from center of Earth       |
-        |                  | (float, minutes, ``399_ins_LT``               |
-        +------------------+-----------------------------------------------+
-        | RA_3sigma        | 3 sigma positional uncertainty in RA (float,  |
-        |                  | arcsec, ``RA_3sigma``)                        |
-        +------------------+-----------------------------------------------+
-        | DEC_3sigma       | 3 sigma positional uncertainty in  DEC (float,|
-        |                  | arcsec, ``DEC_3sigma``)                       |
-        +------------------+-----------------------------------------------+
-        | SMAA_3sigma      | 3sig pos unc error ellipse semi-major axis    |
-        |                  | (float, arcsec, ``SMAA_3sig``)                |
-        +------------------+-----------------------------------------------+
-        | SMIA_3sigma      | 3sig pos unc error ellipse semi-minor axis    |
-        |                  | (float, arcsec, ``SMIA_3sig``)                |
-        +------------------+-----------------------------------------------+
-        | Theta_3sigma     | pos unc error ellipse position angle          |
-        |                  | (float, deg, ``Theta``)                       |
-        +------------------+-----------------------------------------------+
-        | Area_3sigma      | 3sig pos unc error ellipse are                |
-        |                  | (float, arcsec^2, ``Area_3sig``)              |
-        +------------------+-----------------------------------------------+
-        | RSS_3sigma       | 3sig pos unc error ellipse root-sum-square    |
-        |                  | (float, arcsec, ``POS_3sigma``)               |
-        +------------------+-----------------------------------------------+
-        | r_3sigma         | 3sig range uncertainty                        |
-        |                  | (float, km, ``RNG_3sigma``)                   |
-        +------------------+-----------------------------------------------+
-        | r_rate_3sigma    | 3sig range rate uncertainty                   |
-        |                  | (float, km/second, ``RNGRT_3sigma``)          |
-        +------------------+-----------------------------------------------+
-        | SBand_3sigma     | 3sig Doppler radar uncertainties at S-band    |
-        |                  | (float, Hertz, ``DOP_S_3sig``)                |
-        +------------------+-----------------------------------------------+
-        | XBand_3sigma     | 3sig Doppler radar uncertainties at X-band    |
-        |                  | (float, Hertz, ``DOP_X_3sig``)                |
-        +------------------+-----------------------------------------------+
-        | DoppDelay_3sigma | 3sig Doppler radar round-trip delay           |
-        |                  | unc (float, second, ``RT_delay_3sig``)        |
-        +------------------+-----------------------------------------------+
-        | true_anom        | True Anomaly (float, deg, ``Tru_Anom``)       |
-        +------------------+-----------------------------------------------+
-        | hour_angle       | local apparent hour angle (float,             |
-        |                  | hour, ``L_Ap_Hour_Ang``)                      |
-        +------------------+-----------------------------------------------+
-        | alpha_true       | true phase angle (float, deg, ``phi``)        |
-        +------------------+-----------------------------------------------+
-        | PABLon           | phase angle bisector longitude                |
-        |                  | (float, deg, ``PAB-LON``)                     |
-        +------------------+-----------------------------------------------+
-        | PABLat           | phase angle bisector latitude                 |
-        |                  | (float, deg, ``PAB-LAT``)                     |
-        +------------------+-----------------------------------------------+
-        | App_Lon_Sun      | apparent target-centered longitude of the Sun |
-        |                  | (float, hour, ``App_Lon_Sun``)                |
-        +------------------+-----------------------------------------------+
-        | RA_ICRF_app      | airless apparent right ascension of the target|
-        |                  | in the ICRF                                   |
-        |                  | (float, hour, ``RA_(ICRF-a-app)``)            |
-        +------------------+-----------------------------------------------+
-        | DEC_ICRF_app     | airless apparent declination of the target    |
-        |                  | in the ICRF                                   |
-        |                  | (float, deg, ``DEC_(ICRF-a-app)``)            |
-        +------------------+-----------------------------------------------+
-        | RA_ICRF_rate_app | RA rate of change in the targets' ICRF        |
-        |                  | multiplied by the cosine of declination       |
-        |                  | (float, arcsec/hour, ``I_dRA*cosD``)          |
-        +------------------+-----------------------------------------------+
-        | DEC_ICRF_rate_app| DEC rate of change in the targets' ICRF       |
-        |                  | (float, arcsec/hour, ``I_d(DEC)/dt``)         |
-        +------------------+-----------------------------------------------+
-        | Sky_motion       | Total apparent angular rate in the plane-of-  |
-        |                  | sky                                           |
-        |                  | (float, arcsec/minute, ``Sky_motion``)        |
-        +------------------+-----------------------------------------------+
-        | Sky_mot_PA       | position angle direction of motion in the     |
-        |                  | plane-of-sky                                  |
-        |                  | (float, deg, ``Sky_mot_PA``)                  |
-        +------------------+-----------------------------------------------+
-        | RelVel-ANG       | flight path angle of the target's relative    |
-        |                  | motion with respect to the observer's         |
-        |                  | line-of-sight                                 |
-        |                  | (float, deg, ``RelVel-ANG``)                  |
-        +------------------+-----------------------------------------------+
-        | Lun_Sky_Brt      | Sky brightness due to moonlight               |
-        |                  | (float, mag, ``Lun_Sky_Brt``)                 |
-        +------------------+-----------------------------------------------+
-        | sky_SNR          | approximate visual signal-to-noise ratio of   |
-        |                  | the target's brightness divided by lunar sky  |
-        |                  | brightness                                    |
-        |                  | (float, unitless, ``sky_SNR``)                |
-        +------------------+-----------------------------------------------+
+        +--------------------+---------------------------------------------+
+        | Column Name        | Definition                                  |
+        +====================+=============================================+
+        | targetname         | official number, name, designation (string) |
+        +--------------------+---------------------------------------------+
+        | H                  | absolute magnitude in V band (float, mag)   |
+        +--------------------+---------------------------------------------+
+        | G                  | photometric slope parameter (float)         |
+        +--------------------+---------------------------------------------+
+        | M1                 | comet total abs mag (float, mag, ``M1``)    |
+        +--------------------+---------------------------------------------+
+        | M2                 | comet nuclear abs mag (float, mag, ``M2``)  |
+        +--------------------+---------------------------------------------+
+        | k1                 | total mag scaling factor (float, ``k1``)    |
+        +--------------------+---------------------------------------------+
+        | k2                 | nuclear mag scaling factor (float, ``k2``)  |
+        +--------------------+---------------------------------------------+
+        | phasecoeff         | comet phase coeff (float, mag/deg,          |
+        |                    | ``PHCOFF``)                                 |
+        +--------------------+---------------------------------------------+
+        | datetime_str       | epoch (str, ``Date__(UT)__HR:MN:SC.fff``)   |
+        +--------------------+---------------------------------------------+
+        | datetime_jd        | epoch Julian Date (float,                   |
+        |                    | ``Date_________JDUT``)                      |
+        +--------------------+---------------------------------------------+
+        | solar_presence     | information on Sun's presence (str)         |
+        +--------------------+---------------------------------------------+
+        | flags              | information on Moon, target status (str)    |
+        +--------------------+---------------------------------------------+
+        | RA                 | target RA (float, deg, ``DEC_(XXX)``)       |
+        +--------------------+---------------------------------------------+
+        | DEC                | target DEC (float, deg, ``DEC_(XXX)``)      |
+        +--------------------+---------------------------------------------+
+        | RA_app             | target apparent RA (float, deg,             |
+        |                    | ``R.A._(a-app)``)                           |
+        +--------------------+---------------------------------------------+
+        | DEC_app            | target apparent DEC (float, deg,            |
+        |                    | ``DEC_(a-app)``)                            |
+        +--------------------+---------------------------------------------+
+        | RA_rate            | target rate RA (float, arcsec/hr,           |
+        |                    | ``RA*cosD``)                                |
+        +--------------------+---------------------------------------------+
+        | DEC_rate           | target RA (float, arcsec/hr, ``d(DEC)/dt``) |
+        +--------------------+---------------------------------------------+
+        | AZ                 | Azimuth (float, deg, EoN, ``Azi_(a-app)``)  |
+        +--------------------+---------------------------------------------+
+        | EL                 | Elevation (float, deg, ``Elev_(a-app)``)    |
+        +--------------------+---------------------------------------------+
+        | AZ_rate            | Azimuth rate (float, arcsec/minute,         |
+        |                    | ``dAZ*cosE``)                               |
+        +--------------------+---------------------------------------------+
+        | EL_rate            | Elevation rate (float, arcsec/minute,       |
+        |                    | ``d(ELV)/dt``)                              |
+        +--------------------+---------------------------------------------+
+        | sat_X              | satellite X position (arcsec,               |
+        |                    | ``X_(sat-prim)``)                           |
+        +--------------------+---------------------------------------------+
+        | sat_Y              | satellite Y position (arcsec,               |
+        |                    | ``Y_(sat-prim)``)                           |
+        +--------------------+---------------------------------------------+
+        | sat_PANG           | satellite position angle (deg,              |
+        |                    | ``SatPANG``)                                |
+        +--------------------+---------------------------------------------+
+        | siderealtime       | local apparent sidereal time (str,          |
+        |                    | ``L_Ap_Sid_Time``)                          |
+        +--------------------+---------------------------------------------+
+        | airmass            | target optical airmass (float, ``a-mass``)  |
+        +--------------------+---------------------------------------------+
+        | magextinct         | V-mag extinction (float, mag, ``mag_ex``)   |
+        +--------------------+---------------------------------------------+
+        | V                  | V magnitude (float, mag, ``APmag``)         |
+        +--------------------+---------------------------------------------+
+        | Tmag               | comet Total magnitude (float, mag,          |
+        |                    | ``T-mag``)                                  |
+        +--------------------+---------------------------------------------+
+        | Nmag               | comet Nucleaus magnitude (float, mag,       |
+        |                    | ``N-mag``)                                  |
+        +--------------------+---------------------------------------------+
+        | surfbright         | surf brightness (float, mag/arcsec^2,       |
+        |                    | ``S-brt``)                                  |
+        +--------------------+---------------------------------------------+
+        | illumination       | fraction of illumination (float, percent,   |
+        |                    | ``Illu%``)                                  |
+        +--------------------+---------------------------------------------+
+        | illum_defect       | Defect of illumination (float, arcsec,      |
+        |                    | ``Dec_illu``)                               |
+        +--------------------+---------------------------------------------+
+        | sat_sep            | Target-primary angular separation (float,   |
+        |                    | arcsec, ``ang-sep``)                        |
+        +--------------------+---------------------------------------------+
+        | sat_vis            | Target-primary visibility (str, ``v``)      |
+        +--------------------+---------------------------------------------+
+        | ang_width          | Angular width of target (float, arcsec,     |
+        |                    | ``Ang-diam``)                               |
+        +--------------------+---------------------------------------------+
+        | PDObsLon           | Apparent planetodetic longitude (float,     |
+        |                    | deg, ``ObsSub-LON``)                        |
+        +--------------------+---------------------------------------------+
+        | PDObsLat           | Apparent planetodetic latitude  (float,     |
+        |                    | deg, ``ObsSub-LAT``)                        |
+        +--------------------+---------------------------------------------+
+        | PDSunLon           | Subsolar planetodetic longitude (float,     |
+        |                    | deg, ``SunSub-LON``)                        |
+        +--------------------+---------------------------------------------+
+        | PDSunLat           | Subsolar planetodetic latitude  (float,     |
+        |                    | deg, ``SunSub-LAT``)                        |
+        +--------------------+---------------------------------------------+
+        | SubSol_ang         | Target sub-solar point position angle       |
+        |                    | (float, deg, ``SN.ang``)                    |
+        +--------------------+---------------------------------------------+
+        | SubSol_dist        | Target sub-solar point position angle       |
+        |                    | distance (float, arcsec, ``SN.dist``)       |
+        +--------------------+---------------------------------------------+
+        | NPole_ang          | Target's North Pole position angle          |
+        |                    | (float, deg, ``NP.ang``)                    |
+        +--------------------+---------------------------------------------+
+        | NPole_dist         | Target's North Pole position angle distance |
+        |                    | (float, arcsec, ``NP.dist``)                |
+        +--------------------+---------------------------------------------+
+        | EclLon             | heliocentric ecliptic longitude (float,     |
+        |                    | deg, ``hEcl-Lon``)                          |
+        +--------------------+---------------------------------------------+
+        | EclLat             | heliocentric ecliptic latitude (float, deg, |
+        |                    | ``hEcl-Lat``)                               |
+        +--------------------+---------------------------------------------+
+        | ObsEclLon          | observer-centered ecliptic longitude        |
+        |                    | (float, deg, ``ObsEcLon``)                  |
+        +--------------------+---------------------------------------------+
+        | ObsEclLat          | observer-centered ecliptic latitude (float, |
+        |                    | deg, ``ObsEcLat``)                          |
+        +--------------------+---------------------------------------------+
+        | r                  | heliocentric distance (float, au, ``r``)    |
+        +--------------------+---------------------------------------------+
+        | r_rate             | heliocentric radial distance rate of change |
+        |                    | (float, km/s, ``rdot``)                     |
+        +--------------------+---------------------------------------------+
+        | delta              | distance from observer (float, au,          |
+        |                    | ``delta``)                                  |
+        +--------------------+---------------------------------------------+
+        | delta_rate         | observer-centric radial distance rate of    |
+        |                    | change (float, km/s, ``deldot``)            |
+        +--------------------+---------------------------------------------+
+        | lighttime          | one-way light time (float, min,             |
+        |                    | ``1-way_LT``)                               |
+        +--------------------+---------------------------------------------+
+        | vel_sun            | Target center velocity w.r.t. Sun           |
+        |                    | (float, km/s, ``VmagSn``)                   |
+        +--------------------+---------------------------------------------+
+        | vel_obs            | Target center velocity w.r.t. observer      |
+        |                    | (float, km/s, ``VmagOb``)                   |
+        +--------------------+---------------------------------------------+
+        | elong              | solar elongation (float, deg, ``S-O-T``)    |
+        +--------------------+---------------------------------------------+
+        | elongFlag          | app. position relative to Sun (str, ``/r``) |
+        +--------------------+---------------------------------------------+
+        | alpha              | solar phase angle (float, deg, ``S-T-O``)   |
+        +--------------------+---------------------------------------------+
+        | lunar_elong        | Apparent lunar elongation angle wrt target  |
+        |                    | (float, deg, ``T-O-M``)                     |
+        +--------------------+---------------------------------------------+
+        | lunar_illum        | Lunar illumination percentage               |
+        |                    | (float, percent, ``MN_Illu%``)              |
+        +--------------------+---------------------------------------------+
+        | IB_elong           | Apparent interfering body elongation angle  |
+        |                    | wrt target (float, deg, ``T-O-I``)          |
+        +--------------------+---------------------------------------------+
+        | IB_illum           | Interfering body illumination percentage    |
+        |                    | (float, percent, ``IB_Illu%``)              |
+        +--------------------+---------------------------------------------+
+        | sat_alpha          | Observer-Primary-Target angle               |
+        |                    | (float, deg, ``O-P-T``)                     |
+        +--------------------+---------------------------------------------+
+        | OrbPlaneAng        | orbital plane angle (float, deg, ``PlAng``) |
+        +--------------------+---------------------------------------------+
+        | sunTargetPA        | -Sun vector PA (float, deg, EoN, ``PsAng``) |
+        +--------------------+---------------------------------------------+
+        | negativeVelocityPA | Negative velocity vector PA (float, deg,    |
+        |                    | EoN, ``PsAMV``)                             |
+        +--------------------+---------------------------------------------+
+        | constellation      | constellation ID containing target (str,    |
+        |                    | ``Cnst``)                                   |
+        +--------------------+---------------------------------------------+
+        | TDB-UT             | difference between TDB and UT (float,       |
+        |                    | seconds, ``TDB-UT``)                        |
+        +--------------------+---------------------------------------------+
+        | NPole_RA           | Target's North Pole RA (float, deg,         |
+        |                    | ``N.Pole-RA``)                              |
+        +--------------------+---------------------------------------------+
+        | NPole_DEC          | Target's North Pole DEC (float, deg,        |
+        |                    | ``N.Pole-DC``)                              |
+        +--------------------+---------------------------------------------+
+        | GlxLon             | galactic longitude (float, deg, ``GlxLon``) |
+        +--------------------+---------------------------------------------+
+        | GlxLat             | galactic latitude  (float, deg, ``GlxLat``) |
+        +--------------------+---------------------------------------------+
+        | solartime          | local apparent solar time (string,          |
+        |                    | ``L_Ap_SOL_Time``)                          |
+        +--------------------+---------------------------------------------+
+        | earth_lighttime    | observer lighttime from center of Earth     |
+        |                    | (float, minutes, ``399_ins_LT``             |
+        +--------------------+---------------------------------------------+
+        | RA_3sigma          | 3 sigma positional uncertainty in RA        |
+        |                    | (float, arcsec, ``RA_3sigma``)              |
+        +--------------------+---------------------------------------------+
+        | DEC_3sigma         | 3 sigma positional uncertainty in  DEC      |
+        |                    | (float, arcsec, ``DEC_3sigma``)             |
+        +--------------------+---------------------------------------------+
+        | SMAA_3sigma        | 3sig pos unc error ellipse semi-major axis  |
+        |                    | (float, arcsec, ``SMAA_3sig``)              |
+        +--------------------+---------------------------------------------+
+        | SMIA_3sigma        | 3sig pos unc error ellipse semi-minor axis  |
+        |                    | (float, arcsec, ``SMIA_3sig``)              |
+        +--------------------+---------------------------------------------+
+        | Theta_3sigma       | pos unc error ellipse position angle        |
+        |                    | (float, deg, ``Theta``)                     |
+        +--------------------+---------------------------------------------+
+        | Area_3sigma        | 3sig pos unc error ellipse are              |
+        |                    | (float, arcsec^2, ``Area_3sig``)            |
+        +--------------------+---------------------------------------------+
+        | RSS_3sigma         | 3sig pos unc error ellipse root-sum-square  |
+        |                    | (float, arcsec, ``POS_3sigma``)             |
+        +--------------------+---------------------------------------------+
+        | r_3sigma           | 3sig range uncertainty                      |
+        |                    | (float, km, ``RNG_3sigma``)                 |
+        +--------------------+---------------------------------------------+
+        | r_rate_3sigma      | 3sig range rate uncertainty                 |
+        |                    | (float, km/second, ``RNGRT_3sigma``)        |
+        +--------------------+---------------------------------------------+
+        | SBand_3sigma       | 3sig Doppler radar uncertainties at S-band  |
+        |                    | (float, Hertz, ``DOP_S_3sig``)              |
+        +--------------------+---------------------------------------------+
+        | XBand_3sigma       | 3sig Doppler radar uncertainties at X-band  |
+        |                    | (float, Hertz, ``DOP_X_3sig``)              |
+        +--------------------+---------------------------------------------+
+        | DoppDelay_3sigma   | 3sig Doppler radar round-trip delay         |
+        |                    | unc (float, second, ``RT_delay_3sig``)      |
+        +--------------------+---------------------------------------------+
+        | true_anom          | True Anomaly (float, deg, ``Tru_Anom``)     |
+        +--------------------+---------------------------------------------+
+        | hour_angle         | local apparent hour angle (float,           |
+        |                    | hour, ``L_Ap_Hour_Ang``)                    |
+        +--------------------+---------------------------------------------+
+        | alpha_true         | true phase angle (float, deg, ``phi``)      |
+        +--------------------+---------------------------------------------+
+        | PABLon             | phase angle bisector longitude              |
+        |                    | (float, deg, ``PAB-LON``)                   |
+        +--------------------+---------------------------------------------+
+        | PABLat             | phase angle bisector latitude               |
+        |                    | (float, deg, ``PAB-LAT``)                   |
+        +--------------------+---------------------------------------------+
+        | App_Lon_Sun        | apparent target-centered longitude of the   |
+        |                    | Sun (float, hour, ``App_Lon_Sun``)          |
+        +--------------------+---------------------------------------------+
+        | RA_ICRF_app        | airless apparent right ascension of the     |
+        |                    | target in the ICRF (float, hour,            |
+        |                    | ``RA_(ICRF-a-app)``)                        |
+        +--------------------+---------------------------------------------+
+        | DEC_ICRF_app       | airless apparent declination of the target  |
+        |                    | in the ICRF (float, deg,                    |
+        |                    | ``DEC_(ICRF-a-app)``)                       |
+        +--------------------+---------------------------------------------+
+        | RA_ICRF_rate_app   | RA rate of change in the targets' ICRF      |
+        |                    | multiplied by the cosine of declination     |
+        |                    | (float, arcsec/hour, ``I_dRA*cosD``)        |
+        +--------------------+---------------------------------------------+
+        | DEC_ICRF_rate_app  | DEC rate of change in the targets' ICRF     |
+        |                    | (float, arcsec/hour, ``I_d(DEC)/dt``)       |
+        +--------------------+---------------------------------------------+
+        | Sky_motion         | Total apparent angular rate in the plane-   |
+        |                    | -of-sky (float, arcsec/minute,              |
+        |                    | ``Sky_motion``)                             |
+        +--------------------+---------------------------------------------+
+        | Sky_mot_PA         | position angle direction of motion in the   |
+        |                    | plane-of-sky                                |
+        |                    | (float, deg, ``Sky_mot_PA``)                |
+        +--------------------+---------------------------------------------+
+        | RelVel-ANG         | flight path angle of the target's relative  |
+        |                    | motion with respect to the observer's       |
+        |                    | line-of-sight (float, deg, ``RelVel-ANG``)  |
+        +--------------------+---------------------------------------------+
+        | Lun_Sky_Brt        | Sky brightness due to moonlight             |
+        |                    | (float, mag, ``Lun_Sky_Brt``)               |
+        +--------------------+---------------------------------------------+
+        | sky_SNR            | approximate visual signal-to-noise ratio of |
+        |                    | the target's brightness divided by lunar    |
+        |                    | sky brightness (float, unitless,            |
+        |                    | ``sky_SNR``)                                |
+        +--------------------+---------------------------------------------+
 
 
         Parameters
