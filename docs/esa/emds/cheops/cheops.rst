@@ -1,8 +1,8 @@
 .. _astroquery.esa.emds.cheops:
 
-**********************************************************
-ESA CHEOPS Archive (CHEOPS) (`astroquery.esa.emds.cheops`)
-**********************************************************
+*************************************************
+ESA CHEOPS Archive (`astroquery.esa.emds.cheops`)
+*************************************************
 
 CHEOPS (CHaracterising ExOPlanet Satellite) is ESA's first space mission dedicated
 to the characterisation of known exoplanets orbiting bright, nearby stars. It performs
