@@ -62,7 +62,6 @@ all = [
    "botocore",
    "regions>=0.8",
    "Pillow",
-   "roman_datamodels",
    "fsspec[http]",
    "pandas",
    "pyarrow"
