@@ -342,6 +342,9 @@ For columns with numeric data types (``int`` or ``float``), filter values may be
   - A comparison operator followed by a number: ``size=">=1000"``
   - A list of expressions: ``size=[100, "500..1000", ">=1500"]``
 
+For columns with string data types, filter values can include shell-style wildcards such as ``*``, ``?``, and character
+ranges like ``[0-9]``. The ``%`` character is also accepted as an alias for ``*``. Wildcards can be used with negated values as well.
+
 The filter below returns FITS products that have a calibration level of 2 or lower **and** are of type "SCIENCE" **or** "PREVIEW".
 
 .. doctest-remote-data::

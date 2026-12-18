@@ -589,6 +589,22 @@ def test_missions_filter_products():
     filtered = MastMissions.filter_products(products, extension='fits')
     assert len(filtered) > 0
 
+    wildcard_products = Table({
+        'category': ['CALIBRATED', 'UNCALIBRATED', 'REFERENCE', 'SCIENCE'],
+        'file_suffix': ['FLT', 'RAW', 'REF', 'SCI'],
+    })
+    filtered = MastMissions.filter_products(wildcard_products, category='*CAL*')
+    assert filtered['category'].tolist() == ['CALIBRATED', 'UNCALIBRATED']
+
+    filtered = MastMissions.filter_products(wildcard_products, category='%RATED')
+    assert filtered['category'].tolist() == ['CALIBRATED', 'UNCALIBRATED']
+
+    filtered = MastMissions.filter_products(wildcard_products, file_suffix='R??')
+    assert filtered['category'].tolist() == ['UNCALIBRATED', 'REFERENCE']
+
+    filtered = MastMissions.filter_products(wildcard_products, category='!%REFERENCE%')
+    assert filtered['category'].tolist() == ['CALIBRATED', 'UNCALIBRATED', 'SCIENCE']
+
     # -------- Numeric filtering tests --------
     # Single integer value
     filtered = MastMissions.filter_products(products, size=11520)

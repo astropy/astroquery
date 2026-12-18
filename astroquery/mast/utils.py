@@ -9,6 +9,7 @@ Miscellaneous functions used throughout the MAST module.
 import platform
 import re
 import warnings
+from fnmatch import fnmatchcase
 
 import numpy as np
 import requests
@@ -625,9 +626,15 @@ def apply_column_filters(products, filters):
                 v = val[1:] if is_negated else val
 
                 def func(col, v=v):
-                    # Normalize both column values and filter to lowercase strings for case-insensitive comparison
+                    # Convert the filter value to a lowercase string and replace '%' with '*'
+                    pattern = str(v).lower().replace('%', '*')
                     col_lower = np.char.lower(col.astype(str))
-                    return np.isin(col_lower, [v.lower()])
+                    # Apply the pattern to the lowercase column values using fnmatchcase
+                    return np.fromiter(
+                        (fnmatchcase(value, pattern) for value in col_lower),
+                        dtype=bool,
+                        count=len(col_lower),
+                    )
                 mask_funcs.append((func, is_negated))
 
             this_mask = _combine_positive_negative_masks(mask_funcs)(col_data)
