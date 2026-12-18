@@ -320,6 +320,9 @@ For columns with numeric data types (``int`` or ``float``), filter values can be
   - A comparison operator followed by a number: ``size=">=1000"``
   - A list of expressions (OR logic): ``size=[100, "500..1000", ">=1500"]``
 
+For columns with string data types, filter values can include shell-style wildcards such as ``*``, ``?``, and character
+ranges like ``[0-9]``. The ``%`` character is also accepted as an alias for ``*``. Wildcards can be used with negated values as well.
+
 The filter below returns FITS products that are "science" type **and** less than or equal to 20,000 bytes in size
 **and** have a ``file_suffix`` of "ASN" (association files) **or** "JIF" (job information files).
 
