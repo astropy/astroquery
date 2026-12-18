@@ -1281,9 +1281,9 @@ class MastMissionsClass(MastQueryWithLogin):
         download_url = self._get_download_url(uri, mission=mission)
 
         try:
-            msg_tmpl_import_error = ('The "{package}" package is required to read products directly from a URI. '
+            msg_tmpl_import_error = ('The "{package}" package is required to read {prodtype} products directly from a URI. '
                                      'Please install it with `pip install {package}` or install astroquery '
-                                     'withoptional dependencies using `pip install astroquery[all]`.')
+                                     'with optional dependencies using `pip install astroquery[all]`.')
             if uri.endswith((".fits", ".fits.gz")):
                 mission = mission.lower() if mission else self.mission
                 if mission in ["roman", "roman_wfi", "roman_cgi", "roman_spectra"]:
@@ -1294,9 +1294,9 @@ class MastMissionsClass(MastQueryWithLogin):
                 return fits.open(download_url, **kwargs)
             elif uri.endswith(".asdf"):
                 if not HAS_FSSPEC:
-                    raise ImportError(msg_tmpl_import_error.format(package="fsspec"))
+                    raise ImportError(msg_tmpl_import_error.format(package="fsspec", prodtype="ASDF"))
                 if not HAS_ASDF:
-                    raise ImportError(msg_tmpl_import_error.format(package="asdf"))
+                    raise ImportError(msg_tmpl_import_error.format(package="asdf", prodtype="ASDF"))
                 for package in ["gwcs", "lz4", "roman_datamodels"]:
                     if importlib.util.find_spec(package) is None:
                         warnings.warn(f'The "{package}" package is encouraged when reading ASDF files from the '
@@ -1317,11 +1317,11 @@ class MastMissionsClass(MastQueryWithLogin):
                     return Table.read(BytesIO(response.content), format="ascii.ecsv", **kwargs)
             elif uri.endswith(".parquet"):
                 if not HAS_FSSPEC:
-                    raise ImportError(msg_tmpl_import_error.format(package="fsspec"))
+                    raise ImportError(msg_tmpl_import_error.format(package="fsspec", prodtype="parquet"))
                 if not HAS_PYARROW:
-                    raise ImportError(msg_tmpl_import_error.format(package="pyarrow"))
+                    raise ImportError(msg_tmpl_import_error.format(package="pyarrow", prodtype="parquet"))
                 if not HAS_PANDAS:
-                    raise ImportError(msg_tmpl_import_error.format(package="pandas"))
+                    raise ImportError(msg_tmpl_import_error.format(package="pandas", prodtype="parquet"))
 
                 headers = {}
                 if self._authenticated:
