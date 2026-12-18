@@ -1281,7 +1281,8 @@ class MastMissionsClass(MastQueryWithLogin):
         download_url = self._get_download_url(uri, mission=mission)
 
         try:
-            msg_tmpl_import_error = ('The "{package}" package is required to read {prodtype} products directly from a URI. '
+            msg_tmpl_import_error = ('The "{package}" package is required to read {prodtype} '
+                                     'products directly from a URI. '
                                      'Please install it with `pip install {package}` or install astroquery '
                                      'with optional dependencies using `pip install astroquery[all]`.')
             if uri.endswith((".fits", ".fits.gz")):
