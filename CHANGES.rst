@@ -32,7 +32,7 @@ sdss
 ^^^^
 
 - Raise ``RemoteServiceError`` when the SkyServer answers a query with an HTML
-  error page, instead of returning this page as a table. [#XXXX]
+  error page, instead of returning this page as a table. [#3741]
 
 
 Infrastructure, Utility and Other Changes and Additions
