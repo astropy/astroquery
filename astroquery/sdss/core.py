@@ -1081,6 +1081,13 @@ class SDSSClass(BaseQuery):
         if response.text.lstrip().startswith('<'):
             message = re.sub(r'<[^>]+>', ' ', response.text)
             message = re.sub(r'\s+', ' ', message).strip()
+            # don't keep the error page in the cache, so that trying again
+            # sends a new request
+            if getattr(self, '_last_query', None) is not None:
+                try:
+                    self._last_query.remove_cache_file(self.cache_location)
+                except OSError:
+                    pass  # cache=False or cache file already removed
             raise RemoteServiceError(
                 'The SDSS server returned an error page instead of a table: '
                 f'"{message[:300]}". This is often a temporary problem of the '

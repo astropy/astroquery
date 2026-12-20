@@ -433,6 +433,25 @@ def test_html_error_page(patch_request_html_error):
         sdss.SDSS.query_specobj(plate=2340)
 
 
+def test_html_error_page_not_cached(monkeypatch):
+    # the cache file of an error page is removed, so that trying the query
+    # again sends a new request
+    class FakeQuery:
+        removed = []
+
+        def remove_cache_file(self, cache_location):
+            self.removed.append(cache_location)
+
+    def mockreturn(method, url, **kwargs):
+        sdss.SDSS._last_query = FakeQuery()
+        return MockResponse(content=HTML_ERRORS[0][0].encode(), url=url)
+
+    monkeypatch.setattr(sdss.SDSS, '_request', mockreturn)
+    with pytest.raises(RemoteServiceError):
+        sdss.SDSS.query_sql('SELECT TOP 1 objID FROM PhotoObj')
+    assert FakeQuery.removed == [sdss.SDSS.cache_location]
+
+
 def test_spectra_timeout(patch_request, patch_get_readable_fileobj_slow):
     with pytest.raises(TimeoutError):
         sdss.SDSS.get_spectra(plate=2345, fiberID=572)
