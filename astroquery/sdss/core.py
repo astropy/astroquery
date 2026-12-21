@@ -1091,7 +1091,7 @@ class SDSSClass(BaseQuery):
             raise RemoteServiceError(
                 'The SDSS server returned an error page instead of a table: '
                 f'"{message[:300]}". This is often a temporary problem of the '
-                'server: try the query again.')
+                'server: try the query later.')
 
         with warnings.catch_warnings():
             # Capturing the warning and converting the objid column to int64 is necessary for consistency as
