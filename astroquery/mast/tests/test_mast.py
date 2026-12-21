@@ -589,21 +589,30 @@ def test_missions_filter_products():
     filtered = MastMissions.filter_products(products, extension='fits')
     assert len(filtered) > 0
 
+    # -------- Wildcard filtering tests --------
     wildcard_products = Table({
         'category': ['CALIBRATED', 'UNCALIBRATED', 'REFERENCE', 'SCIENCE'],
         'file_suffix': ['FLT', 'RAW', 'REF', 'SCI'],
     })
     filtered = MastMissions.filter_products(wildcard_products, category='*CAL*')
     assert filtered['category'].tolist() == ['CALIBRATED', 'UNCALIBRATED']
+    assert filtered['file_suffix'].tolist() == ['FLT', 'RAW']
 
     filtered = MastMissions.filter_products(wildcard_products, category='%RATED')
     assert filtered['category'].tolist() == ['CALIBRATED', 'UNCALIBRATED']
+    assert filtered['file_suffix'].tolist() == ['FLT', 'RAW']
 
     filtered = MastMissions.filter_products(wildcard_products, file_suffix='R??')
     assert filtered['category'].tolist() == ['UNCALIBRATED', 'REFERENCE']
+    assert filtered['file_suffix'].tolist() == ['RAW', 'REF']
 
     filtered = MastMissions.filter_products(wildcard_products, category='!%REFERENCE%')
     assert filtered['category'].tolist() == ['CALIBRATED', 'UNCALIBRATED', 'SCIENCE']
+    assert filtered['file_suffix'].tolist() == ['FLT', 'RAW', 'SCI']
+
+    filtered = MastMissions.filter_products(wildcard_products, file_suffix='!R*')
+    assert filtered['category'].tolist() == ['CALIBRATED', 'SCIENCE']
+    assert filtered['file_suffix'].tolist() == ['FLT', 'SCI']
 
     # -------- Numeric filtering tests --------
     # Single integer value
