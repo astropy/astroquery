@@ -49,7 +49,7 @@ class XMMNewtonClass(BaseQuery):
             self._tap = TapPlus(url="https://nxsa.esac.esa.int/tap-server/tap")
         else:
             self._tap = tap_handler
-        self._rmf_ftp = "http://nxsa.esac.esa.int/response_matrices/"
+        self._rmf_ftp = "https://nxsa.esac.esa.int/response_matrices/"
 
     def download_data(self, observation_id, *, filename=None, verbose=False,
                       cache=True, prop=False, credentials_file=None, **kwargs):
@@ -661,18 +661,19 @@ class XMMNewtonClass(BaseQuery):
 
         query_fmt = ("select {} from {} "
                      "where 1=contains({}, circle('ICRS', {}, {}, {}));")
+        cat_query_fmt = ("select {} from {} where "
+                         "1=contains(point('ICRS', ra, dec), circle('ICRS', {}, {}, {}));")
         epic_source_table = self.query_xsa_tap(query_fmt.format(cols,
                                                                 epic_source["table"],
                                                                 epic_source["column"],
                                                                 c.ra.degree,
                                                                 c.dec.degree,
                                                                 radius))
-        cat_4xmm_table = self.query_xsa_tap(query_fmt.format(cols,
-                                                             cat_4xmm["table"],
-                                                             cat_4xmm["column"],
-                                                             c.ra.degree,
-                                                             c.dec.degree,
-                                                             radius))
+        cat_4xmm_table = self.query_xsa_tap(cat_query_fmt.format(cols,
+                                                                 cat_4xmm["table"],
+                                                                 c.ra.degree,
+                                                                 c.dec.degree,
+                                                                 radius))
         stack_4xmm_table = self.query_xsa_tap(query_fmt.format(cols,
                                                                stack_4xmm["table"],
                                                                stack_4xmm["column"],
