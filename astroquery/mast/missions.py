@@ -1256,9 +1256,9 @@ class MastMissionsClass(MastQueryWithLogin):
         in-memory object based on file type. Supported file types are FITS, ASDF, ECSV, and parquet.
 
         FITS files are opened with `~astropy.io.fits.open` and are downloaded and cached on disk. ASDF files
-        are opened directly from the presigned S3 URL using `~fsspec.open` and `~asdf.open`, without being
-        downloaded to disk. Parquet files are likewise opened directly from the presigned S3 URL using
-        `~astropy.table.Table.read`, without being downloaded to disk.
+        are opened directly from the URIs using `~fsspec.open` and `~asdf.open`, without being
+        downloaded to disk. ECSV and parquet products are streamed into a `~astropy.Table.Table` without 
+        writing to a local file.
 
         Parameters
         ----------
@@ -1271,6 +1271,14 @@ class MastMissionsClass(MastQueryWithLogin):
         **kwargs
             Additional keyword arguments to be passed to the file reading function (e.g., `~astropy.io.fits.open`,
             `~asdf.open`, or `~astropy.table.Table.read`).
+
+        Returns
+        -------
+        result : `astropy.io.fits.HDUList`, `~asdf.AsdfFile`, or `~astropy.table.Table`
+            The contents of the specified data product file. Data type depends on the file format.
+            FITS files are returned as a `astropy.io.fits.HDUList`.
+            ASDF files are returned as an `~asdf.AsdfFile` object.
+            ECSV and parquet are returned as a `~astropy.table.Table`.
         """
         if isinstance(uri, Table.Row):
             if 'uri' not in uri.colnames:
