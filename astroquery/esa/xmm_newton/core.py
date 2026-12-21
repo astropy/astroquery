@@ -661,19 +661,18 @@ class XMMNewtonClass(BaseQuery):
 
         query_fmt = ("select {} from {} "
                      "where 1=contains({}, circle('ICRS', {}, {}, {}));")
-        cat_query_fmt = ("select {} from {} where "
-                         "1=contains(point('ICRS', ra, dec), circle('ICRS', {}, {}, {}));")
         epic_source_table = self.query_xsa_tap(query_fmt.format(cols,
                                                                 epic_source["table"],
                                                                 epic_source["column"],
                                                                 c.ra.degree,
                                                                 c.dec.degree,
                                                                 radius))
-        cat_4xmm_table = self.query_xsa_tap(cat_query_fmt.format(cols,
-                                                                 cat_4xmm["table"],
-                                                                 c.ra.degree,
-                                                                 c.dec.degree,
-                                                                 radius))
+        cat_4xmm_table = self.query_xsa_tap(query_fmt.format(cols,
+                                                             cat_4xmm["table"],
+                                                             cat_4xmm["column"],
+                                                             c.ra.degree,
+                                                             c.dec.degree,
+                                                             radius))
         stack_4xmm_table = self.query_xsa_tap(query_fmt.format(cols,
                                                                stack_4xmm["table"],
                                                                stack_4xmm["column"],
