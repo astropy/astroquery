@@ -1257,7 +1257,7 @@ class MastMissionsClass(MastQueryWithLogin):
 
         FITS files are opened with `~astropy.io.fits.open` and are downloaded and cached on disk. ASDF files
         are opened directly from the URIs using `~fsspec.open` and `~asdf.open`, without being
-        downloaded to disk. ECSV and parquet products are streamed into a `~astropy.Table.Table` without 
+        downloaded to disk. ECSV and parquet products are streamed into a `~astropy.Table.Table` without
         writing to a local file.
 
         Parameters
