@@ -49,7 +49,7 @@ class XMMNewtonClass(BaseQuery):
             self._tap = TapPlus(url="https://nxsa.esac.esa.int/tap-server/tap")
         else:
             self._tap = tap_handler
-        self._rmf_ftp = "http://sasdev-xmm.esac.esa.int/pub/ccf/constituents/extras/responses/"
+        self._rmf_ftp = "http://nxsa.esac.esa.int/response_matrices/"
 
     def download_data(self, observation_id, *, filename=None, verbose=False,
                       cache=True, prop=False, credentials_file=None, **kwargs):
