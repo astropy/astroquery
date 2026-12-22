@@ -12,6 +12,11 @@ esa.emds.cheops
 Service fixes and enhancements
 ------------------------------
 
+esa.xmm_newton
+^^^^^^^^^^^^^^
+
+- Change in the URL to retrieve the response matrices. [#3742]
+
 mast
 ^^^^
 
