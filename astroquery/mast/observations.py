@@ -623,11 +623,15 @@ class ObservationsClass(MastQueryWithLogin):
 
         # Define a helper to join obsids for each batch request
         def _request_joined_obsid(params):
-            """Join batched obsid list into comma-separated string and send async request."""
+            """Join batched obsid list into comma-separated string and send async request.
+
+            Returns one response per result page; a batch whose products exceed
+            the page size spans several pages, and all of them must be kept.
+            """
             pp = dict(params)
             vals = pp.get('obsid', [])
             pp['obsid'] = ','.join(map(str, vals))
-            return self._portal_api_connection.service_request_async(self._caom_products, pp)[0]
+            return self._portal_api_connection.service_request_async(self._caom_products, pp)
 
         # Perform batched requests
         results = utils._batched_request(
@@ -636,7 +640,7 @@ class ObservationsClass(MastQueryWithLogin):
             max_batch=batch_size,
             param_key='obsid',
             request_func=_request_joined_obsid,
-            extract_func=lambda r: [r],
+            extract_func=list,
             desc=f'Fetching products for {len(observations)} unique observations'
         )
 

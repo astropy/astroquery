@@ -20,6 +20,10 @@ esa.xmm_newton
 mast
 ^^^^
 
+- Fix ``Observations.get_product_list`` silently dropping product rows when a
+  batch of observations has more products than fit on one page of the MAST
+  response (``conf.pagesize``, 50,000 by default). All pages are now returned.
+
 - Update ``MastMissions.get_product`` to accept an ``~astropy.Table.Row`` describing a product as input. [#3719]
 
 - Bugfix where Roman Coronograph Instrument (``roman_cgi``) FITS products with a presigned S3 URL raise an authentication

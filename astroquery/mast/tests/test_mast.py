@@ -1629,6 +1629,35 @@ def test_observations_get_product_list():
         Observations.get_product_list([' '])
 
 
+def test_observations_get_product_list_keeps_all_pages(patch_post):
+    # A batch whose products exceed the page size comes back as several pages;
+    # rows from every page must be returned, not just the first page.
+    with open(data_path(DATA_FILES['Mast.Caom.Products']), 'rb') as infile:
+        full = json.load(infile)
+    split = 15
+    pages = []
+    for page, rows in enumerate((full['data'][:split], full['data'][split:]), start=1):
+        paging = dict(full['paging'], page=page, pageSize=split, pagesFiltered=2, rows=len(rows))
+        pages.append(json.dumps(dict(full, data=rows, paging=paging)).encode())
+
+    def two_page_products(self, method="POST", url=None, data=None, **kwargs):
+        if "columnsconfig" not in url and "Mast.Caom.Products" in data:
+            return [MockResponse(content) for content in pages]
+        return post_mockreturn(self, method, url, data, **kwargs)
+
+    patch_post.patch.object(discovery_portal.PortalAPI, '_request', two_page_products)
+
+    responses = Observations.get_product_list_async('2003738726')
+    assert len(responses) == 2
+
+    result = Observations.get_product_list('2003738726')
+    assert len(result) == len(full['data'])
+
+    # Several batches, each spanning two pages
+    result = Observations.get_product_list(['1', '2', '3'], batch_size=2)
+    assert len(result) == 2 * len(full['data'])
+
+
 def test_observations_filter_products():
     products = Observations.get_product_list('2003738726')
     filtered = Observations.filter_products(products,
