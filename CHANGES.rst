@@ -27,6 +27,8 @@ mast
 
 - Accept ECSV files as input for ``MastMissions.get_product`` and return them as an ``astropy.Table``. [#3735]
 
+- Added support for shell-style wildcards in string filters for ``MastMissions.filter_products``. [#3740]
+
 jplhorizons
 ^^^^^^^^^^^
 

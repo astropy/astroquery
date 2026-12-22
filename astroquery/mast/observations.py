@@ -670,6 +670,10 @@ class ObservationsClass(MastQueryWithLogin):
               ``productType=['A', 'B', '!C']`` → (productType != C) AND (productType == A OR productType == B)
               ``size=['!14400', '<20000']`` → (size != 14400) AND (size < 20000)
 
+            String filters are case-insensitive and support shell-style wildcards: ``*``, ``?``, and
+            character ranges such as ``[0-9]``. ``%`` is also accepted as an alias for ``*``.
+            Wildcards can be used with negated values as well.
+
             For columns with numeric data types (int or float), filter values can be expressed
             in several ways:
 
