@@ -17,7 +17,7 @@ import pytest
 
 from astroquery.sdss import conf
 from astroquery import sdss
-from astroquery.exceptions import TimeoutError
+from astroquery.exceptions import RemoteServiceError, TimeoutError
 from astroquery.utils import commons
 from astroquery.utils.mocks import MockResponse
 
@@ -398,6 +398,58 @@ def test_column_coordinates(patch_request, dr):
 def test_query_timeout(patch_request_slow):
     with pytest.raises(TimeoutError):
         sdss.SDSS.query_region(coords, radius=Angle('2 arcsec'), timeout=1)
+
+
+# Error pages sent by the SkyServer with the HTTP status 200, see #3369
+HTML_ERRORS = [
+    ('<html><head>\n<title>Skyserver Error</title>\n</head>'
+     '<body bgcolor=white>\n<h2>An error occured</h2><H3 BGCOLOR=pink>'
+     '<font color=red><br>403 - Forbidden: Access is denied.</font></H3>'
+     '</BODY></HTML>', '403 - Forbidden: Access is denied.'),
+    ('<html><body><h1>502 Bad Gateway</h1>\nThe server returned an invalid '
+     'or incomplete response.\n</body></html>\n', '502 Bad Gateway'),
+]
+
+
+@pytest.fixture(params=HTML_ERRORS)
+def patch_request_html_error(request):
+    page, message = request.param
+
+    def mockreturn(method, url, **kwargs):
+        return MockResponse(content=page.encode(), url=url)
+
+    mp = request.getfixturevalue("monkeypatch")
+    mp.setattr(sdss.SDSS, '_request', mockreturn)
+    return message
+
+
+def test_html_error_page(patch_request_html_error):
+    message = patch_request_html_error
+    with pytest.raises(RemoteServiceError, match=message):
+        sdss.SDSS.query_sql('SELECT TOP 1 objID FROM PhotoObj')
+    with pytest.raises(RemoteServiceError, match=message):
+        sdss.SDSS.query_region(coords, radius=Angle('2 arcsec'))
+    with pytest.raises(RemoteServiceError, match=message):
+        sdss.SDSS.query_specobj(plate=2340)
+
+
+def test_html_error_page_not_cached(monkeypatch):
+    # the cache file of an error page is removed, so that trying the query
+    # again sends a new request
+    class FakeQuery:
+        removed = []
+
+        def remove_cache_file(self, cache_location):
+            self.removed.append(cache_location)
+
+    def mockreturn(method, url, **kwargs):
+        sdss.SDSS._last_query = FakeQuery()
+        return MockResponse(content=HTML_ERRORS[0][0].encode(), url=url)
+
+    monkeypatch.setattr(sdss.SDSS, '_request', mockreturn)
+    with pytest.raises(RemoteServiceError):
+        sdss.SDSS.query_sql('SELECT TOP 1 objID FROM PhotoObj')
+    assert FakeQuery.removed == [sdss.SDSS.cache_location]
 
 
 def test_spectra_timeout(patch_request, patch_get_readable_fileobj_slow):

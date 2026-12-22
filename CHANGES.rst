@@ -28,6 +28,12 @@ jplhorizons
 - Changed returned ephemeris column name from "velocityPA" to the more correct
   and less confusing "negativeVelocityPA"  [#3736]
 
+sdss
+^^^^
+
+- Raise ``RemoteServiceError`` when the SkyServer answers a query with an HTML
+  error page, instead of returning this page as a table. [#3741]
+
 
 Infrastructure, Utility and Other Changes and Additions
 -------------------------------------------------------

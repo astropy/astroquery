@@ -1074,6 +1074,25 @@ class SDSSClass(BaseQuery):
         if 'error_message' in response.text:
             raise RemoteServiceError(response.text)
 
+        # The SkyServer sometimes answers with an HTML error page (for example
+        # "403 - Forbidden" or "502 Bad Gateway") and the HTTP status 200,
+        # while a successful answer is always CSV text. Without this check, the
+        # HTML page would be read as a table.
+        if response.text.lstrip().startswith('<'):
+            message = re.sub(r'<[^>]+>', ' ', response.text)
+            message = re.sub(r'\s+', ' ', message).strip()
+            # don't keep the error page in the cache, so that trying again
+            # sends a new request
+            if getattr(self, '_last_query', None) is not None:
+                try:
+                    self._last_query.remove_cache_file(self.cache_location)
+                except OSError:
+                    pass  # cache=False or cache file already removed
+            raise RemoteServiceError(
+                'The SDSS server returned an error page instead of a table: '
+                f'"{message[:300]}". This is often a temporary problem of the '
+                'server: try the query later.')
+
         with warnings.catch_warnings():
             # Capturing the warning and converting the objid column to int64 is necessary for consistency as
             # it was convereted to string on systems with defaul integer int32 due to an overflow.
