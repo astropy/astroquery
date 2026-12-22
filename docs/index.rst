@@ -85,12 +85,12 @@ If you would like to modify the source, you can install
 ``astroquery`` in editable mode, which means you don't need to rerun the
 install command after you made the changes.
 
-To install all dependencies, including those required for local testing and
-building the documentation, in editable mode:
+Use the ``[dev]`` extra to install the optional runtime, testing, and documentation
+dependencies together in editable mode:
 
 .. code-block:: bash
 
-    $ python -m pip install -e .[all,test,docs]
+    $ python -m pip install -e ".[dev]"
 
 
 Requirements

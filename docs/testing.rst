@@ -3,6 +3,22 @@
 Astroquery Testing
 ==================
 
+Installing test dependencies
+----------------------------
+
+From the root of your checkout, install Astroquery in editable mode with the
+test dependencies:
+
+.. code-block:: bash
+
+    python -m pip install -e ".[test]"
+
+Use ``[dev]`` in place of ``[test]`` if you also want the documentation and optional
+runtime dependencies. Run ``python -m pytest`` from the checkout to run the test suite.
+
+Test layout
+-----------
+
 Testing in astroquery is a bit more complicated than in other modules since we
 depend on remote servers to supply data.  In order to keep the tests green and
 fast, we use monkeypatching to test most functions on local copies of the data.

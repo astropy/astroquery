@@ -63,6 +63,9 @@ all = [
    "regions>=0.8",
    "Pillow",
 ]
+dev = [
+   "astroquery[all,docs,test]",
+]
 
 [build-system]
 requires = ['setuptools>=70.1',
