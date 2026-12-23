@@ -353,6 +353,7 @@ def test_vizier_find_mirror_method_returns_server(monkeypatch):
     v = vizier.Vizier()
     assert v.find_mirror(timeout=2) == "vizier.nao.ac.jp"
     assert v.VIZIER_SERVER == "vizier.nao.ac.jp"
+    assert v.server == "vizier.nao.ac.jp"
 
 
 def test_vizier_no_probe_by_default(monkeypatch):
@@ -364,3 +365,36 @@ def test_vizier_no_probe_by_default(monkeypatch):
 def test_vizier_server_config_alias():
     """The CDS mirror instructions tell users to set ``vizier_server`` in astroquery.cfg."""
     assert "astroquery.vizier.vizier_server" in vizier.conf.__class__.server.aliases
+
+
+def test_vizier_server_at_startup():
+    v = vizier.VizierClass(vizier_server="vizier.cfa.harvard.edu")
+    assert v.server == "vizier.cfa.harvard.edu"
+    assert v._server_to_url() == "https://vizier.cfa.harvard.edu/viz-bin/votable"
+
+
+def test_vizier_url_follows_server():
+    v = vizier.VizierClass()
+    assert v.server == vizier.conf.servers_list[0]
+    v.server = "vizier.cfa.harvard.edu"
+    assert v.VIZIER_SERVER == "vizier.cfa.harvard.edu"
+    assert v._server_to_url() == "https://vizier.cfa.harvard.edu/viz-bin/votable"
+    # the legacy attribute still works and is reflected in ``server``
+    v.VIZIER_SERVER = "vizier.nao.ac.jp"
+    assert v.server == "vizier.nao.ac.jp"
+    assert v._server_to_url() == "https://vizier.nao.ac.jp/viz-bin/votable"
+
+
+def test_vizier_query_uses_server(monkeypatch):
+    urls = []
+
+    def recording_post(self, method, url, **kwargs):
+        urls.append(url)
+        return post_mockreturn(self, method, url, **kwargs)
+
+    monkeypatch.setattr(requests.Session, 'request', recording_post)
+    v = vizier.VizierClass()
+    v.server = "vizier.cfa.harvard.edu"
+    v.query_region(scalar_skycoord, radius=5 * u.deg, catalog=["HIP", "NOMAD", "UCAC"],
+                   cache=False)
+    assert urls == ["https://vizier.cfa.harvard.edu/viz-bin/votable"]

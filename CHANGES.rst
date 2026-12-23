@@ -41,6 +41,12 @@ sdss
 - Raise ``RemoteServiceError`` when the SkyServer answers a query with an HTML
   error page, instead of returning this page as a table. [#3741]
 
+vizier
+^^^^^^
+
+- Add ``VizierClass.server`` to switch mirrors, as in SIMBAD. It is the same
+  as ``VIZIER_SERVER``, which is kept for backward compatibility. [#3747]
+
 
 Infrastructure, Utility and Other Changes and Additions
 -------------------------------------------------------

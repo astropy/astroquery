@@ -25,10 +25,12 @@ Mirrors
 -------
 
 VizieR is served from several mirrors, listed in
-``astroquery.vizier.conf.servers_list``. Choose one with
-``Vizier(vizier_server=...)``, or let astroquery pick the fastest one by
-sending a short (1 s timeout) request to each mirror; mirrors that answer
-with an error status (e.g. 404) are skipped:
+``astroquery.vizier.conf.servers_list``. Choose one at startup with
+``Vizier(vizier_server=...)``. To switch later, set the ``server`` attribute
+of your instance (``viz.server = 'vizier.cfa.harvard.edu'``); the older
+``VIZIER_SERVER`` attribute still works and is the same value. Or let
+astroquery pick the fastest one by sending a short (1 s timeout) request to
+each mirror; mirrors that answer with an error status (e.g. 404) are skipped:
 
 .. doctest-remote-data::
 
@@ -36,7 +38,7 @@ with an error status (e.g. 404) are skipped:
     >>> conf.servers_list
     ['vizier.cds.unistra.fr', 'vizier.cfa.harvard.edu', 'vizier.nao.ac.jp', ...]
     >>> viz = Vizier(find_mirror=True)  # logs the selected mirror
-    >>> viz.VIZIER_SERVER
+    >>> viz.server  # doctest: +IGNORE_OUTPUT
 
 Catalogs exploration
 --------------------
