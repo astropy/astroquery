@@ -97,6 +97,20 @@ class VizierClass(BaseQuery):
         """The list of available VizieR mirrors."""
         return list(conf.servers_list)
 
+    @property
+    def server(self):
+        """The VizieR mirror to use.
+
+        Set this attribute to switch mirrors (``viz.server = ...``). It is
+        the same as ``VIZIER_SERVER``, which is kept for backward
+        compatibility.
+        """
+        return self.VIZIER_SERVER
+
+    @server.setter
+    def server(self, server):
+        self.VIZIER_SERVER = server
+
     def find_mirror(self, *, timeout=1.0):
         """Switch to the fastest responding mirror and return its name.
 
