@@ -342,18 +342,24 @@ The filter below returns FITS products that are "science" type **and** less than
 Reading Data Products
 ======================
 
-The `~astroquery.mast.MastMissionsClass.get_product` function allows you to read FITS, ASDF, and ECSV data products directly into memory as
-`~astropy.io.fits.HDUList`, `~asdf.AsdfFile`, or `~astropy.table.Table` objects, respectively. The function accepts a product URI or a
-`~astropy.table.Row` containing the product information.
+The `~astroquery.mast.MastMissionsClass.get_product` function allows you to read data products directly into memory:
+
+- FITS files are returned as `~astropy.io.fits.HDUList` objects.
+- ASDF files are returned as `~asdf.AsdfFile` objects.
+- ECSV files are returned as `~astropy.table.Table` objects.
+- Parquet files are returned as `~astropy.table.Table` objects.
+
+The function accepts a product URI or a `~astropy.table.Row` containing the product information.
 
 FITS files are opened with `~astropy.io.fits.open` and are downloaded and cached locally.
 
 ASDF products from the Roman Space Telescope mission are opened directly with `~fsspec.open` and `~asdf.open`. The products are
-read as `~asdf.AsdfFile` objects from presigned S3 URLs, without being downloaded locally. This requires the ``asdf`` and ``fsspec``
+read as `~asdf.AsdfFile` objects from specified URIs, without being downloaded locally. This requires the ``asdf`` and ``fsspec[http]``
 packages to be installed. Other optional packages for reading products may be required depending on the product type and file format.
 These packages are ``gwcs``, ``lz4``, and ``roman_datamodels``.
 
-ECSV products are streamed from the response into an `~astropy.table.Table` without writing a local file.
+ECSV and Parquet files are read directly into memory from URIs as `~astropy.table.Table` objects, which requires ``fsspec[http]``. 
+Parquet files require the `pyarrow` and `pandas` packages to be installed.
 
 Remember that this method returns an open file object, so it is the user's responsibility to close the file when finished. This can be done
 with a context manager or by calling the ``close()`` method on the returned object.
