@@ -169,7 +169,7 @@ class TestXMMNewtonRemote:
         xsa = XMMNewtonClass(TapPlus(url=tap_url))
         epic_source, cat_4xmm, stack_4xmm, slew_source = xsa.get_epic_metadata(target_name=target_name,
                                                                                radius=radius)
-        c = SkyCoord.from_name(target_name, parse=True)
+        c = SkyCoord("12h29m34.7s +01d56m57s")
         query = ("select * from {} "
                  "where 1=contains({}, circle('ICRS', {}, {}, {}));")
         table = xsa.query_xsa_tap(query.format(epic_source_table,

@@ -77,9 +77,9 @@ class TestSimbad:
 
     def test_query_regions(self):
         self.simbad.ROW_LIMIT = 10
-        result = self.simbad.query_region(SkyCoord([SkyCoord.from_name('m81'),
-                                                    SkyCoord.from_name('m10')]),
-                                          radius=1 * u.arcmin, criteria="main_id LIKE 'M %'")
+        centers = SkyCoord(["09h55m33.173s +69d03m55.06s",  # M81
+                            "16h57m09.05s -04d06m01.1s"])  # M10
+        result = self.simbad.query_region(centers, radius=1 * u.arcmin, criteria="main_id LIKE 'M %'")
         # filtering on main_id to retrieve the two cone centers
         assert {"M  81", "M  10"} == set(result["main_id"].data.data)
 

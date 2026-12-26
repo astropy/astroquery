@@ -125,8 +125,9 @@ class TestIrsa:
         assert result.to_table().colnames == ['ra', 'dec']
 
     def test_ssa(self):
-        coord = SkyCoord.from_name("Eta Carina")
-        result = Irsa.query_ssa(pos=coord)
+        eta_carinae = SkyCoord("10h45m03.545808s -59d41m03.95124s")
+        # Include the nearby Spitzer spectra independently of the service default.
+        result = Irsa.query_ssa(pos=eta_carinae, radius=30 * u.arcsec)
         assert len(result) > 260
         collections = set(result['dataid_collection'])
         assert {'champ', 'iso_sws', 'sofia_forcast', 'sofia_great', 'spitzer_sha'}.issubset(collections)

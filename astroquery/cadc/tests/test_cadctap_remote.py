@@ -79,9 +79,9 @@ class TestCadcClass:
         result2 = cadc.query_region('08h45m07.5s +54d18m00s')
         assert len(result) == len(result2[result2['collection'] == 'CFHT'])
 
-        # search for a target
+        m31 = SkyCoord('00h42m44.330s +41d16m07.50s')
         with pytest.warns(UserWarning, match='Radius should be of '):
-            results = cadc.query_region(SkyCoord.from_name('M31'), radius=0.016)
+            results = cadc.query_region(m31, radius=0.016)
         assert len(results) > 20
 
     def test_query_name(self):
