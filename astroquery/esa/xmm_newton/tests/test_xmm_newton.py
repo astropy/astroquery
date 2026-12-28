@@ -330,6 +330,23 @@ class TestXMMNewton:
                        "[astroquery.esa.xmm_newton.core]\n"
                        % _invalid_instrument)
 
+    def test_several_invalid_instruments_and_bands(self, tmp_path, capsys):
+        path = Path(tmp_path, "tarfile.tar")
+        self._create_tar(path, self._files)
+        xsa = XMMNewtonClass(self.get_dummy_tap_handler())
+        instrument = ["II", "JJ", "M1"]
+        band = [10, 11, 1]
+        xsa.get_epic_spectra(path, 83, instrument=instrument)
+        xsa.get_epic_images(path, band=band, instrument=instrument)
+        # every invalid value is reported, and the lists passed in don't change
+        out, err = capsys.readouterr()
+        assert err.count("Invalid instrument II") == 2
+        assert err.count("Invalid instrument JJ") == 2
+        assert err.count("Invalid band 10") == 1
+        assert err.count("Invalid band 11") == 1
+        assert instrument == ["II", "JJ", "M1"]
+        assert band == [10, 11, 1]
+
     def test_get_epic_spectra_invalid_source_number(self, tmp_path, capsys):
         path = Path(tmp_path, "tarfile.tar")
         _invalid_source_number = 833
