@@ -419,7 +419,7 @@ class XMMNewtonClass(BaseQuery):
             for inst in instrument:
                 if inst not in _instrument:
                     log.warning(f"Invalid instrument {inst}")
-                    instrument.remove(inst)
+            instrument = [inst for inst in instrument if inst in _instrument]
         if path != "" and os.path.exists(path):
             _path = path
         try:
@@ -561,7 +561,7 @@ class XMMNewtonClass(BaseQuery):
             for b in band:
                 if b not in _band:
                     log.warning("Invalid band %u" % b)
-                    band.remove(b)
+            band = [b for b in band if b in _band]
 
         if instrument == []:
             instrument = _instrument
@@ -569,7 +569,7 @@ class XMMNewtonClass(BaseQuery):
             for inst in instrument:
                 if inst not in _instrument:
                     log.warning("Invalid instrument %s" % inst)
-                    instrument.remove(inst)
+            instrument = [inst for inst in instrument if inst in _instrument]
         try:
             with esatar.open(filename, "r") as tar:
                 ret = {}
@@ -741,7 +741,7 @@ class XMMNewtonClass(BaseQuery):
             for inst in instrument:
                 if inst not in _instrumnet:
                     log.warning("Invalid instrument %s" % inst)
-                    instrument.remove(inst)
+            instrument = [inst for inst in instrument if inst in _instrumnet]
 
         if path != "" and os.path.exists(path):
             _path = path
