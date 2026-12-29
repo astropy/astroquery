@@ -187,6 +187,7 @@ class NvasClass(BaseQuery):
             return request_payload
         response = self._request("POST", url=Nvas.URL, data=request_payload,
                                  timeout=Nvas.TIMEOUT)
+        response.raise_for_status()
         image_urls = self.extract_image_urls(response.text,
                                              get_uvfits=get_uvfits)
         return image_urls

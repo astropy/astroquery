@@ -35,6 +35,12 @@ jplhorizons
 - Changed returned ephemeris column name from "velocityPA" to the more correct
   and less confusing "negativeVelocityPA"  [#3736]
 
+nvas
+^^^^
+
+- Raise ``HTTPError`` when the server answers an image search with an HTTP error,
+  instead of returning an empty list. [#XXXX]
+
 sdss
 ^^^^
 

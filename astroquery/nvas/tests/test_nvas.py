@@ -10,6 +10,7 @@ import astropy.units as u
 import pytest
 from astropy.coordinates import SkyCoord
 from astropy.io.fits.verify import VerifyWarning
+from requests import HTTPError, Response
 
 from ...import nvas
 from astroquery.utils.mocks import MockResponse
@@ -126,3 +127,15 @@ def test_get_image_list(patch_post, patch_parse_coordinates):
         COORDS_GAL, radius=15 * u.arcsec, max_rms=500, band="all")
 
     assert len(image_list) == 2
+
+
+def test_get_image_list_http_error(monkeypatch):
+    def error_response(*args, **kwargs):
+        response = Response()
+        response.status_code = 500
+        response._content = b"<html>Internal Server Error</html>"
+        return response
+
+    monkeypatch.setattr(nvas.Nvas, '_request', error_response)
+    with pytest.raises(HTTPError, match="500 Server Error"):
+        nvas.core.Nvas.get_image_list(COORDS_ICRS)
