@@ -330,7 +330,7 @@ class JPLSpecClass(BaseQuery):
         result['QLOG5'].meta = {'Temperature (K)': 37.5}
         result['QLOG6'].meta = {'Temperature (K)': 18.75}
         result['QLOG7'].meta = {'Temperature (K)': 9.375}
-        result.meta = {'Temperature (K)': [300, 225, 150, 75, 37.5, 18.5,
+        result.meta = {'Temperature (K)': [300, 225, 150, 75, 37.5, 18.75,
                                            9.375]}
 
         return result

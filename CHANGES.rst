@@ -29,6 +29,14 @@ mast
 
 - Added support for shell-style wildcards in string filters for ``MastMissions.filter_products``. [#3740]
 
+linelists.jplspec
+^^^^^^^^^^^^^^^^^
+
+- Fix the sixth partition-function temperature in
+  ``JPLSpec.get_species_table().meta['Temperature (K)']`` from ``18.5`` to
+  ``18.75`` K so it matches ``QLOG6``, and add documentation notes on upstream
+  partition-function errata in the bundled ``jplspec`` and ``cdms`` tables. [#3751]
+
 jplhorizons
 ^^^^^^^^^^^
 

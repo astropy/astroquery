@@ -153,8 +153,16 @@ through metadata:
    >>> result['QLOG2'].meta
    {'Temperature (K)': 225}
    >>> result.meta
-   {'Temperature (K)': [300, 225, 150, 75, 37.5, 18.5,
+   {'Temperature (K)': [300, 225, 150, 75, 37.5, 18.75,
                         9.375]}
+
+.. note::
+   The bundled ``catdir.cat`` table mirrors the upstream JPL catalog index
+   directly. A small number of entries in the upstream JPL index carry
+   partition-function (``QLOG``) values that disagree with JPL's individual
+   documentation sheets or omit ``QLOG`` values (for example tags ``39002``,
+   ``42006``, ``48012``, and ``54001``--``54003``); verify critical partition
+   functions against the molecule's JPL documentation sheet or line list.
 
 JPLSpec catalogs the partition function at several temperatures for each
 molecule.  This example accesses and plots the partition function against the

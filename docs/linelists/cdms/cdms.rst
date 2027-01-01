@@ -194,6 +194,12 @@ laboratory but not in space
    28503  CO, v=0 CO, v = 0     95      2.5595     2.2584     2.0369 ...       0.5733       0.3389       0.1478    1   e028503.cat     Oct. 2000 w028503.cat
 
 
+.. note::
+   The bundled ``partfunc.cat`` table mirrors the upstream CDMS partition
+   function file directly and therefore reflects any upstream catalog errata
+   (for example isolated ``lg(Q)`` values on tags ``72502``, ``72503``, and
+   ``74516``) until updated upstream.
+
 One of the advantages of using CDMS is the availability in the catalog of the
 partition function at different temperatures for the molecules (just like for
 JPL). As a continuation of the example above, an example that accesses and

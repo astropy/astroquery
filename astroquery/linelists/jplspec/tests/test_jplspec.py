@@ -328,3 +328,10 @@ def test_query_lines_with_fallback():
         assert isinstance(result, Table)
         assert len(result) > 0
         assert 'molecule_id' in result.meta
+
+
+def test_get_species_table_temperatures():
+    tbl = JPLSpec.get_species_table()
+    expected = [300, 225, 150, 75, 37.5, 18.75, 9.375]
+    assert tbl.meta['Temperature (K)'] == expected
+    assert [tbl[f'QLOG{i}'].meta['Temperature (K)'] for i in range(1, 8)] == expected
