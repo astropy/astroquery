@@ -159,6 +159,8 @@ class SDSSClass(BaseQuery):
         if (not isinstance(coordinates, list) and not isinstance(coordinates, Column)
                 and not (isinstance(coordinates, commons.CoordClasses) and not coordinates.isscalar)):
             coordinates = [coordinates]
+        if isinstance(obj_names, str):
+            obj_names = [obj_names]
         if obj_names is None:
             obj_names = [f'obj_{i:d}' for i in range(len(coordinates))]
         elif len(obj_names) != len(coordinates):

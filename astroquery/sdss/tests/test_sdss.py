@@ -493,11 +493,18 @@ def test_query_crossid_invalid_radius(patch_request):
         sdss.SDSS.query_crossid(coords_column, radius='2.0 * u.arcmin')
 
 
-def test_query_crossid_invalid_names(patch_request):
+def test_query_crossid_string_name(patch_request):
+    """A single target name should be uploaded intact."""
+    _, files = sdss.SDSS.query_crossid(coords, obj_names='M31', get_query_payload=True)
+    assert files['upload'][1].splitlines()[1].split()[0] == 'M31'
+
+
+@pytest.mark.parametrize('obj_names', [['A1'], 'A1'])
+def test_query_crossid_invalid_names(patch_request, obj_names):
     """Test raising an exception if user-supplied object names are invalid.
     """
     with pytest.raises(ValueError, match="Number of coordinates and obj_names"):
-        sdss.SDSS.query_crossid(coords_column, obj_names=['A1'])
+        sdss.SDSS.query_crossid(coords_column, obj_names=obj_names)
 
 
 def test_query_crossid_parse_angle_value(patch_request):
